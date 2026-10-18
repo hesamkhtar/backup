@@ -30,8 +30,12 @@ Workflow for analyzing the EA Sports FC Ultimate Team transfer market, identifyi
   - **Always Explicitly Tag Category:** Every recommendation/signal must carry an unmistakable tag:
     - `[لیک قطعی / Confirmed Leak]` for verified datamined assets.
     - `[پیش‌بینی / حدس و تحلیل]` for market hypotheses, predictions, or community expectations, ensuring the user never mistakes speculation for a factual leak.
-- **Player Image ID Verification Rule:**
+- **Player Image & ID Verification Rule:**
   Never grab player card image assets without verifying that the internal EA/database ID matches the exact player name. Always verify the page title or player slug (e.g. ensuring ID is not accidentally another player like Sam Kerr instead of Ada Hegerberg).
+- **FUTBIN Visual Card Delivery (User Style Rule):**
+  - When presenting investment signals, do NOT send raw standalone player headshots or third-party webp cutouts. The user explicitly expects the complete **FUTBIN mobile app card view** (showing the player card, live price, trend percentage, recent listing grid, and price trend chart).
+  - Use `/root/.hermes/scripts/render_futbin_card.py` (via headless Chromium) to render the screenshot to `/root/.hermes/cache/futbin_card_<player>.png`.
+  - Send the generated image directly via Telegram native media syntax: `MEDIA:/root/.hermes/cache/futbin_card_<player>.png`.
 - **Telegram Formatting (RTL/LTR Clean Separation):**
   - Never mix Persian and English words in the same line without code tags.
   - Always isolate English card names, clubs, and chem styles in code blocks (e.g., `Saliba`, `AS Roma`, `Shadow`).
@@ -153,6 +157,8 @@ Workflow for analyzing the EA Sports FC Ultimate Team transfer market, identifyi
 
 ## Pitfalls
 
+- **Sending Raw Cutout Assets Instead of FUTBIN Mobile Interface:** Sending standalone cutout images of players; the user explicitly requires the authentic FUTBIN mobile interface screenshot displaying the card alongside live price, trend, price range, and the price trend chart. Use `render_futbin_card.py` via headless Chrome.
+- **Confusing Player IDs in Asset Scraping:** Fetching player card images without strict verification against player name and title (e.g. accidentally loading Sam Kerr ID 227125 instead of Ada Hegerberg ID 227310). Always double-check database metadata against the target player.
 - **Asserting Unverified Absolute Prices Across Data Sources:** Recommending specific live coin figures from a secondary scraper (e.g. FUT.GG) when the user operates on FUTBIN with different card ratings/versions; always state relative snipe margins (e.g., "15% under lowest BIN") or confirm the exact card version.
 - **Failing to Leverage Search Engine Snippets for WAF-Protected FUTBIN:** Trying to solve Cloudflare Turnstile on `futbin.com` directly instead of querying `site:futbin.com/27/player/ "Player Name"` via `web_search`, which delivers live indexed pricing and metadata cleanly.
 - **Neglecting EA 5% Tax:** Calculating gross profit without tax turns a supposed 4% gain into a net coin loss.
