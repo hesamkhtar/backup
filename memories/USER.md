@@ -5,3 +5,5 @@ User prefers clean separation between Persian and English text to avoid bidirect
 Expects investment signals in VIP channel format (card image, buy price, holding duration, target 1 & 2, profit after 5% tax) and persistent tracking of all signals with weekly win/loss performance reports.
 §
 Insists on 100% genuine screenshots directly from official database sources (specifically approved FUT.GG); strictly rejects synthetic or simulated HTML/mockup cards.
+§
+Send signals in a concise single message without justifications or reasoning by default. Only provide the reasoning/explanation when the user explicitly asks for it.

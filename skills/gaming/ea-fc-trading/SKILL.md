@@ -52,6 +52,8 @@ Workflow for analyzing the EA Sports FC Ultimate Team transfer market, identifyi
     • تارگت فروش: Z کوین
     • مدت زمان نگهداری: تا تاریخ/ساعت مشخص
     ```
+- **Concise Signal Rule:**
+  Deliver signals in a single concise message containing strictly the core trade data (Card, Rating, Buy Price, Target 1 & 2, Horizon, Risk). Do NOT append background explanations, market rationales, or justifications unless the user explicitly asks for them.
 - **Telegram Formatting (RTL/LTR Clean Separation):**
   - Never mix Persian and English words in the same line without code tags.
   - Always isolate English card names, clubs, and chem styles in code blocks (e.g., `Saliba`, `AS Roma`, `Shadow`).
