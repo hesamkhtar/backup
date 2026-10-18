@@ -71,6 +71,12 @@ Workflow for analyzing the EA Sports FC Ultimate Team transfer market, identifyi
   - Mixing player names into narrative text confuses users and hides actionable data.
 - **On-Demand Live Portfolio Audits:**
   - When the user asks to review active investments live, immediately query live lowest BIN prices for each held card, compare against their recorded buy price, and output a concise status per card: current price, live net profit/loss after 5% tax, and a direct recommendation (Hold vs Sell).
+- **Evolution Meta Selection Criteria (No Random/Dead Cards):**
+  Never recommend random players from dead leagues or generic cards just because they mathematically fit an Evolution's requirements. A truly "broken / super meta" Evolution card MUST meet at least 3 of these 4 criteria:
+  1. *Stacking Elite PlayStyles:* Player already possesses base scoring/passing traits (e.g., `Finesse Shot`, `Incisive Pass`, `Trivella`) that combine with the new Evo PlayStyles (like `Technical`, `Rapid`, `First Touch`).
+  2. *Custom Animations & Body Type:* Unique or lean body types with high agility/balance (e.g., Reus, Shaqiri, Lee Kang-In).
+  3. *5-Star Weak Foot or 5-Star Skill Moves:* Cards with elite skill/WF capabilities.
+  4. *Top-Tier Links:* Premier League, La Liga, Real Madrid, Barcelona, PSG, France, Brazil, England.
 - **Telegram Formatting (RTL/LTR Clean Separation):**
   - Never mix Persian and English words in the same line without code tags.
   - Always isolate English card names, clubs, and chem styles in code blocks (e.g., `Saliba`, `AS Roma`, `Shadow`).
