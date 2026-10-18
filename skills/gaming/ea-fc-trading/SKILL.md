@@ -30,6 +30,15 @@ Workflow for analyzing the EA Sports FC Ultimate Team transfer market, identifyi
   - **Always Explicitly Tag Category:** Every recommendation/signal must carry an unmistakable tag:
     - `[لیک قطعی / Confirmed Leak]` for verified datamined assets.
     - `[پیش‌بینی / حدس و تحلیل]` for market hypotheses, predictions, or community expectations, ensuring the user never mistakes speculation for a factual leak.
+- **Security Guardrail on User Credentials & Web App Access:**
+  - Never accept, request, or handle user account passwords, email logins, or EA Web App session tokens in chat.
+  - When users request club, squad, or transfer list analysis, direct them to use **public shareable squad URLs** (e.g., FUT.GG or Futbin Share links) or direct camera screenshots. Never attempt to log into user accounts.
+- **Closed Network & Discord Leaks Routing:**
+  - Proprietary trading Discord channels (e.g. FutSheriff, Donk, RunTheFUTMarket VIP discs) are closed communities.
+  - Leaked cards, SBC requirements, and Evo criteria originating in Discord cascade to Twitter/X feeds and Reddit within 1-3 minutes. Monitor high-frequency public reflection endpoints rather than attempting authentication into closed Discord servers.
+- **Hall of FUT / Gallery Token Reward Card Analysis:**
+  - Special player rewards unlocked via Gallery Tokens (e.g., `Base Hall of FUT` cards like Aiden McGeady) frequently feature novelty traits (e.g., 5★ Skill Moves, Trickster+, iconic animations).
+  - Differentiate clearly between **Fun / Nostalgia / Rush Mode Meta** (high agility, 5★ skills, Trickster+) versus **Weekend League Competitive Meta** (requires 80+ stamina, elite shooting/defending, and physical presence).
 - **Primary Visual & Pricing Source (FUT.GG):**
   - Unlike FUTBIN which blocks headless browsers with Cloudflare Turnstile, **FUT.GG** (`https://www.fut.gg/players/...`) renders without bot walls.
   - Headless Chromium captures authentic, official web screenshots from FUT.GG directly. ALWAYS pass `--disable-gpu` to prevent headless Chrome from hanging on software rendering:
@@ -54,6 +63,14 @@ Workflow for analyzing the EA Sports FC Ultimate Team transfer market, identifyi
     ```
 - **Concise Signal Rule:**
   Deliver signals in a single concise message containing strictly the core trade data (Card, Rating, Buy Price, Target 1 & 2, Horizon, Risk). Do NOT append background explanations, market rationales, or justifications unless the user explicitly asks for them.
+- **Clean Leak Presentation (Strict Block Separation):**
+  - Never mix lists of leaked players inside long analytical paragraphs.
+  - Always present leaks in two strictly separated blocks:
+    - **Block 1: Leaked Players & Cards (`لیست بازیکنان لو رفته`):** Clean bullet points showing ONLY the card details (Player name, rating, position, and promo/edition).
+    - **Block 2: Event Details & Schedule (`توضیحات و زمان‌بندی رویداد`):** Short bullet points for release dates, event mechanics, and objectives/pass details.
+  - Mixing player names into narrative text confuses users and hides actionable data.
+- **On-Demand Live Portfolio Audits:**
+  - When the user asks to review active investments live, immediately query live lowest BIN prices for each held card, compare against their recorded buy price, and output a concise status per card: current price, live net profit/loss after 5% tax, and a direct recommendation (Hold vs Sell).
 - **Telegram Formatting (RTL/LTR Clean Separation):**
   - Never mix Persian and English words in the same line without code tags.
   - Always isolate English card names, clubs, and chem styles in code blocks (e.g., `Saliba`, `AS Roma`, `Shadow`).
