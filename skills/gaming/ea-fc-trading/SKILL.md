@@ -79,11 +79,13 @@ Workflow for analyzing the EA Sports FC Ultimate Team transfer market, identifyi
   - Calculate win/loss, profit in coins after EA 5% tax, and overall win rate %.
   - Deliver a weekly performance report and breakdown of profits to the user (scheduled every Monday morning).
 - **Knowledge Synchronization & GitHub Backup Automation:**
-  - All FC 27 skills, user memories, portfolio records, and cron jobs are continuously backed up to the private GitHub repository (`https://github.com/hesamkhtar/backup.git`).
+  - All FC 27 skills, user memories, automation configuration templates (`cron/jobs.json`), and utility scripts (`scripts/`) are backed up to the private GitHub repository (`https://github.com/hesamkhtar/backup.git`).
+  - **Exclusion of Transient Signals:** Never back up ephemeral trading signals or live investment records (`data/ea_fc_investments.json`) to GitHub; keep the repository exclusively dedicated to the agent's reusable skills, experiences, and configuration.
   - Synchronized automatically every Sunday at midnight UTC via `scripts/sync_github_backup.py`, featuring a one-command `restore.sh` bootstrap for new Hermes environments.
-- **Budget/Risk Profile:**
-  - *Low Risk / Any Budget:* Discard/Low TOTW investing (downside capped by quick-sell floor).
-  - *Medium Risk:* Fodder investing (ratings 83-90) tied to the weekly content cycle.
+- **Budget/Risk Profile & User Psychology:**
+  - *Discard Floor Fodder Safety Principle:* When users exhibit anxiety about holding fodder, prioritize rating 81-84 base gold cards priced near the quick-sell discard floor (650-750 coins). Emphasize that downside risk is mathematically capped at ~50-100 coins per card (quick-sell recovery is ~650 coins), while upside on repeatable SBC releases is 100-150% (1,500-1,900 coins). Avoid pushing high-rated fodder (86-88s) to risk-averse users until they have built confidence on discard-floor flips.
+  - *Low Risk / Any Budget:* Discard/Low TOTW investing (downside capped by quick-sell floor) and 81-84 discard golds.
+  - *Medium Risk:* Fodder investing (ratings 85-90) tied to the weekly content cycle.
   - *Higher Risk / Active:* Meta player flipping and live Out of Packs (OOP) specials.
 
 ### 2. Market Data Retrieval & WAF Fallback
@@ -111,6 +113,9 @@ Workflow for analyzing the EA Sports FC Ultimate Team transfer market, identifyi
   - *Aesthetic & Viral Club Kits / Badges:* Certain rare silver/bronze kits (e.g., Venezia, retro designs, all-black kits, iconic South American or Japanese clubs) sell for 2,500-5,000 coins due to aesthetic hype. Win them on 150-250 open bids and list at premium BINs.
 
 ### 3. Intra-Day Active Trading Methods (Flipping & Sniping)
+- **Small Margin Leeway vs Target Discipline:**
+  - For high-coin fodder where target margins are slim (e.g. 86s at 4,000 targeting 5,500), buying 500 coins above floor cuts net profit by ~40-50% after 5% tax; enforce waiting for Sunday/reward panic sell or pivoting to cheaper same-rating alternatives.
+  - For low-coin discard cards (e.g. 800-850 coin cards like Pedro Neto targeting 1,700+), a 50-coin variance (e.g. buying at 900) has negligible impact on net ROI (>80% net return) and avoids missing the entry window; approve immediate Buy Now when open-bidding competition is fierce.
 - **Chemistry Style Arbitrage (Shadow / Hunter Flipping):**
   - Popular meta defenders and attackers are frequently listed by casual players at the base card's lowest BIN without factoring in applied Shadow or Hunter chemistry styles (which cost 3,500-4,500 coins standalone).
   - Filter by player name + Chemistry Style: Shadow/Hunter + Max Buy Now at base floor.
