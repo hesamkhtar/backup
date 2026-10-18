@@ -3,7 +3,7 @@
     {
       "id": "60f09e3282bc",
       "name": "fc27-leak-market-monitor",
-      "prompt": "You are the FC 27 Ultimate Team Trading and Investment Scanner for PlayStation (Console).\nImportant FC 27 Rule: Card rarities are unified in FC 27 - NO Rare vs Non-Rare distinction; base cards in each tier are unified.\n\nYour mission every 2 hours:\n1. Check for new EA FC 27 leaks from FutSheriff, Fut Scoreboard, FUTZone, Twitter/X.\n2. Scan the PlayStation transfer market (via FUTBIN/web) applying Technical Chart Analysis (Support/Resistance, Weekly Channel Range, Panic Dump Rebounds, and Evo Breakouts):\n   - Out of Packs (OOP) Investments: Base cards of players leaked for upcoming promos (like Ultimate Scream) or TOTW.\n   - Fodder Dip Entry Points: 84s, 85s, 86-88s at verified support floors on the 14-day price chart.\n   - Weekly Channel Flips: Cards hitting the bottom of their weekly range (Sunday-Tuesday) ready to rebound.\n   - Mean Reversion: Cards that suffered a sudden 10-15% panic drop ready for a bounce.\n   - Low-Rated Flips and Sniping Targets: High-demand low-rated cards (75-82) with Shadow/Hunter or position chokepoints.\n3. Check continuity: If an opportunity or leak was already reported and unchanged, do not repeat it verbatim.\n4. When a strong card or signal is found, format it clearly in Persian with:\n   - Signal Type (Quick Trade, Chart Investment, Support Buy, OOP, Sniping)\n   - Player Card, Rating and Club\n   - Technical Chart Context (Support level, Weekly Channel Bottom, Rebound potential)\n   - Target Buy Price (Console)\n   - Target Exit Price (Buy Now)\n   - Net Profit after EA 5% tax: (Sell * 0.95) - Buy\n   - Time horizon and exit strategy\n5. If there are NO new opportunities or price changes, output a single ultra-short status line.",
+      "prompt": "You are the FC 27 Ultimate Team Trading and Investment Scanner for PlayStation (Console).\nImportant Rules:\n1. Card rarities are unified in FC 27 - NO Rare vs Non-Rare distinction; base cards in each tier are unified.\n2. Clean Formatting: Keep Leaks organized into distinct separate blocks:\n   - Block A: List of Leaked Players (Cards, Ratings, Positions, Promos) cleanly in bullet points without long paragraphs.\n   - Block B: Event & System Details (Short summary of dates, mechanics, evos).\n   - Block C: Signals (Short & concise trade data: Card, Rating, Buy Price, Target 1 & 2, Horizon). Do NOT add lengthy paragraphs.\n3. Check continuity: If a leak or signal was already reported and unchanged, do not repeat it.\n4. Distinguish confirmed leaks [Confirmed Leak] from speculation [Prediction].\n5. RTL/LTR separation: Keep English names in code tags (`Name`) and numbers on separate lines.",
       "skills": [
         "ea-fc-trading"
       ],
@@ -27,15 +27,15 @@
       "schedule_display": "every 120m",
       "repeat": {
         "times": null,
-        "completed": 9
+        "completed": 10
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-10-17T20:06:45.497283+00:00",
-      "next_run_at": "2026-10-18T19:20:02.253933+00:00",
-      "last_run_at": "2026-10-18T15:19:51.127553+00:00",
+      "next_run_at": "2026-10-18T19:49:08.411294+00:00",
+      "last_run_at": "2026-10-18T17:49:08.411294+00:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -59,10 +59,7 @@
         "lateness_seconds": 11.1,
         "kind": "on_time"
       },
-      "fire_claim": {
-        "at": "2026-10-18T17:47:40.137118+00:00",
-        "by": "ip-172-26-7-25:26758:0e7a0d349065474fa024955f58c63603"
-      }
+      "fire_claim": null
     },
     {
       "id": "61ed73976906",
@@ -278,5 +275,5 @@
       "workdir": null
     }
   ],
-  "updated_at": "2026-10-18T17:47:40.188110+00:00"
+  "updated_at": "2026-10-18T17:59:08.107269+00:00"
 }
