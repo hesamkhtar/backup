@@ -89,11 +89,29 @@
       "net_profit_coins": null,
       "roi_percent": null,
       "closed_at": null
+    },
+    {
+      "id": "INV-006",
+      "created_at": "2026-10-18 13:09:44 UTC",
+      "player_name": "Jamal Musiala",
+      "rating": 87,
+      "card_type": "Base Gold",
+      "buy_price": 6400,
+      "target_1": 8200,
+      "target_2": 9000,
+      "horizon": "چهارشنبه‌شب (۲۱ اکتبر) ساعت ۲۰:۳۰ همزمان با عرضه محتوای جدید",
+      "risk": "بسیار کم (کف کانال هفتگی ریتینگ ۸۷)",
+      "image_url": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,width=300,format=auto/2027/player-item/27-256790.webp",
+      "status": "ACTIVE",
+      "exit_price": null,
+      "net_profit_coins": null,
+      "roi_percent": null,
+      "closed_at": null
     }
   ],
   "stats": {
-    "total_signals": 5,
-    "active": 5,
+    "total_signals": 6,
+    "active": 6,
     "wins": 0,
     "losses": 0,
     "total_net_profit_coins": 0,

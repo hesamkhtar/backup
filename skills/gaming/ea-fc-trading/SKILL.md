@@ -32,19 +32,26 @@ Workflow for analyzing the EA Sports FC Ultimate Team transfer market, identifyi
     - `[پیش‌بینی / حدس و تحلیل]` for market hypotheses, predictions, or community expectations, ensuring the user never mistakes speculation for a factual leak.
 - **Primary Visual & Pricing Source (FUT.GG):**
   - Unlike FUTBIN which blocks headless browsers with Cloudflare Turnstile, **FUT.GG** (`https://www.fut.gg/players/...`) renders without bot walls.
-  - Headless Chromium captures authentic, official web screenshots from FUT.GG directly:
+  - Headless Chromium captures authentic, official web screenshots from FUT.GG directly. ALWAYS pass `--disable-gpu` to prevent headless Chrome from hanging on software rendering:
     ```bash
-    /root/.hermes/tools/chromium-1208/chrome-linux64/chrome --headless --no-sandbox --hide-scrollbars --virtual-time-budget=6000 --window-size=1150,720 --screenshot=/root/.hermes/cache/futgg_card.png "URL"
+    /root/.hermes/tools/chromium-1208/chrome-linux64/chrome --headless --no-sandbox --disable-gpu --hide-scrollbars --virtual-time-budget=3000 --window-size=1150,720 --screenshot=/root/.hermes/cache/futgg_card.png "URL"
     ```
   - This captures the 100% genuine live page: authentic card, exact stats/playstyles, live Lowest BIN, recent sales history, and price momentum.
   - NEVER fabricate, simulate, or generate fake HTML cards. Always capture the real, authentic web page from FUT.GG.
 - **Official FUT.GG Card Visual Delivery (Strict Anti-Fabrication Rule):**
   - Never fabricate, mock up, or simulate card images using custom HTML or scripts. The user strictly expects genuine, official screenshots directly from trusted database sources.
-  - Use headless Chromium to capture authentic screenshots directly from the live player page on **FUT.GG** (`https://www.fut.gg/players/...`):
-    ```bash
-    /root/.hermes/tools/chromium-1208/chrome-linux64/chrome --headless --no-sandbox --hide-scrollbars --virtual-time-budget=6000 --window-size=1150,720 --screenshot=/root/.hermes/cache/futgg_card.png "URL"
-    ```
   - Send the real screenshot via Telegram native media syntax: `MEDIA:/root/.hermes/cache/futgg_card.png`.
+- **Concise Signal Delivery Mode:**
+  - When the user requests brief or summarized signals, strip all background prose and deliver ONLY the core actionables:
+    ```markdown
+    MEDIA:/root/.hermes/cache/futgg_player.png
+
+    📢 **سیگنال: `Player Name`**
+    • ریتینگ: XX
+    • قیمت خرید: Y کوین
+    • تارگت فروش: Z کوین
+    • مدت زمان نگهداری: تا تاریخ/ساعت مشخص
+    ```
 - **Telegram Formatting (RTL/LTR Clean Separation):**
   - Never mix Persian and English words in the same line without code tags.
   - Always isolate English card names, clubs, and chem styles in code blocks (e.g., `Saliba`, `AS Roma`, `Shadow`).
@@ -166,6 +173,8 @@ Workflow for analyzing the EA Sports FC Ultimate Team transfer market, identifyi
 
 ## Pitfalls
 
+- **Unverified Player Pricing in Squad Recommendations:** Never invent or guess coin values when suggesting tactical squad replacements. If reliable, verified live market prices cannot be fetched immediately, describe the card's tactical fit, stats, and playstyles, and direct the user to check their companion app's live price rather than asserting inaccurate coin numbers.
+- **Headless Chrome GPU Timeouts:** Running headless Chrome on Linux server environments without `--disable-gpu` frequently stalls on software GPU rendering and hits tool timeouts (180s+). Always pass `--disable-gpu --virtual-time-budget=3000` to ensure instant snapshot completion.
 - **Outdated Club/Transfer Assumptions in Squad Recommendations:** Never assume a player's club or chemistry links without verifying their active club in the current game database (e.g., Rodrigo De Paul transferred to Inter Miami CF in MLS, not Atlético Madrid). Outdated transfer assumptions ruin squad chemistry recommendations. Always verify current club affiliation before asserting chemistry links.
 - **Evaluating Midfield Mobility by Acceleration & Agility, Not Just Face Pace:** Never recommend a midfielder as mobile/fast based solely on overall Pace; check Acceleration, Agility, and body type. Players with low acceleration and agility (e.g., Tchouaméni with 67 Acceleration / 68 Agility) feel heavy, clunky, and sluggish to active competitive players regardless of raw face pace. When users request responsive, fast midfielders, prioritize high Acceleration (80+) and Agility/Dribbling (80+) or Lengthy sprint mechanics (e.g., Kika Nazareth, Khéphren Thuram) over purely defensive anchors.
 - **Fabricating / Simulating Card Screenshots with HTML:** Synthesizing custom HTML cards or simulated app interfaces; the user strictly rejects fake/synthetic mockups. Always capture authentic screenshots directly from FUT.GG using headless Chromium.
