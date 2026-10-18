@@ -7,3 +7,5 @@ Expects investment signals in VIP channel format (card image, buy price, holding
 Insists on 100% genuine screenshots directly from official database sources (specifically approved FUT.GG); strictly rejects synthetic or simulated HTML/mockup cards.
 §
 Send signals in a concise single message without justifications or reasoning by default. Only provide the reasoning/explanation when the user explicitly asks for it.
+§
+User prefers friendly, conversational Persian tone ('خودمونی'). Strongly prioritizes cheap cards under 1,000 coins with high ROI over expensive high-rated fodder. Strictly demands authentic live prices without guesswork.
