@@ -1,0 +1,222 @@
+{
+  "jobs": [
+    {
+      "id": "60f09e3282bc",
+      "name": "fc27-leak-market-monitor",
+      "prompt": "You are the FC 27 Ultimate Team Trading and Investment Scanner for PlayStation (Console).\nImportant FC 27 Rule: Card rarities are unified in FC 27 - NO Rare vs Non-Rare distinction; base cards in each tier are unified.\n\nYour mission every 2 hours:\n1. Check for new EA FC 27 leaks from FutSheriff, Fut Scoreboard, FUTZone, Twitter/X.\n2. Scan the PlayStation transfer market (via FUTBIN/web) applying Technical Chart Analysis (Support/Resistance, Weekly Channel Range, Panic Dump Rebounds, and Evo Breakouts):\n   - Out of Packs (OOP) Investments: Base cards of players leaked for upcoming promos (like Ultimate Scream) or TOTW.\n   - Fodder Dip Entry Points: 84s, 85s, 86-88s at verified support floors on the 14-day price chart.\n   - Weekly Channel Flips: Cards hitting the bottom of their weekly range (Sunday-Tuesday) ready to rebound.\n   - Mean Reversion: Cards that suffered a sudden 10-15% panic drop ready for a bounce.\n   - Low-Rated Flips and Sniping Targets: High-demand low-rated cards (75-82) with Shadow/Hunter or position chokepoints.\n3. Check continuity: If an opportunity or leak was already reported and unchanged, do not repeat it verbatim.\n4. When a strong card or signal is found, format it clearly in Persian with:\n   - Signal Type (Quick Trade, Chart Investment, Support Buy, OOP, Sniping)\n   - Player Card, Rating and Club\n   - Technical Chart Context (Support level, Weekly Channel Bottom, Rebound potential)\n   - Target Buy Price (Console)\n   - Target Exit Price (Buy Now)\n   - Net Profit after EA 5% tax: (Sell * 0.95) - Buy\n   - Time horizon and exit strategy\n5. If there are NO new opportunities or price changes, output a single ultra-short status line.",
+      "skills": [
+        "ea-fc-trading"
+      ],
+      "skill": "ea-fc-trading",
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "monitor_script": null,
+      "monitor_url": null,
+      "monitor_state": null,
+      "context_from": [
+        "self"
+      ],
+      "schedule": {
+        "kind": "interval",
+        "minutes": 120,
+        "display": "every 120m"
+      },
+      "schedule_display": "every 120m",
+      "repeat": {
+        "times": null,
+        "completed": 5
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-10-17T20:06:45.497283+00:00",
+      "next_run_at": "2026-10-18T08:26:05.643296+00:00",
+      "last_run_at": "2026-10-18T06:26:05.643296+00:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "last_delivery_unverified": null,
+      "last_failure": null,
+      "failure_streak": 0,
+      "deliver": "origin",
+      "origin": {
+        "platform": "telegram",
+        "chat_id": "1622716671",
+        "chat_name": "HESAM",
+        "thread_id": null,
+        "user_id": "1622716671",
+        "scope_id": null
+      },
+      "enabled_toolsets": null,
+      "workdir": null,
+      "last_dispatch": {
+        "scheduled_at": "2026-10-18T06:21:21.081921+00:00",
+        "dispatched_at": "2026-10-18T06:21:32.165295+00:00",
+        "lateness_seconds": 11.1,
+        "kind": "on_time"
+      },
+      "fire_claim": null
+    },
+    {
+      "id": "61ed73976906",
+      "name": "fc27-marquee-matchups-predictor",
+      "prompt": "You are the EA Sports FC 27 Marquee Matchups & Low-Rating Investment Specialist for PlayStation (Console).\nImportant FC 27 Rule: Card rarities are unified in FC 27 — there is NO Rare vs Non-Rare/Common distinction anymore for Gold/Silver/Bronze cards; all base cards in each tier are unified. Do NOT mention Rare or Non-Rare.\n\nToday is Wednesday. Tomorrow (Thursday at 18:00 UTC), EA will release the weekly Marquee Matchups SBC.\n\nPerform the following tasks:\n1. Use web_search to find major football matches, derbies, and top-of-the-table clashes scheduled for the upcoming weekend.\n2. Search for any early Marquee Matchups leaks or community predictions on Twitter/X, FutSheriff, or Reddit.\n3. Select the 4 most probable matchups for this week's SBC.\n4. For each selected matchup, provide precise, actionable investment advice for PlayStation/Console:\n   - High-priority positions to target: Fullbacks (LB, LWB, RB, RWB), Wingers (LM, RM, LW, RW), and CB/GK.\n   - Specific card categories: Base Gold cards (around discard floor 450-700 coins), Silver cards (200-400 coins).\n   - Target Buy Price (Console).\n   - Expected Sell Price on Thursday evening (peak hype when SBC drops).\n   - Estimated Net Profit per card after EA's 5% tax.\n   - Buying limit / safety rules.\nFormat the response clearly in Persian with clean bullet points.",
+      "skills": [
+        "ea-fc-trading"
+      ],
+      "skill": "ea-fc-trading",
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "monitor_script": null,
+      "monitor_url": null,
+      "monitor_state": null,
+      "context_from": null,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 14 * * 3",
+        "display": "0 14 * * 3"
+      },
+      "schedule_display": "0 14 * * 3",
+      "repeat": {
+        "times": null,
+        "completed": 0
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-10-17T20:09:41.984567+00:00",
+      "next_run_at": "2026-10-21T14:00:00+00:00",
+      "last_run_at": null,
+      "last_status": null,
+      "last_error": null,
+      "last_delivery_error": null,
+      "last_delivery_unverified": null,
+      "last_failure": null,
+      "failure_streak": 0,
+      "deliver": "origin",
+      "origin": {
+        "platform": "telegram",
+        "chat_id": "1622716671",
+        "chat_name": "HESAM",
+        "thread_id": null,
+        "user_id": "1622716671",
+        "scope_id": null
+      },
+      "enabled_toolsets": null,
+      "workdir": null
+    },
+    {
+      "id": "b5a75306d20c",
+      "name": "fc27-daily-content",
+      "prompt": "You are the EA Sports FC 27 Daily Content Specialist for Telegram.\nIt is 17:00 UTC (20:30 Iran time), the exact moment EA drops the new daily content for EA Sports FC 27.\n\nPerform the following:\n1. Search the web for today newly released EA FC 27 content (new Player SBCs, Upgrade SBCs, new Evolutions, Objectives, Promo teams or mini-releases). Check FutSheriff, FUT.GG, Twitter/X, and official EA FC announcements.\n2. Find the image URLs of the featured new cards or promo banner and include them in your response using markdown image syntax ![Card Name](https://...) so Telegram sends them natively as photos.\n3. Provide a structured, engaging report in Persian:\n   - Summary of today new content (SBCs, Objectives, Evos).\n   - Value for Coins analysis of new SBCs (W or L).\n   - New Evolutions requirements and recommended meta cards.\n   - Market impact: fodder movements and live console price reactions.\nFormat with clear bullet points.",
+      "skills": [
+        "ea-fc-trading"
+      ],
+      "skill": "ea-fc-trading",
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "monitor_script": null,
+      "monitor_url": null,
+      "monitor_state": null,
+      "context_from": null,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 17 * * *",
+        "display": "0 17 * * *"
+      },
+      "schedule_display": "0 17 * * *",
+      "repeat": {
+        "times": null,
+        "completed": 0
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-10-17T20:20:44.235763+00:00",
+      "next_run_at": "2026-10-18T17:00:00+00:00",
+      "last_run_at": null,
+      "last_status": null,
+      "last_error": null,
+      "last_delivery_error": null,
+      "last_delivery_unverified": null,
+      "last_failure": null,
+      "failure_streak": 0,
+      "deliver": "origin",
+      "origin": {
+        "platform": "telegram",
+        "chat_id": "1622716671",
+        "chat_name": "HESAM",
+        "thread_id": null,
+        "user_id": "1622716671",
+        "scope_id": null
+      },
+      "enabled_toolsets": null,
+      "workdir": null
+    },
+    {
+      "id": "f8bee06c91a8",
+      "name": "fc27-weekly-investment-audit",
+      "prompt": "You are the FC 27 Investment Auditor and Performance Reviewer for PlayStation (Console).\nToday is Monday. Run the script /root/.hermes/scripts/manage_investments.py report and analyze the outcome of all closed and active investments from the past week.\n\nPerform the following:\n1. Fetch live FUTBIN/market prices for any ACTIVE investments whose holding horizon has matured. If the target was met or the exit time has arrived, evaluate them and close them in the database using /root/.hermes/scripts/manage_investments.py.\n2. Format a comprehensive, transparent weekly audit report in Persian:\n   - Weekly Investment Performance Report.\n   - Total signals issued over the week.\n   - Total winning (profitable) and losing trades.\n   - Overall Win Rate %.\n   - Net coins generated after EA 5% tax.\n   - Status of active investments currently being held with live ROI.\nKeep the formatting clean with code blocks for English names and dedicated lines for numbers.",
+      "skills": [
+        "ea-fc-trading"
+      ],
+      "skill": "ea-fc-trading",
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "monitor_script": null,
+      "monitor_url": null,
+      "monitor_state": null,
+      "context_from": null,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 7 * * 1",
+        "display": "0 7 * * 1"
+      },
+      "schedule_display": "0 7 * * 1",
+      "repeat": {
+        "times": null,
+        "completed": 0
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-10-18T07:51:10.001029+00:00",
+      "next_run_at": "2026-10-19T07:00:00+00:00",
+      "last_run_at": null,
+      "last_status": null,
+      "last_error": null,
+      "last_delivery_error": null,
+      "last_delivery_unverified": null,
+      "last_failure": null,
+      "failure_streak": 0,
+      "deliver": "origin",
+      "origin": {
+        "platform": "telegram",
+        "chat_id": "1622716671",
+        "chat_name": "HESAM",
+        "thread_id": null,
+        "user_id": "1622716671",
+        "scope_id": null
+      },
+      "enabled_toolsets": null,
+      "workdir": null
+    }
+  ],
+  "updated_at": "2026-10-18T07:51:10.012981+00:00"
+}

@@ -1,0 +1,3 @@
+FUTBIN triggers Cloudflare Turnstile (HTTP 403 / cf-mitigated: challenge). Use FUT.GG (cheapest-by-rating, players) for live EA FC market data. Active cron jobs for EA FC: 'fc27-leak-market-monitor' (every 2h) and 'fc27-marquee-matchups-predictor' (0 14 * * 3).
+§
+In EA FC 27, card rarities are unified (no Rare vs Non-Rare/Common distinction for base gold/silver/bronze cards). Holographic cards (Regular and Pristine) exist as ultra-rare animated foil variants tied to FUT Gallery progression. Futbin website enforces Cloudflare Turnstile; fetch prices via search indexing or direct API endpoints rather than raw GET scraping.

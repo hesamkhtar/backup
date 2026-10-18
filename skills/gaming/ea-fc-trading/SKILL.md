@@ -1,0 +1,160 @@
+---
+name: ea-fc-trading
+description: "Use when trading EA FC Ultimate Team or analyzing market."
+version: 1.3.0
+author: Hermes Agent
+license: MIT
+platforms: [linux, macos, windows]
+metadata:
+  hermes:
+    tags: [EAFC, UltimateTeam, Trading, Futbin, FUTGG, Fodder, Investments, Gaming]
+    related_skills: [product-price-monitor, blocked-page-recovery]
+---
+
+# EA FC Ultimate Team Trading & Market Analysis
+
+Workflow for analyzing the EA Sports FC Ultimate Team transfer market, identifying investment opportunities, and generating actionable buy/sell signals for Console (PlayStation/Xbox) and PC.
+
+## Procedure
+
+### 1. Identify Context & Constraints
+- **Trading vs Investing (Core Distinction):**
+  - *Investing:* Multi-day to multi-week holding (e.g., fodder 84-88s, discard TOTWs, Marquee Matchups predictions). Coins remain locked until SBC drops or real-world events unfold. Focus on supply/demand macro cycles.
+  - *Trading / Flipping:* Short-window execution (minutes to hours). Coins never sleep; aim for continuous hourly velocity. Includes 59th-minute sniping, open bid wins during low-traffic hours, and chemistry style arbitrage.
+- **Unified Card System:** In FC 27, the legacy Rare vs Non-Rare (Common) card split is completely removed. Base Gold, Silver, and Bronze cards are unified into a single card type per tier. Never advise buying "non-rares" or "rares" — refer to base gold/silver/bronze cards and their rating/position.
+- **Holographic Cards (Regular & Pristine):** FC 27 introduces ultra-rare Holographic versions of special cards (TOTW, Icons, Heroes, Promos). They share the same in-game stats as standard items but carry animated foil visuals and massive progress value for the **FUT Gallery** (unlocking Gallery Tokens). Because supply is extremely limited, they trade at heavy coin premiums and offer high-margin flip opportunities for wealthy traders.
+- **Platform:** Distinguish Console (shared PS/Xbox market pool) vs PC (independent market with lower supply, different pricing, and higher volatility). Never mix console and PC pricing.
+- **Leak Verification & Attribution Standards:**
+  - NEVER report fan-made predictions or gaming blog speculation (e.g., sportsdunia, clickbait blogs) as confirmed leaks.
+  - Only report player names as leaked when directly confirmed by top-tier dataminers (FutSheriff, Fut Scoreboard) or extracted from live game code/web app assets.
+  - **Always Explicitly Tag Category:** Every recommendation/signal must carry an unmistakable tag:
+    - `[لیک قطعی / Confirmed Leak]` for verified datamined assets.
+    - `[پیش‌بینی / حدس و تحلیل]` for market hypotheses, predictions, or community expectations, ensuring the user never mistakes speculation for a factual leak.
+- **Telegram Formatting (RTL/LTR Clean Separation):**
+  - Never mix Persian and English words in the same line without code tags.
+  - Always isolate English card names, clubs, and chem styles in code blocks (e.g., `Saliba`, `AS Roma`, `Shadow`).
+  - Keep numbers, coin values, and ratings on dedicated lines.
+  - Standard output structure for investment signals (matches VIP channels with card image, targets, and holding horizon):
+    ```markdown
+    📢 [سیگنال سرمایه‌گذاری جدید / New Investment Signal]
+    
+    ![Player Name](image_url_if_available)
+    
+    • بازیکن: `Player Name`
+    • ریتینگ و نسخه: ۸۸ گلد / TOTW
+    • باشگاه و لیگ: `Club Name`
+    
+    • حداکثر قیمت خرید: ۱۴,۰۰۰ کوین
+    • مدت زمان نگهداری: تا پنجشنبه شب ساعت ۲۰:۳۰
+    • تارگت اول: ۱۷,۵۰۰ کوین
+    • تارگت دوم: ۱۹,۰۰۰ کوین
+    • سود خالص تخمینی: ۲,۶۲۵ کوین در هر کارت (با کسر ۵٪ مالیات)
+    • سطح ریسک: بسیار کم
+    ```
+- **Investment Portfolio Tracker & Weekly Performance Audit:**
+  - Every investment signal given must be logged into `/root/.hermes/data/ea_fc_investments.json` using `/root/.hermes/scripts/manage_investments.py`.
+  - Automatically evaluate each signal at its scheduled exit time against live FUTBIN prices.
+  - Calculate win/loss, profit in coins after EA 5% tax, and overall win rate %.
+  - Deliver a weekly performance report and breakdown of profits to the user.
+- **Budget/Risk Profile:**
+  - *Low Risk / Any Budget:* Discard/Low TOTW investing (downside capped by quick-sell floor).
+  - *Medium Risk:* Fodder investing (ratings 83-90) tied to the weekly content cycle.
+  - *Higher Risk / Active:* Meta player flipping and live Out of Packs (OOP) specials.
+
+### 2. Market Data Retrieval & WAF Fallback
+- **FUTBIN Search Snippet Bypass Technique:**
+  - Direct HTTP/browser calls to `futbin.com` frequently return HTTP 403 (Cloudflare Turnstile).
+  - To extract authentic FUTBIN prices without getting blocked, use `web_search` with targeted queries:
+    `site:futbin.com/27/player/ "Player Name"` or `"Player Name" "FUTBIN" "current price on FUT"`.
+  - Search engine caches frequently retain fresh FUTBIN page text containing exact console prices, price ranges, and ratings (e.g., `"His current price on FUT is X on PlayStation"`).
+- **FUT.GG Fallback for Fodder Tiers:**
+  - When scanning general rating tiers (83-90+), pivot to **FUT.GG** (`https://www.fut.gg/cheapest-by-rating/`).
+  - Extract directly from the TanStack Router hydration stream via standard HTTP GET (see `scripts/fetch_cheapest_fodder.py`).
+- **Cross-Database Price Caution:**
+  - When referencing specific player card prices (especially meta cards like Frimpong, Walker, Mendy), do NOT assert absolute coin values from third-party sources without verifying the exact version and rating shown in the user's reference app (FUTBIN). Provide relative criteria (e.g. "Buy at 15-20% below current lowest BIN") or prompt the user for their live app price if external scrapers return conflicting card editions.
+- **Tax Accounting:** Always calculate EA's **5% transfer tax**:
+  $$\text{Net Profit} = (\text{Sell Price} \times 0.95) - \text{Buy Price}$$
+  Never recommend a flip where margin after tax is less than 5% unless volume is high and guaranteed.
+- **Chart & Technical Analysis on FUTBIN Trends:**
+  - *Support & Resistance:* Identify historic 14-day price floors (buy zones) and ceilings (exit targets). Never buy into resistance or at the top of a multi-day rally.
+  - *Weekly Channel/Range Trading:* Meta cards oscillate within clear weekly channels. Buy at the bottom of the channel (Sunday night - Tuesday morning) and sell at the top (Thursday night - Friday).
+  - *Mean Reversion on Panic Dumps:* Sudden 10-20% vertical drops caused by lightning rounds or panic selling are prime rebound opportunities. Buy the dip at the bottom of the sell candle and sell the bounce 2-4 hours later.
+  - *Evolutions Breakouts:* Cards emerging from flat accumulation zones that break resistance after an Evo leak or release offer sharp multi-day upside.
+- **Manager & Consumable Exploits (Non-Player Trading):**
+  - *Extinct / Rare Managers:* Brazilian managers (due to zero Brazilian league in UT, vital for Vini/Militao chem) frequently go extinct at 5,000 coin cap. Snipe on 200-1,000 coins, sell instantly at 5,000. Rare nation managers (Norway for Haaland, Egypt for Salah, South Korea for Son, Colombia for Diaz) regularly trade between 2,500 and 5,000 coins; snipe them via bronze/silver filters at 200-300 coins.
+  - *Chemistry Style Weekly Wave (Shadow & Hunter):* Buy in bulk during Thursday reward supply drops when prices dip to 2,500-3,200 coins; relist during Saturday Weekend League peak demand at 4,500-5,000 coins.
+  - *Aesthetic & Viral Club Kits / Badges:* Certain rare silver/bronze kits (e.g., Venezia, retro designs, all-black kits, iconic South American or Japanese clubs) sell for 2,500-5,000 coins due to aesthetic hype. Win them on 150-250 open bids and list at premium BINs.
+
+### 3. Intra-Day Active Trading Methods (Flipping & Sniping)
+- **Chemistry Style Arbitrage (Shadow / Hunter Flipping):**
+  - Popular meta defenders and attackers are frequently listed by casual players at the base card's lowest BIN without factoring in applied Shadow or Hunter chemistry styles (which cost 3,500-4,500 coins standalone).
+  - Filter by player name + Chemistry Style: Shadow/Hunter + Max Buy Now at base floor.
+  - Relist immediately with a 1,500-3,000 coin premium for rapid sale to Weekend League players.
+- **Out of Packs (OOP) Campaign Execution:**
+  - When promo leaks confirm a meta player is in Friday's squad, their base card leaves packs for 7 days.
+  - Buy base cards on Tuesday/Wednesday before public hype builds.
+  - Do NOT sell on Friday evening during promo pack dumping; hold through the weekend as zero supply takes effect, and exit Sunday night or Monday.
+- **Live Marquee SBC Trading (Thursday 20:30 Iran / 18:00 UTC):**
+  - *Futbin Solution Flipping:* In the first 5-10 minutes of Marquee Matchups dropping, monitor Futbin's cheapest community solutions. Instantly snipe the 11 featured players at 500-800 coins and relist at 2,500-4,500 coins as thousands of copycat solvers buy the exact squad.
+  - *Chokepoint Position Sniping:* Derby teams typically have only 1-2 natural fullbacks (LB/RB). When formation requires them for chemistry, snipe club fullbacks at discard and relist near the 5,000 coin ceiling.
+- **Late-Night Open Bidding:**
+  - During late-night/early-morning hours in Europe, active listing competition drops sharply.
+  - Place bids on popular meta golds/specials ending within 3 minutes at 15-25% below lowest BIN.
+  - Relist immediately at 1-2 bid steps below lowest Buy Now for instant liquidation.
+- **59th-Minute Sniping:**
+  - Filter Max Buy Now 10-15% below instant market floor.
+  - Rapidly refresh and buy newly listed cards appearing at the 59th minute, then immediately relist at market price.
+- **Silver Player Open Bidding & Chokepoint Trading:**
+  - Because casual players rarely open silver packs, silver supply on the transfer market is remarkably thin.
+  - Uncontested open bids sit at discard floors (150-350 coins) during off-peak hours, while lowest BIN values for playable meta or top-5 league silvers (e.g. `Pisilli` 74, `Greaves` 74, `Hatate` 74) trade at 1,200 to 2,500 coins.
+  - Mass-bid at 250-400 coins, relist immediately at 1,400-1,800 Buy Now for >300% ROI per card with negligible downside.
+
+### 4. Weekly Market Rhythm Execution
+
+| Day | Market Behavior | Recommended Action |
+|---|---|---|
+| **Thursday** | Rivals rewards release. Heavy pack openings inject fresh supply and coins. | Buy meta gold and promo cards during initial reward panic dip; list Thursday night for WL prep. |
+| **Friday - Saturday** | Weekend League (Champions) begins. High demand for meta squads and chem styles. | Sell meta players into the Friday/Saturday afternoon demand peak. Do NOT hold meta cards past Saturday evening. |
+| **Sunday - Monday** | Champions sell-off and Squad Battles rewards. Market supply floods as players dump teams. | Massive dip/deflation window. Snipe meta cards and scoop up underpriced fodder. |
+| **Tuesday - Wednesday** | Major upgrade SBCs (Icon picks, Hero packs, 83x10s) frequently release. | Fodder and TOTW exit window. Liquidate investments into SBC demand spikes. |
+
+### 5. Marquee Matchups & Low-Rating Strategy
+- **Regular Marquee Matchups (Thursday 18:00 UTC / 17:00 UTC BST / 20:30 Iran):**
+  - Features 4 squads chosen strictly from upcoming weekend domestic league fixtures (Friday to Monday) or international fixtures during FIFA International Breaks.
+  - Domestic derbies and top-of-table clashes are prioritized.
+  - Never features UEFA Champions League games (those have already completed by Thursday).
+  - **Investment target:** Fullbacks (LB, LWB, RB, RWB) and wingers (LM, RM) from predicted clubs at discard floor (450-700 coins for base gold, 200-350 for silver).
+  - **Exit window:** Sell during Thursday evening peak (20:40 - 22:30 Iran time) into community hype as SBC solutions publish.
+- **UEFA Marquee Matchups (Tuesday 18:00 UTC / 17:00 UTC BST / 20:30 Iran):**
+  - Released only on active European competition weeks (UCL / UEL / UECL).
+  - Features 2 high-profile European clashes scheduled for Tuesday/Wednesday nights.
+  - **Investment target:** Base cards from the 4 involved European powerhouses, bought on Monday during Squad Battles reward lulls.
+
+### 6. Leak-Driven Trading (Twitter/X & Web Search)
+- **Monitoring Sources:** FutSheriff (@FutSheriff), Fut Scoreboard (@Fut_scoreboard), FUTZone, DonkTrading.
+- **Timing:** Leaks peak between 11:00 UTC and 17:00 UTC on weekdays.
+- **Action Playbook:**
+  - *Link Investing:* When an elite card leaks (e.g., French Real Madrid winger), immediately buy strong-link teammates/nation cards before official release.
+  - *SBC Preparation:* When high-demand SBCs leak (POTM, Icon/Hero picks), buy required fodder tiers (86-88s, TOTWs) 24-48 hours before official drop.
+  - *Crash Pre-emption:* When a promo version of an existing meta player leaks, sell the existing base/special version immediately before public panic dumping.
+
+### 7. Delivering Signals & Automated Reporting
+- **Telegram Formatting:**
+  - Structure each signal with: Card/Rating, Platform (Console vs PC), Buy Range, Sell Range, Net Profit (post-5% tax), Horizon, and Risk.
+  - For card visuals on Telegram, use markdown image syntax: `![Card Name](https://...)` to trigger native photo cards.
+- **Cronjob Prompt Authoring Rule:**
+  - **Never use invisible Unicode characters like U+200C (ZWNJ / نیم‌فاصله) in prompt arguments or scripts**; Hermes security filters block strings with U+200C as suspected injection. Author cron prompts in standard ASCII/English.
+
+## Pitfalls
+
+- **Asserting Unverified Absolute Prices Across Data Sources:** Recommending specific live coin figures from a secondary scraper (e.g. FUT.GG) when the user operates on FUTBIN with different card ratings/versions; always state relative snipe margins (e.g., "15% under lowest BIN") or confirm the exact card version.
+- **Failing to Leverage Search Engine Snippets for WAF-Protected FUTBIN:** Trying to solve Cloudflare Turnstile on `futbin.com` directly instead of querying `site:futbin.com/27/player/ "Player Name"` via `web_search`, which delivers live indexed pricing and metadata cleanly.
+- **Neglecting EA 5% Tax:** Calculating gross profit without tax turns a supposed 4% gain into a net coin loss.
+- **Mixing Platform Markets:** Recommending a PC price to a PlayStation user or vice versa; PC market supply is significantly smaller and prices can deviate by 20-50%.
+- **Confusing Regular and UEFA Marquee Matchups:** Recommending Champions League matches for Thursday's Marquee Matchups; Thursday is exclusively weekend domestic leagues (or international during breaks). UCL is Tuesday UEFA Marquee Matchups only.
+- **Holding Meta Players Past Weekend League:** Holding high-rated gold meta cards through Sunday leads to severe depreciation as supply outpaces demand.
+- **Chasing SBC Spikes Late:** Buying fodder after an SBC drops and prices have already surged 30% usually leads to buying the top. Buy during reward lulls, sell into the hype.
+- **Dumping OOP Investments Too Early on Friday:** Liquidating Out-of-Packs base cards during Friday evening's initial promo pack dump when supply from store pack openings is temporarily high; true OOP scarcity manifests across Saturday night through Monday.
+- **Buying Late into Marquee Matchup Solutions:** Purchasing players from Futbin's top SBC solution 20-30 minutes after release; at that stage cards are at their peak bubble price and about to crash as new alternative solutions displace them.
+- **Presenting Clickbait Blog Predictions as Confirmed Leaks:** Quoting generic SEO/prediction blog articles as leaked cards; always verify against primary dataminers (`FutSheriff`, `Fut Scoreboard`) or label explicitly as speculation/prediction.
+- **Invisible Unicode (U+200C) in Automated Prompts:** Putting Persian zero-width non-joiners inside cron prompt parameters triggers tool argument rejection. Author automated prompts in clean ASCII or English.

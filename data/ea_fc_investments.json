@@ -1,0 +1,11 @@
+{
+  "investments": [],
+  "stats": {
+    "total_signals": 0,
+    "active": 0,
+    "wins": 0,
+    "losses": 0,
+    "total_net_profit_coins": 0,
+    "win_rate_percent": 0.0
+  }
+}
