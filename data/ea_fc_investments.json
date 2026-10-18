@@ -17,11 +17,29 @@
       "net_profit_coins": null,
       "roi_percent": null,
       "closed_at": null
+    },
+    {
+      "id": "INV-002",
+      "created_at": "2026-10-18 08:22:34 UTC",
+      "player_name": "Phil Foden",
+      "rating": 84,
+      "card_type": "Base Gold",
+      "buy_price": 750,
+      "target_1": 1500,
+      "target_2": 1900,
+      "horizon": "سه‌شنبه یا چهارشنبه‌شب با عرضه SBCهای تکرارپذیر",
+      "risk": "صفر درصد (کف دیسکارد)",
+      "image_url": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,width=300,format=auto/2027/player-item/27-237692.3be5c1faa8b96242c3be4dc9c13d49563c4bd279d1a935d190225e1a08f4bfa4.webp",
+      "status": "ACTIVE",
+      "exit_price": null,
+      "net_profit_coins": null,
+      "roi_percent": null,
+      "closed_at": null
     }
   ],
   "stats": {
-    "total_signals": 1,
-    "active": 1,
+    "total_signals": 2,
+    "active": 2,
     "wins": 0,
     "losses": 0,
     "total_net_profit_coins": 0,
