@@ -30,6 +30,8 @@ Workflow for analyzing the EA Sports FC Ultimate Team transfer market, identifyi
   - **Always Explicitly Tag Category:** Every recommendation/signal must carry an unmistakable tag:
     - `[لیک قطعی / Confirmed Leak]` for verified datamined assets.
     - `[پیش‌بینی / حدس و تحلیل]` for market hypotheses, predictions, or community expectations, ensuring the user never mistakes speculation for a factual leak.
+- **Player Image ID Verification Rule:**
+  Never grab player card image assets without verifying that the internal EA/database ID matches the exact player name. Always verify the page title or player slug (e.g. ensuring ID is not accidentally another player like Sam Kerr instead of Ada Hegerberg).
 - **Telegram Formatting (RTL/LTR Clean Separation):**
   - Never mix Persian and English words in the same line without code tags.
   - Always isolate English card names, clubs, and chem styles in code blocks (e.g., `Saliba`, `AS Roma`, `Shadow`).
