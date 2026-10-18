@@ -1,7 +1,7 @@
 ---
 name: ea-fc-trading
 description: "Use when trading EA FC Ultimate Team or analyzing market."
-version: 1.3.0
+version: 1.4.0
 author: Hermes Agent
 license: MIT
 platforms: [linux, macos, windows]
@@ -55,7 +55,10 @@ Workflow for analyzing the EA Sports FC Ultimate Team transfer market, identifyi
   - Every investment signal given must be logged into `/root/.hermes/data/ea_fc_investments.json` using `/root/.hermes/scripts/manage_investments.py`.
   - Automatically evaluate each signal at its scheduled exit time against live FUTBIN prices.
   - Calculate win/loss, profit in coins after EA 5% tax, and overall win rate %.
-  - Deliver a weekly performance report and breakdown of profits to the user.
+  - Deliver a weekly performance report and breakdown of profits to the user (scheduled every Monday morning).
+- **Knowledge Synchronization & GitHub Backup Automation:**
+  - All FC 27 skills, user memories, portfolio records, and cron jobs are continuously backed up to the private GitHub repository (`https://github.com/hesamkhtar/backup.git`).
+  - Synchronized automatically every Sunday at midnight UTC via `scripts/sync_github_backup.py`, featuring a one-command `restore.sh` bootstrap for new Hermes environments.
 - **Budget/Risk Profile:**
   - *Low Risk / Any Budget:* Discard/Low TOTW investing (downside capped by quick-sell floor).
   - *Medium Risk:* Fodder investing (ratings 83-90) tied to the weekly content cycle.
@@ -92,6 +95,7 @@ Workflow for analyzing the EA Sports FC Ultimate Team transfer market, identifyi
   - Relist immediately with a 1,500-3,000 coin premium for rapid sale to Weekend League players.
 - **Out of Packs (OOP) Campaign Execution:**
   - When promo leaks confirm a meta player is in Friday's squad, their base card leaves packs for 7 days.
+  - **High-End vs Budget Meta OOP Rule:** Do NOT buy expensive top-tier gold cards (e.g., Mbappe, Valverde, Vini) expecting OOP price surges; community panic-sells older high-tier versions to fund the new promo item, causing net depreciation. Target ONLY budget meta cards (under 30,000 coins) that casual/competitive players retain in active squads while pack supply halts.
   - Buy base cards on Tuesday/Wednesday before public hype builds.
   - Do NOT sell on Friday evening during promo pack dumping; hold through the weekend as zero supply takes effect, and exit Sunday night or Monday.
 - **Live Marquee SBC Trading (Thursday 20:30 Iran / 18:00 UTC):**

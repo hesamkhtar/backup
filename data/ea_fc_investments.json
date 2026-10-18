@@ -1,8 +1,27 @@
 {
-  "investments": [],
+  "investments": [
+    {
+      "id": "INV-001",
+      "created_at": "2026-10-18 08:09:14 UTC",
+      "player_name": "Ada Hegerberg",
+      "rating": 85,
+      "card_type": "Base Gold",
+      "buy_price": 2100,
+      "target_1": 3500,
+      "target_2": 4000,
+      "horizon": "چهارشنبه‌شب (۲۱ اکتبر) ساعت ۲۰:۳۰",
+      "risk": "بسیار کم (کف قیمتی)",
+      "image_url": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,width=300,format=auto/2027/player-item/27-227125.c4a05b4fc5aa35bfbf6d8a3a83a84b02615bc40d6f6796eb0cc14d1c7cf79be8.webp",
+      "status": "ACTIVE",
+      "exit_price": null,
+      "net_profit_coins": null,
+      "roi_percent": null,
+      "closed_at": null
+    }
+  ],
   "stats": {
-    "total_signals": 0,
-    "active": 0,
+    "total_signals": 1,
+    "active": 1,
     "wins": 0,
     "losses": 0,
     "total_net_profit_coins": 0,
