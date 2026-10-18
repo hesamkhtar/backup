@@ -71,11 +71,29 @@
       "net_profit_coins": null,
       "roi_percent": null,
       "closed_at": null
+    },
+    {
+      "id": "INV-005",
+      "created_at": "2026-10-18 10:50:13 UTC",
+      "player_name": "Pedro Neto",
+      "rating": 81,
+      "card_type": "Base Gold",
+      "buy_price": 850,
+      "target_1": 1800,
+      "target_2": 2400,
+      "horizon": "یکشنبه یا دوشنبه آینده پس از تثبیت خروج از پک‌ها (OOP)",
+      "risk": "بسیار کم (کف قیمت ریتینگ ۸۱)",
+      "image_url": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,width=300,format=auto/2027/player-item/27-238616.webp",
+      "status": "ACTIVE",
+      "exit_price": null,
+      "net_profit_coins": null,
+      "roi_percent": null,
+      "closed_at": null
     }
   ],
   "stats": {
-    "total_signals": 4,
-    "active": 4,
+    "total_signals": 5,
+    "active": 5,
     "wins": 0,
     "losses": 0,
     "total_net_profit_coins": 0,

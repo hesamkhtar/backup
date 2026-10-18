@@ -38,10 +38,13 @@ Workflow for analyzing the EA Sports FC Ultimate Team transfer market, identifyi
     ```
   - This captures the 100% genuine live page: authentic card, exact stats/playstyles, live Lowest BIN, recent sales history, and price momentum.
   - NEVER fabricate, simulate, or generate fake HTML cards. Always capture the real, authentic web page from FUT.GG.
-- **FUTBIN Visual Card Delivery (User Style Rule):**
-  - When presenting investment signals, do NOT send raw standalone player headshots or third-party webp cutouts. The user explicitly expects the complete **FUTBIN mobile app card view** (showing the player card, live price, trend percentage, recent listing grid, and price trend chart).
-  - Use `/root/.hermes/scripts/render_futbin_card.py` (via headless Chromium) to render the screenshot to `/root/.hermes/cache/futbin_card_<player>.png`.
-  - Send the generated image directly via Telegram native media syntax: `MEDIA:/root/.hermes/cache/futbin_card_<player>.png`.
+- **Official FUT.GG Card Visual Delivery (Strict Anti-Fabrication Rule):**
+  - Never fabricate, mock up, or simulate card images using custom HTML or scripts. The user strictly expects genuine, official screenshots directly from trusted database sources.
+  - Use headless Chromium to capture authentic screenshots directly from the live player page on **FUT.GG** (`https://www.fut.gg/players/...`):
+    ```bash
+    /root/.hermes/tools/chromium-1208/chrome-linux64/chrome --headless --no-sandbox --hide-scrollbars --virtual-time-budget=6000 --window-size=1150,720 --screenshot=/root/.hermes/cache/futgg_card.png "URL"
+    ```
+  - Send the real screenshot via Telegram native media syntax: `MEDIA:/root/.hermes/cache/futgg_card.png`.
 - **Telegram Formatting (RTL/LTR Clean Separation):**
   - Never mix Persian and English words in the same line without code tags.
   - Always isolate English card names, clubs, and chem styles in code blocks (e.g., `Saliba`, `AS Roma`, `Shadow`).
@@ -163,7 +166,10 @@ Workflow for analyzing the EA Sports FC Ultimate Team transfer market, identifyi
 
 ## Pitfalls
 
-- **Sending Raw Cutout Assets Instead of FUTBIN Mobile Interface:** Sending standalone cutout images of players; the user explicitly requires the authentic FUTBIN mobile interface screenshot displaying the card alongside live price, trend, price range, and the price trend chart. Use `render_futbin_card.py` via headless Chrome.
+- **Outdated Club/Transfer Assumptions in Squad Recommendations:** Never assume a player's club or chemistry links without verifying their active club in the current game database (e.g., Rodrigo De Paul transferred to Inter Miami CF in MLS, not Atlético Madrid). Outdated transfer assumptions ruin squad chemistry recommendations. Always verify current club affiliation before asserting chemistry links.
+- **Evaluating Midfield Mobility by Acceleration & Agility, Not Just Face Pace:** Never recommend a midfielder as mobile/fast based solely on overall Pace; check Acceleration, Agility, and body type. Players with low acceleration and agility (e.g., Tchouaméni with 67 Acceleration / 68 Agility) feel heavy, clunky, and sluggish to active competitive players regardless of raw face pace. When users request responsive, fast midfielders, prioritize high Acceleration (80+) and Agility/Dribbling (80+) or Lengthy sprint mechanics (e.g., Kika Nazareth, Khéphren Thuram) over purely defensive anchors.
+- **Fabricating / Simulating Card Screenshots with HTML:** Synthesizing custom HTML cards or simulated app interfaces; the user strictly rejects fake/synthetic mockups. Always capture authentic screenshots directly from FUT.GG using headless Chromium.
+- **Squad Chemistry & Midfield Balance Misalignment:** Recommending tactical replacements that dismantle midfield balance (e.g. replacing an agile box-to-box midfielder like Geyoro in a 4-3-1-2 with a heavy holding CDM like Tchouaméni); preserve role differentiation (central anchor, agile box-to-box runner, playmaker) and club/nation chemistry links.
 - **Confusing Player IDs in Asset Scraping:** Fetching player card images without strict verification against player name and title (e.g. accidentally loading Sam Kerr ID 227125 instead of Ada Hegerberg ID 227310). Always double-check database metadata against the target player.
 - **Asserting Unverified Absolute Prices Across Data Sources:** Recommending specific live coin figures from a secondary scraper (e.g. FUT.GG) when the user operates on FUTBIN with different card ratings/versions; always state relative snipe margins (e.g., "15% under lowest BIN") or confirm the exact card version.
 - **Failing to Leverage Search Engine Snippets for WAF-Protected FUTBIN:** Trying to solve Cloudflare Turnstile on `futbin.com` directly instead of querying `site:futbin.com/27/player/ "Player Name"` via `web_search`, which delivers live indexed pricing and metadata cleanly.

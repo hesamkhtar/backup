@@ -3,3 +3,5 @@ Plays EA FC Ultimate Team on PlayStation (Console). Trades and invests across al
 User prefers clean separation between Persian and English text to avoid bidirectional (RTL/LTR) formatting issues on Telegram. Avoid mixing Latin player names, numbers, and Persian words in the same line without code blocks or separate lines.
 §
 Expects investment signals in VIP channel format (card image, buy price, holding duration, target 1 & 2, profit after 5% tax) and persistent tracking of all signals with weekly win/loss performance reports.
+§
+Insists on 100% genuine screenshots directly from official database sources (specifically approved FUT.GG); strictly rejects synthetic or simulated HTML/mockup cards.

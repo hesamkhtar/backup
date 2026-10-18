@@ -3,3 +3,7 @@ FUTBIN triggers Cloudflare Turnstile (HTTP 403 / cf-mitigated: challenge). Use F
 In EA FC 27, card rarities are unified (no Rare vs Non-Rare/Common distinction for base gold/silver/bronze cards). Holographic cards (Regular and Pristine) exist as ultra-rare animated foil variants tied to FUT Gallery progression. Futbin website enforces Cloudflare Turnstile; fetch prices via search indexing or direct API endpoints rather than raw GET scraping.
 §
 FC 27 trading environment: GitHub backup repo configured at https://github.com/hesamkhtar/backup (auto-synced weekly via /root/.hermes/scripts/sync_github_backup.py). Investment portfolio database is at /root/.hermes/data/ea_fc_investments.json, tracked and audited via /root/.hermes/scripts/manage_investments.py.
+§
+Headless Chromium (/root/.hermes/tools/chromium-1208/chrome-linux64/chrome) with --no-sandbox and --virtual-time-budget=6000 captures live FUT.GG pages cleanly with zero Cloudflare challenge. FUTBIN blocks headless browsers with Turnstile.
+§
+FC 27 investments logged to /root/.hermes/data/ea_fc_investments.json via manage_investments.py. Weekly backup runs via sync_github_backup.py to GitHub repo hesamkhtar/backup.
