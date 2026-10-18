@@ -30,8 +30,14 @@ Workflow for analyzing the EA Sports FC Ultimate Team transfer market, identifyi
   - **Always Explicitly Tag Category:** Every recommendation/signal must carry an unmistakable tag:
     - `[لیک قطعی / Confirmed Leak]` for verified datamined assets.
     - `[پیش‌بینی / حدس و تحلیل]` for market hypotheses, predictions, or community expectations, ensuring the user never mistakes speculation for a factual leak.
-- **Player Image & ID Verification Rule:**
-  Never grab player card image assets without verifying that the internal EA/database ID matches the exact player name. Always verify the page title or player slug (e.g. ensuring ID is not accidentally another player like Sam Kerr instead of Ada Hegerberg).
+- **Primary Visual & Pricing Source (FUT.GG):**
+  - Unlike FUTBIN which blocks headless browsers with Cloudflare Turnstile, **FUT.GG** (`https://www.fut.gg/players/...`) renders without bot walls.
+  - Headless Chromium captures authentic, official web screenshots from FUT.GG directly:
+    ```bash
+    /root/.hermes/tools/chromium-1208/chrome-linux64/chrome --headless --no-sandbox --hide-scrollbars --virtual-time-budget=6000 --window-size=1150,720 --screenshot=/root/.hermes/cache/futgg_card.png "URL"
+    ```
+  - This captures the 100% genuine live page: authentic card, exact stats/playstyles, live Lowest BIN, recent sales history, and price momentum.
+  - NEVER fabricate, simulate, or generate fake HTML cards. Always capture the real, authentic web page from FUT.GG.
 - **FUTBIN Visual Card Delivery (User Style Rule):**
   - When presenting investment signals, do NOT send raw standalone player headshots or third-party webp cutouts. The user explicitly expects the complete **FUTBIN mobile app card view** (showing the player card, live price, trend percentage, recent listing grid, and price trend chart).
   - Use `/root/.hermes/scripts/render_futbin_card.py` (via headless Chromium) to render the screenshot to `/root/.hermes/cache/futbin_card_<player>.png`.
