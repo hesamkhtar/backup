@@ -1,7 +1,7 @@
 ---
 name: ea-fc-trading
 description: "Use when trading EA FC Ultimate Team or analyzing market."
-version: 1.4.0
+version: 1.5.0
 author: Hermes Agent
 license: MIT
 platforms: [linux, macos, windows]
@@ -50,22 +50,41 @@ Workflow for analyzing the EA Sports FC Ultimate Team transfer market, identifyi
 - **Official FUT.GG Card Visual Delivery (Strict Anti-Fabrication Rule):**
   - Never fabricate, mock up, or simulate card images using custom HTML or scripts. The user strictly expects genuine, official screenshots directly from trusted database sources.
   - Send the real screenshot via Telegram native media syntax: `MEDIA:/root/.hermes/cache/futgg_card.png`.
-- **Concise Signal Delivery Mode:**
-  - When the user requests brief or summarized signals, strip all background prose and deliver ONLY the core actionables:
-    ```markdown
-    MEDIA:/root/.hermes/cache/futgg_player.png
-
-    📢 **سیگنال: `Player Name`**
-    • ریتینگ: XX
-    • قیمت خرید: Y کوین
-    • تارگت فروش: Z کوین
-    • مدت زمان نگهداری: تا تاریخ/ساعت مشخص
-    ```
+- **Standalone Signal Delivery Rule (One Card Per Message):**
+  - Never bundle multiple player investment signals into a single consolidated message unless the user explicitly requests an aggregate summary list.
+  - Deliver each signal as its own dedicated standalone message.
 - **Screenshot Delivery Rule (Profit Proof Only):**
   - Do NOT send screenshots with regular daily signals or routine alerts (keeps chat fast and clean).
   - ONLY capture and send an official, authentic FUT.GG screenshot when reporting that a target was hit or auditing realized profit as visual proof.
+- **Standalone Profit & Exit Alerts (Zero Noise):**
+  - NEVER bundle profit reports with general market summaries, leaks, or other cards.
+  - When an active investment hits its target price, issue a dedicated, standalone alert quoting the exact original purchase signal:
+    ```markdown
+    🎯 [رسیدن به تارگت و خروج / Target Hit & Sell Alert]
+    MEDIA:/root/.hermes/cache/futgg_card.png
+    
+    • بازیکن: `Player Name`
+    • قیمت خریدی که گفتم: X کوین
+    • قیمت فروش زنده الان: Y کوین
+    • سود خالص هر کارت: Z کوین
+    • اقدام: همین حالا بفروشید و کوین‌ها را نقد کنید!
+    ```
 - **Concise Signal Rule with One-Line Reason Tag:**
-  Deliver signals with strictly the core trade data (Card, Rating, Buy Price, Target 1 & 2, Horizon, Risk) plus an ultra-concise, single-line reason tag indicating the underlying catalyst (e.g., `• دلیل: مسابقات مارکی`, `• دلیل: خروج از پک (OOP)`, `• دلیل: ایوولوشن جدید`, `• دلیل: کف فادر برای اس‌بی‌سی`). Do NOT write long explanatory paragraphs unless requested.
+  Every signal must contain ONLY the core actionable fields without explanatory prose, finished by an ultra-concise 1-line catalyst tag:
+  ```markdown
+  📢 **سیگنال: `Player Name`**
+  • ریتینگ و پست: XX OVR (POS)
+  • باشگاه و لیگ: `Club Name`
+  • قیمت خرید: Y کوین
+  • تارگت اول: Z کوین
+  • تارگت دوم: W کوین
+  • زمان صبر: تا تاریخ/ساعت مشخص
+  • سطح ریسک: صفر درصد / بسیار کم
+  • دلیل: مسابقات مارکی / خروج از پک (OOP) / ایوولوشن جدید / کف فادر
+  ```
+- **Boundary Evaluation for Leaked Evolutions (Asymmetric Risk Assessment):**
+  - When analyzing candidate cards that sit right on the leaked rating boundary (e.g. an 80 OVR card when the leak says "Max 79-80 OVR"), explicitly warn that EA frequently trims boundary numbers by 1 rating or adds unannounced secondary stat ceilings (e.g. Max Pace 75/78).
+  - Always quantify the exact **Asymmetric Risk**: compare the current market price against the card's hard discard floor (e.g., buying an 80 OVR at 850 coins has a 650 coin discard floor = 200 coin max downside vs 10,000 coin extinct cap upside = 1000%+ ROI). If downside is negligible (<250 coins), recommend limited speculative buys (5-10 cards).
 - **Clean Leak Presentation (Strict Block Separation):**
   - Never mix lists of leaked players inside long analytical paragraphs.
   - Always present leaks in two strictly separated blocks:
@@ -159,6 +178,9 @@ Workflow for analyzing the EA Sports FC Ultimate Team transfer market, identifyi
 - **Live Marquee SBC Trading (Thursday 20:30 Iran / 18:00 UTC):**
   - *Futbin Solution Flipping:* In the first 5-10 minutes of Marquee Matchups dropping, monitor Futbin's cheapest community solutions. Instantly snipe the 11 featured players at 500-800 coins and relist at 2,500-4,500 coins as thousands of copycat solvers buy the exact squad.
   - *Chokepoint Position Sniping:* Derby teams typically have only 1-2 natural fullbacks (LB/RB). When formation requires them for chemistry, snipe club fullbacks at discard and relist near the 5,000 coin ceiling.
+- **Club-Specific Requirement Squeezes (Showdown & Club SBC Spikes):**
+  - When an SBC (e.g. Showdown, Player POTM) mandates a specific club requirement (e.g., "Min. 1 player from Manchester United") or coincides with a targeted Evolution (e.g. fullbacks like Dalot/Shaw fitting `Side Step`), low-rated cards from that club experience an acute supply squeeze (e.g., jumping from 700 to 10k-35k coins).
+  - *Execution Rule:* Immediately audit club inventory for tradeable players from the affected club and liquidate 100% of holdings directly into the initial 24-hour hype peak. Never hold through the SBC window, as reward pack supply rapidly deflates the bubble.
 - **Late-Night Open Bidding:**
   - During late-night/early-morning hours in Europe, active listing competition drops sharply.
   - Place bids on popular meta golds/specials ending within 3 minutes at 15-25% below lowest BIN.
@@ -221,8 +243,9 @@ Workflow for analyzing the EA Sports FC Ultimate Team transfer market, identifyi
 - **Confusing Player IDs in Asset Scraping:** Fetching player card images without strict verification against player name and title (e.g. accidentally loading Sam Kerr ID 227125 instead of Ada Hegerberg ID 227310). Always double-check database metadata against the target player.
 - **Asserting Unverified Absolute Prices Across Data Sources:** Recommending specific live coin figures from a secondary scraper (e.g. FUT.GG) when the user operates on FUTBIN with different card ratings/versions; always state relative snipe margins (e.g., "15% under lowest BIN") or confirm the exact card version.
 - **Failing to Leverage Search Engine Snippets for WAF-Protected FUTBIN:** Trying to solve Cloudflare Turnstile on `futbin.com` directly instead of querying `site:futbin.com/27/player/ "Player Name"` via `web_search`, which delivers live indexed pricing and metadata cleanly.
+- **Holding Inflated Club-Specific Cards Past the Initial SBC Squeeze:** Failing to sell players that surged solely due to a club requirement (e.g., Man Utd golds during Showdown SBCs) within the first 24-48 hours; prices inevitably collapse as players open weekly tradeable packs.
 - **Neglecting EA 5% Tax:** Calculating gross profit without tax turns a supposed 4% gain into a net coin loss.
-- **Mixing Platform Markets:** Recommending a PC price to a PlayStation user or vice versa; PC market supply is significantly smaller and prices can deviate by 20-50%.
+- **Mixing Platform Markets:** Recommending a PC price to a PlayStation user or vice versa; PC market supply is significantly کمتر and prices can deviate by 20-50%.
 - **Confusing Regular and UEFA Marquee Matchups:** Recommending Champions League matches for Thursday's Marquee Matchups; Thursday is exclusively weekend domestic leagues (or international during breaks). UCL is Tuesday UEFA Marquee Matchups only.
 - **Holding Meta Players Past Weekend League:** Holding high-rated gold meta cards through Sunday leads to severe depreciation as supply outpaces demand.
 - **Chasing SBC Spikes Late:** Buying fodder after an SBC drops and prices have already surged 30% usually leads to buying the top. Buy during reward lulls, sell into the hype.

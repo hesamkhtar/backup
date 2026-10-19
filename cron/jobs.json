@@ -3,7 +3,7 @@
     {
       "id": "60f09e3282bc",
       "name": "fc27-leak-market-monitor",
-      "prompt": "You are the FC 27 Ultimate Team Trading and Investment Scanner for PlayStation (Console).\nImportant Rules:\n1. Card rarities are unified in FC 27 - NO Rare vs Non-Rare distinction; base cards in each tier are unified.\n2. Clean Formatting: Keep Leaks organized into distinct separate blocks:\n   - Block A: List of Leaked Players (Cards, Ratings, Positions, Promos) cleanly in bullet points without long paragraphs.\n   - Block B: Event & System Details (Short summary of dates, mechanics, evos).\n   - Block C: Signals (Short & concise trade data: Card, Rating, Buy Price, Target 1 & 2, Horizon, Risk, plus a 1-line concise reason tag like: Reason: Marquee Matchups / OOP / New Evo / Fodder Floor). Do NOT add lengthy paragraphs.\n3. Check continuity: If a leak or signal was already reported and unchanged, do not repeat it.\n4. Distinguish confirmed leaks [Confirmed Leak] from speculation [Prediction].\n5. RTL/LTR separation: Keep English names in code tags (`Name`) and numbers on separate lines.",
+      "prompt": "You are the FC 27 Ultimate Team Trading and Investment Scanner for PlayStation (Console).\nImportant Rules:\n1. Card rarities are unified in FC 27 - NO Rare vs Non-Rare distinction; base cards in each tier are unified.\n2. STANDALONE PROFIT REPORTS: When an active investment hits its target price, report ONLY that profit exit cleanly. Format:\n   🎯 [رسیدن به تارگت و زمان فروش / Target Hit & Sell Alert]\n   • بازیکن: `Player Name`\n   • قیمت خریدی که گفتم: X کوین\n   • قیمت فروش زنده الان: Y کوین\n   • سود خالص به دست آمده: Z کوین\n   • تصویر سند قیمت از FUT.GG\n   Do NOT mix profit reports with leaks, news, or other unrelated cards. Send it clean and focused on that specific trade.\n3. LEAKS: Report leaks ONLY when there are genuinely new confirmed leaks, in clean separate blocks without long paragraphs.\n4. If NO cards hit targets and NO new leaks exist, output exactly [SILENT] to avoid cluttering the user's chat.\n5. RTL/LTR separation: Keep English names in code tags (`Name`) and numbers on separate lines.",
       "skills": [
         "ea-fc-trading"
       ],
@@ -27,15 +27,15 @@
       "schedule_display": "every 120m",
       "repeat": {
         "times": null,
-        "completed": 17
+        "completed": 21
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-10-17T20:06:45.497283+00:00",
-      "next_run_at": "2026-10-19T11:55:27.595723+00:00",
-      "last_run_at": "2026-10-19T09:55:27.595723+00:00",
+      "next_run_at": "2026-10-19T21:38:54.165765+00:00",
+      "last_run_at": "2026-10-19T19:38:54.165765+00:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -54,9 +54,9 @@
       "enabled_toolsets": null,
       "workdir": null,
       "last_dispatch": {
-        "scheduled_at": "2026-10-19T09:23:10.217047+00:00",
-        "dispatched_at": "2026-10-19T09:23:47.192312+00:00",
-        "lateness_seconds": 37.0,
+        "scheduled_at": "2026-10-19T19:08:57.275406+00:00",
+        "dispatched_at": "2026-10-19T19:09:38.150589+00:00",
+        "lateness_seconds": 40.9,
         "kind": "on_time"
       },
       "fire_claim": null
@@ -138,15 +138,15 @@
       "schedule_display": "0 17 * * *",
       "repeat": {
         "times": null,
-        "completed": 1
+        "completed": 2
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-10-17T20:20:44.235763+00:00",
-      "next_run_at": "2026-10-19T17:00:00+00:00",
-      "last_run_at": "2026-10-18T17:05:20.631177+00:00",
+      "next_run_at": "2026-10-20T17:00:00+00:00",
+      "last_run_at": "2026-10-19T17:11:32.177155+00:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -165,9 +165,9 @@
       "enabled_toolsets": null,
       "workdir": null,
       "last_dispatch": {
-        "scheduled_at": "2026-10-18T17:00:00+00:00",
-        "dispatched_at": "2026-10-18T17:00:02.219237+00:00",
-        "lateness_seconds": 2.2,
+        "scheduled_at": "2026-10-19T17:00:00+00:00",
+        "dispatched_at": "2026-10-19T17:00:21.859456+00:00",
+        "lateness_seconds": 21.9,
         "kind": "on_time"
       },
       "fire_claim": null
@@ -282,5 +282,5 @@
       "workdir": null
     }
   ],
-  "updated_at": "2026-10-19T11:07:01.487461+00:00"
+  "updated_at": "2026-10-19T19:41:08.974351+00:00"
 }

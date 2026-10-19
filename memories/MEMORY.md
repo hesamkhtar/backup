@@ -11,3 +11,5 @@ FC 27 investments logged to /root/.hermes/data/ea_fc_investments.json via manage
 FUT.GG has no Cloudflare Turnstile blocks and serves live PlayStation market data and authentic card assets without login, unlike FUTBIN which 403s. Headless Chromium / browser_exec captures live pages reliably.
 §
 FUT.GG is the primary data source for EA FC player stats and market prices because FUTBIN blocks headless/script access with Cloudflare Turnstile (HTTP 403). GitHub backup for skills, memories, scripts, and cron configs is repo hesamkhtar/backup via /root/.hermes/scripts/sync_github_backup.py (excludes ephemeral investment data).
+§
+FUTBIN blocks automated scrapers with Cloudflare Turnstile 403. Use FUT.GG (fut.gg) as primary unblocked data and visual source for EA FC Ultimate Team. In headless Chromium on Linux, pass --disable-gpu to prevent GPU rendering timeouts.
