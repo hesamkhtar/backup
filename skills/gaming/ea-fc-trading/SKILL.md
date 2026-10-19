@@ -61,8 +61,8 @@ Workflow for analyzing the EA Sports FC Ultimate Team transfer market, identifyi
     • تارگت فروش: Z کوین
     • مدت زمان نگهداری: تا تاریخ/ساعت مشخص
     ```
-- **Concise Signal Rule:**
-  Deliver signals in a single concise message containing strictly the core trade data (Card, Rating, Buy Price, Target 1 & 2, Horizon, Risk). Do NOT append background explanations, market rationales, or justifications unless the user explicitly asks for them.
+- **Concise Signal Rule with One-Line Reason Tag:**
+  Deliver signals with strictly the core trade data (Card, Rating, Buy Price, Target 1 & 2, Horizon, Risk) plus an ultra-concise, single-line reason tag indicating the underlying catalyst (e.g., `• دلیل: مسابقات مارکی`, `• دلیل: خروج از پک (OOP)`, `• دلیل: ایوولوشن جدید`, `• دلیل: کف فادر برای اس‌بی‌سی`). Do NOT write long explanatory paragraphs unless requested.
 - **Clean Leak Presentation (Strict Block Separation):**
   - Never mix lists of leaked players inside long analytical paragraphs.
   - Always present leaks in two strictly separated blocks:

@@ -2,7 +2,7 @@ Plays EA FC Ultimate Team on PlayStation (Console). Trades and invests across al
 §
 User prefers clean separation between Persian and English text to avoid bidirectional (RTL/LTR) formatting issues on Telegram. Avoid mixing Latin player names, numbers, and Persian words in the same line without code blocks or separate lines.
 §
-Expects investment signals in VIP format (authentic FUT.GG screenshot, buy price, targets 1 & 2, net profit, horizon, risk). Deliver each signal as a separate standalone message (1 signal per message). Send concise core data without reasoning unless requested. Track all signals persistently with weekly audit.
+Format: Card, Rating, Buy Price, Target 1 & 2, Horizon, Risk, plus a one-line ultra-concise reason tag (e.g. '• دلیل: مسابقات مارکی' or '• دلیل: خروج از پک (OOP)' or '• دلیل: ایوولوشن'). Deliver each signal as a separate standalone message (1 signal per message). No lengthy paragraphs.
 §
 Insists on 100% genuine screenshots directly from official database sources (specifically approved FUT.GG); strictly rejects synthetic or simulated HTML/mockup cards.
 §
