@@ -27,15 +27,15 @@
       "schedule_display": "every 120m",
       "repeat": {
         "times": null,
-        "completed": 15
+        "completed": 16
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-10-17T20:06:45.497283+00:00",
-      "next_run_at": "2026-10-19T08:53:59.170006+00:00",
-      "last_run_at": "2026-10-19T04:53:12.576118+00:00",
+      "next_run_at": "2026-10-19T11:23:47.234357+00:00",
+      "last_run_at": "2026-10-19T07:23:10.217047+00:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -54,14 +54,14 @@
       "enabled_toolsets": null,
       "workdir": null,
       "last_dispatch": {
-        "scheduled_at": "2026-10-19T06:53:12.576118+00:00",
-        "dispatched_at": "2026-10-19T06:53:59.131750+00:00",
-        "lateness_seconds": 46.6,
+        "scheduled_at": "2026-10-19T09:23:10.217047+00:00",
+        "dispatched_at": "2026-10-19T09:23:47.192312+00:00",
+        "lateness_seconds": 37.0,
         "kind": "on_time"
       },
       "fire_claim": {
-        "at": "2026-10-19T07:21:41.361389+00:00",
-        "by": "ip-172-26-7-25:26758:60f4b93ac2414480a96ba857f2a438c2"
+        "at": "2026-10-19T09:53:48.172595+00:00",
+        "by": "ip-172-26-7-25:26758:fd77ee99c83f41c2999db7456ac2a0e2"
       }
     },
     {
@@ -200,7 +200,7 @@
       "schedule_display": "0 7 * * 1",
       "repeat": {
         "times": null,
-        "completed": 0
+        "completed": 1
       },
       "enabled": true,
       "state": "scheduled",
@@ -208,8 +208,8 @@
       "paused_reason": null,
       "created_at": "2026-10-18T07:51:10.001029+00:00",
       "next_run_at": "2026-10-26T07:00:00+00:00",
-      "last_run_at": null,
-      "last_status": null,
+      "last_run_at": "2026-10-19T07:28:39.084658+00:00",
+      "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
       "last_delivery_unverified": null,
@@ -232,10 +232,7 @@
         "lateness_seconds": 62.2,
         "kind": "on_time"
       },
-      "fire_claim": {
-        "at": "2026-10-19T07:22:11.398924+00:00",
-        "by": "ip-172-26-7-25:26758:53efe9bedd0c452290e8ccba77abb874"
-      }
+      "fire_claim": null
     },
     {
       "id": "a92f5e566a63",
@@ -288,5 +285,5 @@
       "workdir": null
     }
   ],
-  "updated_at": "2026-10-19T07:22:11.658841+00:00"
+  "updated_at": "2026-10-19T09:53:48.192312+00:00"
 }
