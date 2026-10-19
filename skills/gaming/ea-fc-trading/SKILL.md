@@ -61,6 +61,9 @@ Workflow for analyzing the EA Sports FC Ultimate Team transfer market, identifyi
     • تارگت فروش: Z کوین
     • مدت زمان نگهداری: تا تاریخ/ساعت مشخص
     ```
+- **Screenshot Delivery Rule (Profit Proof Only):**
+  - Do NOT send screenshots with regular daily signals or routine alerts (keeps chat fast and clean).
+  - ONLY capture and send an official, authentic FUT.GG screenshot when reporting that a target was hit or auditing realized profit as visual proof.
 - **Concise Signal Rule with One-Line Reason Tag:**
   Deliver signals with strictly the core trade data (Card, Rating, Buy Price, Target 1 & 2, Horizon, Risk) plus an ultra-concise, single-line reason tag indicating the underlying catalyst (e.g., `• دلیل: مسابقات مارکی`, `• دلیل: خروج از پک (OOP)`, `• دلیل: ایوولوشن جدید`, `• دلیل: کف فادر برای اس‌بی‌سی`). Do NOT write long explanatory paragraphs unless requested.
 - **Clean Leak Presentation (Strict Block Separation):**
