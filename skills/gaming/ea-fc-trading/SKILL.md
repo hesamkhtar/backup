@@ -61,6 +61,9 @@ Workflow for analyzing the EA Sports FC Ultimate Team transfer market, identifyi
 - **Daily Content Visuals (FUT Scoreboard / Clean Infographics):**
   - For daily 20:30 content drops, the user strictly prefers the official, clean summary graphics from **FUT Scoreboard (@Fut_scoreboard)** (which show the new SBCs, costs, and player picks in a compact graphical card format) rather than full-page browser screenshots.
   - Search Twitter/X or web for @Fut_scoreboard's latest daily graphic post and embed the image URL directly (`![SBC Daily](https://pbs.twimg.com/media/...)`) or download and deliver via `MEDIA:path`.
+- **Strict Player-Club Verification Rule (Zero Guesswork):**
+  - NEVER suggest or name a player for a specific club/derby without querying and verifying their actual club affiliation in the live EA FC 27 database (via FUT.GG).
+  - Outdated real-world or previous-game transfer assumptions (e.g. Balerdi to Roma, Merlin to Rennes, Rongier to Rennes, De Paul to Inter Miami) ruin investments. Every single club recommendation MUST have its club confirmed before outputting.
 - **Screenshot Delivery Rule (Profit Proof Only):**
   - Do NOT send screenshots with regular daily signals or routine alerts (keeps chat fast and clean).
   - ONLY capture and send an official, authentic FUT.GG screenshot when reporting that a target was hit or auditing realized profit as visual proof.
