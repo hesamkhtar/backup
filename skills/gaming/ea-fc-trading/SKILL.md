@@ -54,6 +54,10 @@ Workflow for analyzing the EA Sports FC Ultimate Team transfer market, identifyi
 - **Standalone Signal Delivery Rule (One Card Per Message):**
   - Never bundle multiple player investment signals into a single consolidated message unless the user explicitly requests an aggregate summary list.
   - Deliver each signal as its own dedicated standalone message.
+- **Daily Content Timing & UTC Conversion (Avoid Timezone Miscalculations):**
+  - EA Sports FC daily content drops strictly at **18:00 UTC** (Wednesday TOTW, Friday Promos, Daily SBCs/Evos).
+  - Always dynamically check current UTC time against 18:00 UTC rather than relying on mental math.
+  - In Iran standard time (UTC+3:30 without DST), **18:00 UTC = 21:30 Iran Time** (NOT 20:30). Miscalculating 18:00 UTC as 20:30 causes missed content drops and false countdowns.
 - **Daily Content Visuals (FUT Scoreboard / Clean Infographics):**
   - For daily 20:30 content drops, the user strictly prefers the official, clean summary graphics from **FUT Scoreboard (@Fut_scoreboard)** (which show the new SBCs, costs, and player picks in a compact graphical card format) rather than full-page browser screenshots.
   - Search Twitter/X or web for @Fut_scoreboard's latest daily graphic post and embed the image URL directly (`![SBC Daily](https://pbs.twimg.com/media/...)`) or download and deliver via `MEDIA:path`.
@@ -242,6 +246,7 @@ Workflow for analyzing the EA Sports FC Ultimate Team transfer market, identifyi
 
 ## Pitfalls
 
+- **Miscalculating EA Content Drop Time Against Local Iran Time:** Assuming 18:00 UTC corresponds to 20:30 Iran time; with Iran at UTC+3:30, 18:00 UTC is strictly 21:30 Iran time. Asserting that content is 1.5 hours away when it already dropped 45 minutes prior damages credibility. Always compute current UTC vs 18:00 UTC programmatically.
 - **Hallucinating Sub-600 Coin Bids on Gold Cards:** EA Sports FC transfer market mechanics enforce a strict 600-650 coin floor for gold card listings and bids. Never suggest bidding 350-500 coins on a gold player; sub-600 open bids exist strictly on Silver (150-350) and Bronze cards.
 - **Promising Immediate Buy-Now Flips on Raw Floor Cards During Market Lulls:** Claiming that a raw base gold sitting at 650 lowest BIN can be immediately flipped for 1,200 coins misleads users; during content lulls raw discard golds sell only at market floor. Selling raw discard cards at 1,400+ requires an active SBC demand event (e.g. Marquee Matchups) or an applied Shadow/Hunter chemistry style.
 - **Pushing Heavy High-Rated Fodder on Small Capital Balances:** Advising users with under 200k-500k balances to buy 88-90 rated cards (10k-30k each) ties up their entire liquid balance for slim 15-25% returns. Small budgets require discard-tier volume (81-84s at 600-750 coins) where asymmetric 100-150% ROI multipliers compound capital rapidly.
