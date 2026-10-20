@@ -76,6 +76,14 @@ Workflow for analyzing the EA Sports FC Ultimate Team transfer market, identifyi
 - **Transfer List Saturation & Scaling Out (Liquidity Management):**
   - When the user's transfer list approaches the 100-item ceiling, immediately advise scaling out (selling 50% of active holdings) on cards showing healthy 25-40% profit (e.g., fodder spikes like Musiala or Hegerberg).
   - Never let a full transfer list paralyze the user from participating in high-velocity, asymmetric opportunities (like imminent Marquee Matchups). Selling into strength frees cash and listing slots simultaneously.
+- **Unassigned Pile Mechanics & Hard Buy Lock (Console Glitch Handling):**
+  - *50-Item Visual Cap:* The in-game `New Items` / Unassigned screen caps visually at **50 items**. Any additional items purchased beyond 50 remain safely stored in an invisible server-side queue. As items from the visible 50 are sold, sent to club, or cleared, queued items automatically cascade into view.
+  - *Hard Buy Lock Server Error:* When the Transfer List is full (100/100) and the user accumulates extensive unassigned items, the game triggers a communication error (`There was an error communicating with the Football Ultimate Team servers`) blocking further Buy Now or Bid transactions.
+  - *Panic Prevention & Execution:* Immediately reassure the user that zero cards or coins are lost. Strictly forbid quick-selling out of panic. Instruct them to use the 100 transfer list slots for **Lazy Listing** at inflated prices (e.g., listing 650-coin cards for 1,200-1,400 coins on 1-hour cycles); every card sold pulls another item forward from the unassigned queue and recovers liquidity.
+- **Low-Supply Non-Top-5 Derbies in Marquee Matchups (300%-600% ROI Asymmetry):**
+  - EA historically and consistently reserves 1 to 2 slots in weekly Marquee Matchups for fierce derbies outside the top 5 European leagues (e.g., Süper Lig's Galatasaray vs Fenerbahçe, Scottish Premiership's Celtic vs Rangers, Eredivisie's Ajax vs Feyenoord, Argentine Primera's Boca vs River).
+  - *Supply Asymmetry:* Top-5 league derbies (El Clásico, Premier League clashes) have massive card supply because millions of players open packs from those leagues, capping card gains at 100-150%. In contrast, organic pack opening for secondary leagues is virtually zero. When an SBC requires a player from these clubs, the immediate supply shock drives 400-650 coin cards to 2,500-4,500 coins (+300% to +600% ROI).
+  - Always identify and prioritize low-supply domestic derbies over saturated top-5 league games for maximum percentage returns on small to medium budgets.
 - **Screenshot Delivery Rule (Profit Proof Only):**
   - Do NOT send screenshots with regular daily signals or routine alerts (keeps chat fast and clean).
   - ONLY capture and send an official, authentic FUT.GG screenshot when reporting that a target was hit or auditing realized profit as visual proof.
