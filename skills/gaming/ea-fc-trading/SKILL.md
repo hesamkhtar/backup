@@ -63,7 +63,19 @@ Workflow for analyzing the EA Sports FC Ultimate Team transfer market, identifyi
   - Search Twitter/X or web for @Fut_scoreboard's latest daily graphic post and embed the image URL directly (`![SBC Daily](https://pbs.twimg.com/media/...)`) or download and deliver via `MEDIA:path`.
 - **Strict Player-Club Verification Rule (Zero Guesswork):**
   - NEVER suggest or name a player for a specific club/derby without querying and verifying their actual club affiliation in the live EA FC 27 database (via FUT.GG).
-  - Outdated real-world or previous-game transfer assumptions (e.g. Balerdi to Roma, Merlin to Rennes, Rongier to Rennes, De Paul to Inter Miami) ruin investments. Every single club recommendation MUST have its club confirmed before outputting.
+  - Outdated real-world or previous-game transfer assumptions (e.g., Balerdi to Roma, Merlin/Rongier to Rennes, Kutlu to Kocaelispor, Demirbay to Kasımpaşa, De Paul to Inter Miami) completely destroy investments. Every single club recommendation MUST have its active in-game club confirmed before outputting.
+- **Derby Investment Architecture (Domestic Nation vs Major-Nation Hybrid Anchors):**
+  - In low-supply derbies outside the top 5 leagues (e.g., Süper Lig Intercontinental Derby, Old Firm, De Klassieker), SBC solvers split into two camps:
+    1. *Domestic Builders:* Require 1-2 native nationality players (e.g., Turkish nation) to satisfy strict league/nation minimums.
+    2. *Hybrid Solvers:* Prefer taking 1 marquee foreign player from the required club with an elite link nation (e.g., French Guendouzi, German Sané, Brazilian Gabriel Sara) to satisfy the club requirement without breaking chemistry in their multi-league squad.
+  - A comprehensive derby portfolio must balance both: acquire 1-2 versatile domestic base cards and stack discard-floor (600-650 coins) major-nation stars from both rival clubs.
+- **Rating Trap on Derby Bronze Cards:**
+  - Marquee Matchup SBCs virtually always enforce a minimum overall team rating (e.g., Min. 74-76 OVR).
+  - Submitting sub-60 bronze players (55-64 OVR) forces solvers to compensate with expensive 82-84 rated cards, making them unpopular in top SBC solutions.
+  - Prioritize 68-74 rated silvers (bought on open bid at 250-400 coins) and 75-81 discard golds (600-650 coins). Only hold 3-5 defensive bronzes at 150-200 coins as low-cost speculative lottery tickets.
+- **Transfer List Saturation & Scaling Out (Liquidity Management):**
+  - When the user's transfer list approaches the 100-item ceiling, immediately advise scaling out (selling 50% of active holdings) on cards showing healthy 25-40% profit (e.g., fodder spikes like Musiala or Hegerberg).
+  - Never let a full transfer list paralyze the user from participating in high-velocity, asymmetric opportunities (like imminent Marquee Matchups). Selling into strength frees cash and listing slots simultaneously.
 - **Screenshot Delivery Rule (Profit Proof Only):**
   - Do NOT send screenshots with regular daily signals or routine alerts (keeps chat fast and clean).
   - ONLY capture and send an official, authentic FUT.GG screenshot when reporting that a target was hit or auditing realized profit as visual proof.
