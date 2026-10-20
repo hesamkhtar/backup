@@ -103,5 +103,11 @@ def get_weekly_report():
     return "\n".join(report)
 
 if __name__ == "__main__":
-    if len(sys.argv) > 1 and sys.argv[1] == "report":
-        print(get_weekly_report())
+    if len(sys.argv) > 1:
+        if sys.argv[1] == "report":
+            print(get_weekly_report())
+        elif sys.argv[1] == "close" and len(sys.argv) >= 4:
+            inv_id = sys.argv[2]
+            price = int(sys.argv[3])
+            res = close_investment(inv_id, price)
+            print(f"Closed {inv_id}: {res}")

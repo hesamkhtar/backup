@@ -24,9 +24,10 @@ Workflow for analyzing the EA Sports FC Ultimate Team transfer market, identifyi
 - **Unified Card System:** In FC 27, the legacy Rare vs Non-Rare (Common) card split is completely removed. Base Gold, Silver, and Bronze cards are unified into a single card type per tier. Never advise buying "non-rares" or "rares" — refer to base gold/silver/bronze cards and their rating/position.
 - **Holographic Cards (Regular & Pristine):** FC 27 introduces ultra-rare Holographic versions of special cards (TOTW, Icons, Heroes, Promos). They share the same in-game stats as standard items but carry animated foil visuals and massive progress value for the **FUT Gallery** (unlocking Gallery Tokens). Because supply is extremely limited, they trade at heavy coin premiums and offer high-margin flip opportunities for wealthy traders.
 - **Platform:** Distinguish Console (shared PS/Xbox market pool) vs PC (independent market with lower supply, different pricing, and higher volatility). Never mix console and PC pricing.
-- **Leak Verification & Attribution Standards:**
+- **Leak Verification & Recency Standards:**
   - NEVER report fan-made predictions or gaming blog speculation (e.g., sportsdunia, clickbait blogs) as confirmed leaks.
   - Only report player names as leaked when directly confirmed by top-tier dataminers (FutSheriff, Fut Scoreboard) or extracted from live game code/web app assets.
+  - **Verify Recency (24-48h Filter):** Never cite datamined evolution or promo strings without verifying they were extracted within the current active 24-48 hour window. Game clients frequently contain residual or deprecated strings from launch/previous months; presenting stale residual assets as imminent upcoming content leads to wasted capital.
   - **Always Explicitly Tag Category:** Every recommendation/signal must carry an unmistakable tag:
     - `[لیک قطعی / Confirmed Leak]` for verified datamined assets.
     - `[پیش‌بینی / حدس و تحلیل]` for market hypotheses, predictions, or community expectations, ensuring the user never mistakes speculation for a factual leak.
@@ -53,6 +54,9 @@ Workflow for analyzing the EA Sports FC Ultimate Team transfer market, identifyi
 - **Standalone Signal Delivery Rule (One Card Per Message):**
   - Never bundle multiple player investment signals into a single consolidated message unless the user explicitly requests an aggregate summary list.
   - Deliver each signal as its own dedicated standalone message.
+- **Daily Content Visuals (FUT Scoreboard / Clean Infographics):**
+  - For daily 20:30 content drops, the user strictly prefers the official, clean summary graphics from **FUT Scoreboard (@Fut_scoreboard)** (which show the new SBCs, costs, and player picks in a compact graphical card format) rather than full-page browser screenshots.
+  - Search Twitter/X or web for @Fut_scoreboard's latest daily graphic post and embed the image URL directly (`![SBC Daily](https://pbs.twimg.com/media/...)`) or download and deliver via `MEDIA:path`.
 - **Screenshot Delivery Rule (Profit Proof Only):**
   - Do NOT send screenshots with regular daily signals or routine alerts (keeps chat fast and clean).
   - ONLY capture and send an official, authentic FUT.GG screenshot when reporting that a target was hit or auditing realized profit as visual proof.
@@ -192,6 +196,10 @@ Workflow for analyzing the EA Sports FC Ultimate Team transfer market, identifyi
   - Because casual players rarely open silver packs, silver supply on the transfer market is remarkably thin.
   - Uncontested open bids sit at discard floors (150-350 coins) during off-peak hours, while lowest BIN values for playable meta or top-5 league silvers (e.g. `Pisilli` 74, `Greaves` 74, `Hatate` 74) trade at 1,200 to 2,500 coins.
   - Mass-bid at 250-400 coins, relist immediately at 1,400-1,800 Buy Now for >300% ROI per card with negligible downside.
+- **Silver Evolution Gems & Multi-Position Scarcity Exploits (Wild 1000%+ ROI Signals):**
+  - *Mechanism:* Silver cards (68-74 OVR) possess near-zero organic market supply because players virtually never open silver packs. When an Evolution (e.g., `Zoomaestro`) launches with generous thresholds (Max 80 OVR, Max 75 Pace), high-versatility silvers with 3 to 5 alternative positions (e.g., CAM, CDM, RM, CM, RW like Santiago Lencina) or elite agility/dribbling become viral community favorites.
+  - *Supply Squeeze:* Because only 5 to 15 copies of a specific silver exist on the entire console transfer market, a handful of community buyers instantly wipe out all supply, causing prices to explode from 250-400 coins to 7,000-10,000 coin extinct ceilings (+1500%+ ROI).
+  - *Execution:* As soon as Evo requirements leak, immediately scan silver players possessing multi-position flexibility (3+ positions) and high base agility/balance that qualify. Mass-bid at 200-400 coins or snipe sub-1,000 before influencer/TikTok videos trigger the extinction bubble. Sell directly into the 8k-10k frenzy.
 
 ### 4. Weekly Market Rhythm Execution
 
@@ -202,7 +210,10 @@ Workflow for analyzing the EA Sports FC Ultimate Team transfer market, identifyi
 | **Sunday - Monday** | Champions sell-off and Squad Battles rewards. Market supply floods as players dump teams. | Massive dip/deflation window. Snipe meta cards and scoop up underpriced fodder. |
 | **Tuesday - Wednesday** | Major upgrade SBCs (Icon picks, Hero packs, 83x10s) frequently release. | Fodder and TOTW exit window. Liquidate investments into SBC demand spikes. |
 
-### 5. Marquee Matchups & Low-Rating Strategy
+- **Item Score Mechanics & Fodder Spillover Effect:**
+  - In FC 27, repeatable and daily SBCs frequently utilize the **Item Score (Point)** submission model rather than rigid 11-player squad rating templates (allowing duplicate submissions and flexible rating combinations).
+  - *Macro Dynamics:* When a major point-based SBC drops, high-rated fodder (88-89s) spikes first as players dump high-point cards to clear requirements quickly. As 88-89s appreciate by 20-30%, their "coins-per-item-score-point" ratio becomes economically inefficient, triggering a secondary **Spillover Wave** where demand surges into 84-85 rated cards to optimize completion costs. Anticipate this wave by holding 84-85s through the initial 88 spike.
+- **Marquee Matchups & Low-Rating Strategy**
 - **Regular Marquee Matchups (Thursday 18:00 UTC / 17:00 UTC BST / 20:30 Iran):**
   - Features 4 squads chosen strictly from upcoming weekend domestic league fixtures (Friday to Monday) or international fixtures during FIFA International Breaks.
   - Domestic derbies and top-of-table clashes are prioritized.
@@ -251,5 +262,6 @@ Workflow for analyzing the EA Sports FC Ultimate Team transfer market, identifyi
 - **Chasing SBC Spikes Late:** Buying fodder after an SBC drops and prices have already surged 30% usually leads to buying the top. Buy during reward lulls, sell into the hype.
 - **Dumping OOP Investments Too Early on Friday:** Liquidating Out-of-Packs base cards during Friday evening's initial promo pack dump when supply from store pack openings is temporarily high; true OOP scarcity manifests across Saturday night through Monday.
 - **Buying Late into Marquee Matchup Solutions:** Purchasing players from Futbin's top SBC solution 20-30 minutes after release; at that stage cards are at their peak bubble price and about to crash as new alternative solutions displace them.
+- **Presenting Stale / Deprecated Datamined Code as Fresh Leaks:** Citing unreleased evolution or promo strings found in database caches without validating their publication date within the preceding 24-48 hours; game code retains residual strings from launch and prior campaigns that lead to premature or false investment calls.
 - **Presenting Clickbait Blog Predictions as Confirmed Leaks:** Quoting generic SEO/prediction blog articles as leaked cards; always verify against primary dataminers (`FutSheriff`, `Fut Scoreboard`) or label explicitly as speculation/prediction.
 - **Invisible Unicode (U+200C) in Automated Prompts:** Putting Persian zero-width non-joiners inside cron prompt parameters triggers tool argument rejection. Author automated prompts in clean ASCII or English.
