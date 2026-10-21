@@ -211,6 +211,14 @@ Workflow for analyzing the EA Sports FC Ultimate Team transfer market, identifyi
   - *Chokepoint Position Sniping:* Derby teams typically have only 1-2 natural fullbacks (LB/RB). When formation requires them for chemistry, snipe club fullbacks at discard and relist near the 5,000 coin ceiling.
 - **Club-Specific Requirement Squeezes (Showdown & Club SBC Spikes):**
   - When an SBC (e.g. Showdown, Player POTM) mandates a specific club requirement (e.g., "Min. 1 player from Manchester United") or coincides with a targeted Evolution (e.g. fullbacks like Dalot/Shaw fitting `Side Step`), low-rated cards from that club experience an acute supply squeeze (e.g., jumping from 700 to 10k-35k coins).
+  - *Pre-Inflated Club Fodder Trap:* When a Showdown SBC or major club clash leaks, club-specific cards (even 74-80 OVR) are frequently already pre-inflated above 1,300-2,000 coins on the market due to early hype. Buying at this inflated level carries asymmetric downside risk (30-50% loss if requirements bypass the club) for minimal upside (~2,200 coins). Never chase pre-inflated club cards; instead, let general 83-85 squad fodder (bought at 650-800 discard floor) capture the demand without club-specific risk.
+  - *Showdown Derby Exclusion Rule for Marquee Matchups:* When a major derby receives a dedicated Showdown SBC in a given week (e.g. Milan Derby with Loftus-Cheek vs Carlos Augusto), EA virtually NEVER repeats that fixture in that week's Marquee Matchups. This directly eliminates that match from MM contention and cements remaining predicted derbies (e.g., El Clásico, Süper Lig, Le Classique).
+  - *In-Game Club Licensing Aliases (Serie A):* Due to exclusive licensing agreements, several prominent clubs carry fictionalized in-game names in EA FC 27:
+    - AC Milan = `Milano FC`
+    - Inter Milan = `Lombardia FC`
+    - Lazio = `Latium`
+    - Atalanta = `Bergamo Calcio`
+    Always specify the exact in-game database club name when issuing search or market instructions.
   - *Execution Rule:* Immediately audit club inventory for tradeable players from the affected club and liquidate 100% of holdings directly into the initial 24-hour hype peak. Never hold through the SBC window, as reward pack supply rapidly deflates the bubble.
 - **Late-Night Open Bidding:**
   - During late-night/early-morning hours in Europe, active listing competition drops sharply.
@@ -269,6 +277,8 @@ Workflow for analyzing the EA Sports FC Ultimate Team transfer market, identifyi
 
 ## Pitfalls
 
+- **Chasing Pre-Inflated Club Fodder for Leaked Showdown SBCs:** Buying club-specific cards (e.g. Milan/Inter players at 1,300-2,000 coins) after a Showdown leaks; pre-inflated prices compress upside while leaving severe 50% downside risk if requirements are loose or use general rating squads. Rely on broad 83-85 squad fodder held at discard instead.
+- **Inaccurate Discard Floor Math for Low-Rated Base Golds:** Assuming all base gold cards discard at 650 coins; 75-rated base golds discard at strictly **575 coins**, 76-79 golds discard between 585-610 coins, and 80-82 golds discard at 625-660 coins. Always compute max downside risk against the card's exact rating floor.
 - **Miscalculating EA Content Drop Time Against Local Iran Time:** Assuming 18:00 UTC corresponds to 20:30 Iran time; with Iran at UTC+3:30, 18:00 UTC is strictly 21:30 Iran time. Asserting that content is 1.5 hours away when it already dropped 45 minutes prior damages credibility. Always compute current UTC vs 18:00 UTC programmatically.
 - **Hallucinating Sub-600 Coin Bids on Gold Cards:** EA Sports FC transfer market mechanics enforce a strict 600-650 coin floor for gold card listings and bids. Never suggest bidding 350-500 coins on a gold player; sub-600 open bids exist strictly on Silver (150-350) and Bronze cards.
 - **Promising Immediate Buy-Now Flips on Raw Floor Cards During Market Lulls:** Claiming that a raw base gold sitting at 650 lowest BIN can be immediately flipped for 1,200 coins misleads users; during content lulls raw discard golds sell only at market floor. Selling raw discard cards at 1,400+ requires an active SBC demand event (e.g. Marquee Matchups) or an applied Shadow/Hunter chemistry style.
