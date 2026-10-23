@@ -27,15 +27,15 @@
       "schedule_display": "every 120m",
       "repeat": {
         "times": null,
-        "completed": 40
+        "completed": 59
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-10-17T20:06:45.497283+00:00",
-      "next_run_at": "2026-10-21T16:23:24.610608+00:00",
-      "last_run_at": "2026-10-21T14:23:24.610608+00:00",
+      "next_run_at": "2026-10-23T10:53:23.580428+00:00",
+      "last_run_at": "2026-10-23T08:53:23.580428+00:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -57,9 +57,9 @@
       "enabled_toolsets": null,
       "workdir": null,
       "last_dispatch": {
-        "scheduled_at": "2026-10-21T14:15:23.852737+00:00",
-        "dispatched_at": "2026-10-21T14:15:57.239897+00:00",
-        "lateness_seconds": 33.4,
+        "scheduled_at": "2026-10-23T08:48:37.620336+00:00",
+        "dispatched_at": "2026-10-23T08:48:59.985690+00:00",
+        "lateness_seconds": 22.4,
         "kind": "on_time"
       },
       "fire_claim": null
@@ -126,7 +126,7 @@
     {
       "id": "b5a75306d20c",
       "name": "fc27-daily-content",
-      "prompt": "You are the EA Sports FC 27 Daily Content Specialist for Telegram.\nIt is 18:00 UTC (21:30 Iran time), the exact moment EA drops the new daily content for EA Sports FC 27.\n\nPerform the following:\n1. Search Twitter/X and the web for today newly released EA FC 27 content, specifically searching for the official graphic from FUT Scoreboard (@Fut_scoreboard) or FutSheriff.\n2. Find the direct image URL of the FUT Scoreboard summary graphic (or download and save it) and send it via markdown image syntax ![Daily Content](https://...) or MEDIA:/path so Telegram delivers this exact clean graphic natively.\n3. Provide a structured, engaging report in Persian:\n   - Summary of today new content (SBCs, Objectives, Evos).\n   - Value for Coins analysis of new SBCs (W or L).\n   - New Evolutions requirements and recommended meta cards.\n   - Market impact: fodder movements and live console price reactions.\nFormat with clean bullet points, keeping English names in code tags (`Name`) and numbers on dedicated lines.",
+      "prompt": "You are the EA Sports FC 27 Daily Content Specialist for Telegram.\nIt is 17:00 UTC (20:30 Iran time), the exact moment EA drops the new daily content for EA Sports FC 27.\n\nPerform the following:\n1. Search Twitter/X and the web for today newly released EA FC 27 content, specifically searching for the official graphic from FUT Scoreboard (@Fut_scoreboard) or FutSheriff.\n2. Find the direct image URL of the FUT Scoreboard summary graphic (or download and save it) and send it via markdown image syntax ![Daily Content](https://...) or MEDIA:/path so Telegram delivers this exact clean graphic natively.\n3. Provide a structured, engaging report in Persian:\n   - Summary of today new content (SBCs, Objectives, Evos, TOTW).\n   - Value for Coins analysis of new SBCs (W or L).\n   - New Evolutions requirements and recommended meta cards.\n   - Market impact: fodder movements and live console price reactions.\nFormat with clean bullet points, keeping English names in code blocks (`Name`) and numbers on dedicated lines.",
       "skills": [
         "ea-fc-trading"
       ],
@@ -142,21 +142,21 @@
       "context_from": null,
       "schedule": {
         "kind": "cron",
-        "expr": "0 18 * * *",
-        "display": "0 18 * * *"
+        "expr": "0 17 * * *",
+        "display": "0 17 * * *"
       },
-      "schedule_display": "0 18 * * *",
+      "schedule_display": "0 17 * * *",
       "repeat": {
         "times": null,
-        "completed": 3
+        "completed": 4
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-10-17T20:20:44.235763+00:00",
-      "next_run_at": "2026-10-21T18:00:00+00:00",
-      "last_run_at": "2026-10-20T17:11:50.548254+00:00",
+      "next_run_at": "2026-10-23T17:00:00+00:00",
+      "last_run_at": "2026-10-22T17:25:02.739748+00:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -175,9 +175,9 @@
       "enabled_toolsets": null,
       "workdir": null,
       "last_dispatch": {
-        "scheduled_at": "2026-10-20T17:00:00+00:00",
-        "dispatched_at": "2026-10-20T17:00:58.077827+00:00",
-        "lateness_seconds": 58.1,
+        "scheduled_at": "2026-10-22T17:00:00+00:00",
+        "dispatched_at": "2026-10-22T17:00:30.510364+00:00",
+        "lateness_seconds": 30.5,
         "kind": "on_time"
       },
       "fire_claim": null
@@ -292,5 +292,5 @@
       "workdir": null
     }
   ],
-  "updated_at": "2026-10-21T14:25:21.626477+00:00"
+  "updated_at": "2026-10-23T08:53:23.582452+00:00"
 }
