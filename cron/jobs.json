@@ -27,15 +27,15 @@
       "schedule_display": "every 120m",
       "repeat": {
         "times": null,
-        "completed": 87
+        "completed": 88
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-10-17T20:06:45.497283+00:00",
-      "next_run_at": "2026-10-26T11:48:17.114560+00:00",
-      "last_run_at": "2026-10-26T07:48:15.572403+00:00",
+      "next_run_at": "2026-10-26T11:56:19.308705+00:00",
+      "last_run_at": "2026-10-26T09:56:19.308705+00:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -62,10 +62,7 @@
         "lateness_seconds": 1.5,
         "kind": "on_time"
       },
-      "fire_claim": {
-        "at": "2026-10-26T09:55:22.552118+00:00",
-        "by": "ip-172-26-7-25:1119926:ff19caddcd4e46168d6874b338a10b08"
-      }
+      "fire_claim": null
     },
     {
       "id": "61ed73976906",
@@ -302,5 +299,5 @@
       "fire_claim": null
     }
   ],
-  "updated_at": "2026-10-26T09:55:22.552999+00:00"
+  "updated_at": "2026-10-26T09:56:19.311649+00:00"
 }

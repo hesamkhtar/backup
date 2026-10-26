@@ -1,7 +1,7 @@
 ---
 name: ea-fc-trading
 description: "Use when trading EA FC Ultimate Team or analyzing market."
-version: 1.5.0
+version: 1.7.0
 author: Hermes Agent
 license: MIT
 platforms: [linux, macos, windows]
@@ -115,8 +115,9 @@ Workflow for analyzing the EA Sports FC Ultimate Team transfer market, identifyi
   - HOWEVER, the assistant MUST AUTOMATICALLY take an official headless Chromium screenshot of the player's live FUT.GG market page at the exact moment of issuing any signal, saving it locally to `/root/.hermes/data/signal_proofs/<ID>_entry.png` and storing the path in the database.
   - If the user asks for the entry/buy proof at any point, deliver that archived screenshot immediately via `MEDIA:/root/.hermes/data/signal_proofs/<ID>_entry.png`.
   - When reporting target hits or profit realization, capture and send the official exit proof screenshot from FUT.GG.
-- **Standalone Profit & Exit Alerts (Zero Noise):**
+- **Standalone Profit & Exit Alerts (Zero Noise) & Historical Message Referencing:**
   - NEVER bundle profit reports with general market summaries, leaks, or other cards.
+  - In Telegram gateway environments where bot API responses cannot reply directly to arbitrary historical message IDs from previous days, always quote the exact original purchase signal text verbatim along with its persistent tracking ID (`INV-XXX` or `AUDIT-XXX`) so the user can easily search and cross-reference the original entry.
   - When an active investment hits its target price, issue a dedicated, standalone alert quoting the exact original purchase signal:
     ```markdown
     🎯 [رسیدن به تارگت و خروج / Target Hit & Sell Alert]
@@ -230,8 +231,9 @@ Workflow for analyzing the EA Sports FC Ultimate Team transfer market, identifyi
   - *Mean Reversion on Panic Dumps:* Sudden 10-20% vertical drops caused by lightning rounds or panic selling are prime rebound opportunities. Buy the dip at the bottom of the sell candle and sell the bounce 2-4 hours later.
   - *Evolutions Breakouts:* Cards emerging from flat accumulation zones that break resistance after an Evo leak or release offer sharp multi-day upside.
 - **Manager & Consumable Exploits (Non-Player Trading):**
-  - *Extinct / Rare Managers:* Brazilian managers (due to zero Brazilian league in UT, vital for Vini/Militao chem) frequently go extinct at 5,000 coin cap. Snipe on 200-1,000 coins, sell instantly at 5,000. Rare nation managers (Norway for Haaland, Egypt for Salah, South Korea for Son, Colombia for Diaz) regularly trade between 2,500 and 5,000 coins; snipe them via bronze/silver filters at 200-300 coins.
-  - *Chemistry Style Weekly Wave (Shadow & Hunter):* Buy in bulk during Thursday reward supply drops when prices dip to 2,500-3,200 coins; relist during Saturday Weekend League peak demand at 4,500-5,000 coins.
+  - *Extinct / Rare Managers & Leaked Minor-Nation Bottlenecks:* Brazilian managers (due to zero Brazilian league in UT, vital for Vini/Militao chem) frequently go extinct at 5,000 coin cap. Snipe on 200-1,000 coins, sell instantly at 5,000. Rare nation managers (Chile for Alexis Sanchez, Sweden for Rolfö/Isak, Norway for Haaland, Egypt for Salah, South Korea for Son, Colombia for Diaz) regularly trade between 2,500 and 5,000 coins; snipe them via bronze/silver filters at 200-300 coins.
+  - *Manager League Modifier Bottlenecks for Minor-League Promo Leaks (200-Coin to 3,000-Coin Asymmetry):* When an elite, popular, or nostalgic promo card leaks from an obscure league (e.g., MLS for Alexis Sánchez or Insigne, ROSHN Saudi League for Saint-Maximin or Cristiano Ronaldo), competitive hybrid builders cannot link club teammates without compromising their meta squads. They are forced to apply a Manager League modifier (+1 league chem). These consumable cards sit at absolute discard floor (**200-250 coins**) during normal periods. When the promo card or SBC drops, the modifier card skyrockets to **2,000-3,500 coins** (+700% to +1400% ROI) with literally zero downside risk (discard recovery is ~150-200 coins). Accumulate 20-40 copies at 200-250 coins on leak confirmation and list into release hype.
+  - *Chemistry Style Weekly Cyclical Wave (Anchor, Engine, Shadow & Hunter):* Consumables follow a rigid, reliable weekly oscillation. On **Sunday night and Monday** (following Weekend League completion and Sunday 08:30 UTC Squad Battles pack openings), supply floods the market and prices hit their weekly trough (e.g., `Anchor` drops 40-45% from 4,200 to 2,400 coins; `Engine` drops from 2,300 to 1,300 coins). Accumulate during Monday lulls and relist during **Friday afternoon / Saturday** peak Weekend League squad preparation (Anchor back to 3,800-4,200 coins; Engine back to 2,100-2,300 coins) for guaranteed +50% to +70% net returns without player card crash risks.
   - *Aesthetic & Viral Club Kits / Badges:* Certain rare silver/bronze kits (e.g., Venezia, retro designs, all-black kits, iconic South American or Japanese clubs) sell for 2,500-5,000 coins due to aesthetic hype. Win them on 150-250 open bids and list at premium BINs.
 
 ### 3. Intra-Day Active Trading Methods (Flipping & Sniping)
@@ -261,6 +263,7 @@ Workflow for analyzing the EA Sports FC Ultimate Team transfer market, identifyi
     - Every position must specify: exact player name, rating, verified console Lowest BIN at purchase, quantity, total cost, Target 1 & 2, and 1-line catalyst.
     - Sales must deduct EA's 5% tax explicitly: $\text{Net} = (\text{Sell Price} \times \text{Qty} \times 0.95) - \text{Total Cost}$.
     - Never invent entries or claim profit before live console prices genuinely hit targets.
+    - *Active Deployment Discipline:* Do not freeze or become passive after an audit adjustment. Actively scan and deploy available liquid capital into verified, zero-risk discard floor opportunities (e.g. 83-rated cards at 700-750 coins during Monday post-WL reward dips ahead of 18:00 UTC repeatable upgrades) with documented entry screenshots.
 - **Club-Specific Requirement Squeezes (Showdown & Club SBC Spikes):**
   - When an SBC (e.g. Showdown, Player POTM) mandates a specific club requirement (e.g., "Min. 1 player from Manchester United") or coincides with a targeted Evolution (e.g. fullbacks like Dalot/Shaw fitting `Side Step`), low-rated cards from that club experience an acute supply squeeze (e.g., jumping from 700 to 10k-35k coins).
   - *Pre-Inflated Club Fodder Trap:* When a Showdown SBC or major club clash leaks, club-specific cards (even 74-80 OVR) are frequently already pre-inflated above 1,300-2,000 coins on the market due to early hype. Buying at this inflated level carries asymmetric downside risk (30-50% loss if requirements bypass the club) for minimal upside (~2,200 coins). Never chase pre-inflated club cards; instead, let general 83-85 squad fodder (bought at 650-800 discard floor) capture the demand without club-specific risk.
@@ -329,6 +332,9 @@ Workflow for analyzing the EA Sports FC Ultimate Team transfer market, identifyi
 
 ## Pitfalls
 
+- **Overlooking Manager League Modifiers on Minor-League Promo Leaks:** Failing to anticipate chemistry bottlenecks when an elite card from an obscure league (e.g., MLS for Alexis Sánchez or Insigne, ROSHN Saudi League for Saint-Maximin or Cristiano Ronaldo) leaks; while players focus exclusively on the player card, the corresponding manager league modifier card sitting at 200-250 coins discard floor provides an asymmetric 500-1000% ROI spike as competitive hybrid builders scramble for chemistry links.
+- **Buying Chemistry Styles on Friday Afternoon Instead of Monday Lulls:** Purchasing consumables like Anchor, Shadow, or Hunter on Thursday/Friday at peak Weekend League demand prices rather than accumulating on Sunday night / Monday post-WL reward selloffs; prices oscillate 40-70% weekly between the Monday supply flood and the Friday team-assembly peak.
+- **Freezing Audit Deployment After Capital Adjustments:** Going completely passive and stopping signal generation after correcting an invalid audit position; an audit portfolio must remain actively traded across key macro windows (e.g. Monday reward dips, Sunday selloffs) to demonstrate consistent, disciplined deployment of remaining liquid cash into genuine discard-floor opportunities.
 - **Buying Mid-Tier In-Pack Promo Cards on Friday/Saturday:** Purchasing 84-86 rated active promo cards (e.g. Ultimate Scream 85 Emre Mor at 30k-37k) during the first 48 hours of release; continuous pack supply from lightning rounds, Sunday 08:30 UTC Squad Battles rewards, and Weekend League claims relentlessly drives non-top-5 league promo prices down 30-45% by Monday/Tuesday.
 - **Panic-Selling Active Promo OOP Base Golds on Friday Night:** Selling base gold versions of players who received active promo items (e.g. 84 Cristiano Ronaldo) during Friday night's initial panic and store pack dumping; the zero-supply effect takes 48-72 hours to dry up market liquidity, with peak structural price surges hitting Sunday night through Tuesday.
 - **Buying Gold Cards on Friday Afternoon Prior to a Major Promo Drop:** Purchasing regular gold players 2-4 hours before Friday 18:00 UTC promo release; lightning rounds and mass store pack openings instantly flood market supply, depreciating low-to-mid tier gold cards. The Friday afternoon pre-content window is strictly for liquidating existing holdings and flipping consumables (Shadows/WL prep).
