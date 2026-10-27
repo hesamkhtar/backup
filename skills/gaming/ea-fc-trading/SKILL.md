@@ -85,7 +85,7 @@ Workflow for analyzing the EA Sports FC Ultimate Team transfer market, identifyi
   - Never parse raw `price:` tags from internal hydration scripts or minified JSON on FUT.GG player pages without verifying against the visible `Lowest BIN` or `cheapest-by-rating` tables. Internal script objects frequently hold stale cached ranges, alternate platform prices, or arbitrary IDs (e.g. reporting 1,500 coins on a 650-coin card).
   - *Sanity Gate:* If an SBC or catalyst has not dropped, discard cards CANNOT be up 150-250%.
 - **Daily Content Visuals (FUT Scoreboard / Clean Infographics):**
-  - For daily 20:30 content drops, the user strictly prefers the official, clean summary graphics from **FUT Scoreboard (@Fut_scoreboard)** (which show the new SBCs, costs, and player picks in a compact graphical card format) rather than full-page browser screenshots.
+  - For daily 21:30 Iran content drops (18:00 UTC), the user strictly prefers the official, clean summary graphics from **FUT Scoreboard (@Fut_scoreboard)** (which show the new SBCs, costs, and player picks in a compact graphical card format) rather than full-page browser screenshots.
   - Search Twitter/X or web for @Fut_scoreboard's latest daily graphic post and embed the image URL directly (`![SBC Daily](https://pbs.twimg.com/media/...)`) or download and deliver via `MEDIA:path`.
 - **Strict Player-Club Verification Rule (Zero Guesswork):**
   - NEVER suggest or name a player for a specific club/derby without querying and verifying their actual club affiliation in the live EA FC 27 database (via FUT.GG).
