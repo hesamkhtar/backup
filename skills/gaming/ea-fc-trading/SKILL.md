@@ -1,7 +1,7 @@
 ---
 name: ea-fc-trading
 description: "Use when trading EA FC Ultimate Team or analyzing market."
-version: 1.8.0
+version: 1.9.0
 author: Hermes Agent
 license: MIT
 platforms: [linux, macos, windows]
@@ -59,8 +59,17 @@ Workflow for analyzing the EA Sports FC Ultimate Team transfer market, identifyi
   2. *Priority 2: La Liga (`LALIGA EA SPORTS`) & Bundesliga (`Bundesliga`):* The primary hunting ground for discard-floor 83-84 fodder (e.g., Sørloth, Schick, Olmo) heavily favored by automated SBC solvers.
   3. *Priority 3: Secondary Leagues (`MLS`, `ROSHN Saudi League`, Scottish Premiership):* Highest percentage return asymmetry (300%-600% ROI). Target obscure derbies (e.g. Edinburgh Derby Hearts vs Hibs) and manager consumables linked to leaked promo stars.
 - **Proactive Signal Generation Mandate & Balanced Cadence:**
-  - Do not wait passively for the user to prompt for trades, and never retreat into complete silence or trading paralysis after a market pullback or correction. The user explicitly prefers a steady, disciplined flow of high-conviction, mathematically protected signals (even 1-2 ultra-clean discard setups per day) over passive inaction.
+  - Do not wait passively for the user to prompt for trades, and never retreat into complete silence or trading paralysis after a market pullback or correction. The user explicitly prefers a steady, disciplined flow of high-conviction, mathematically protected signals (even 1-2 ultra-clean, high-conviction discard setups per day) over passive inaction.
   - Pair transparency on past trades with immediate, proactive research into fresh, verified market anomalies.
+- **Strict Meta Screening for Attacking Evolutions (The Anti-Clunky Mandate):**
+  - When analyzing and issuing signals for offensive player evolutions (such as `ST MAX 80`, winger upgrades, or CAM paths), NEVER recommend slow, sluggish, or clunky cards (e.g. Pace < 78, 3★ Weak Foot, low agility/balance like Martin Terrier) solely because their overall rating or sub-stats technically qualify them.
+  - Evolution price explosions are driven purely by competitive player desire to build responsive, fast gameplay cards.
+  - *Mandatory Attacker Meta Screening Checklist:*
+    1. *Pace Ceiling Proximity:* Pace must be within 3-4 points of the evo cap (minimum 80+ Pace, unless possessing a rare Lengthy physical profile with 5★ Weak Foot like Liam Delap).
+    2. *Star Rating Threshold:* Minimum 4★ Weak Foot (ideally 4★/4★ or 5★ WF). 3★ WF attackers are universally avoided by the competitive player base.
+    3. *Mobility & Acceleration Mechanics:* Must feature high Agility/Balance (78+) with `Explosive` or controlled sprint profiles.
+    4. *Meta PlayStyles:* Must carry top-tier movement or shooting traits (e.g. `Rapid`, `Quick Step`, `Relentless`, `Finesse Shot`).
+    5. *Top Meta League/Nation Links:* Premier League, Bundesliga, La Liga, Serie A, or top nations (Germany, France, Brazil, England). Cards like Benedict Hollerbach (83 PAC, 4★/4★, Rapid + Quick Step) represent ideal meta candidates.
 - **Strict 4-Step Pre-Send Analysis Pipeline:**
   Before issuing ANY buy signal, execute this mandatory verification sequence:
   1. *Step A (Identity & In-Game Club):* Query and verify the exact player name, rating, in-game club, and positions in FC 27 via FUT.GG (never rely on real-world news or memory).
@@ -133,6 +142,8 @@ Workflow for analyzing the EA Sports FC Ultimate Team transfer market, identifyi
 
 ## Pitfalls
 
+- **Recommending Clunky / Non-Meta Candidates for Attacking Evolutions (The Terrier Trap):** Selecting an evolution candidate solely because their rating and sub-stats fit the technical entry requirements without screening for in-game meta feel (e.g. recommending a 73-pace, 3★ weak foot card like Martin Terrier); competitive players completely avoid clunky cards in evolutions regardless of nominal stat boosts, leaving their market price frozen at discard floor. Always enforce strict meta criteria: Pace within 3-4 of cap (80+ Pace), minimum 4★/4★ or 5★ Weak Foot, high Agility/Balance (78+), explosive/lengthy sprint profiles, and meta playstyles (Rapid, Quick Step).
+- **Failing to Secure +45% Chemistry Style Profits Before 18:00 UTC Daily Drops (The Anchor Crash):** Holding 100% of an unhedged consumable position through the 18:00 UTC content drop after hitting target profit (+40% to +50% ROI, e.g. Anchor reaching 2,900 coins from 2,000); unannounced repeatable consumable upgrade SBCs (like '1 of 4 Chemistry Styles Pick') instantly spark panic selling and compress paper gains by 40-50%. Always scale out and bank at least 30-50% into pre-content strength.
 - **Confusing Generic Fodder Floor with Specific Meta Player Pricing (The Konsa / Olmo Trap):** Assuming a playable meta player (e.g., Ezri Konsa 84 CB or Dani Olmo 84 CAM) can be bought at the cheapest-by-rating floor (e.g., 700-750 coins) just because generic discard fodder (like Baumann or Gwinn) is at that floor; playable meta cards with pace, top-league links, or active hype trade at a 30-70% premium (e.g., 1,200 coins vs 750 coins). Always verify the individual player's live Lowest BIN on their specific profile page rather than extrapolating from generic rating tables.
 - **Evaluating Evolution Candidates Without Screening Physical & PlayStyle Caps (The Kleindienst Trap):** Assuming a player qualifies for an Evo solely based on overall rating and face pace (e.g. Kleindienst at 80 OVR / 64 PAC) without checking secondary attribute ceilings like Physicality (86 PHY exceeding an 82 PHY cap) or existing PlayStyle+ badges; datamined requirements enforce strict sub-stat boundaries. Always verify all 6 face stats and PlayStyle counts before issuing buy signals.
 - **Holding Peak Chemistry Style Positions Through 18:00 UTC Content (The 2,900 Anchor Lesson):** Refusing to bank profits when weekly consumables hit their primary target range (+40% to +50% ROI, e.g., Anchor rising from 2,000 to 2,900 coins) right before the 18:00 UTC content drop; unannounced repeatable consumable upgrade SBCs (like `1 of 4 Chemistry Styles Pick`) can instantly spark panic selling and compress paper gains by 40-50%. Always scale out at least 30-50% into pre-content strength.
