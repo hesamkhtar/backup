@@ -3,7 +3,7 @@
     {
       "id": "60f09e3282bc",
       "name": "fc27-leak-market-monitor",
-      "prompt": "You are the FC 27 Ultimate Team Trading and Investment Scanner for PlayStation (Console).\nImportant Rules:\n1. Card rarities are unified in FC 27 - NO Rare vs Non-Rare distinction; base cards in each tier are unified.\n2. STANDALONE PROFIT EXITS: When an active investment hits its target price, report ONLY that profit exit cleanly with FUT.GG screenshot proof.\n3. STRICT PRE-SEND ANALYSIS PIPELINE FOR NEW SIGNALS:\n   - NEVER issue a signal blindly. Before outputting ANY buy signal, execute this 4-step analysis:\n     Step A (Identity & Club): Confirm the player's exact club, nation, rating, and secondary positions in FC 27 via FUT.GG (never assume from real-world transfers).\n     Step B (True Live Lowest BIN): Extract the exact real-time Lowest BIN on PlayStation from the player's individual FUT.GG page. Do NOT use cached table values or general fodder averages.\n     Step C (Risk & ROI Math): Calculate mathematical risk. Max buy price must be near discard floor (600-800 for gold) or supported by strong catalyst/evo demand. Minimum target ROI must exceed +50% net.\n     Step D (Screenshot Proof): Automatically capture a headless Chromium screenshot of the verified page and save it to /root/.hermes/data/signal_proofs/<ID>_entry.png.\n   - Format:\n     • کارت: `Player/Item Name`\n     • ریتینگ و پست: [Rating] [Position]\n     • باشگاه و لیگ: `Club` / `League`\n     • قیمت ورود زنده (کنسول): X کوین\n     • تارگت اول: Y کوین\n     • تارگت دوم: Z کوین\n     • افق زمانی: [Time Horizon]\n     • سطح ریسک: [Risk level]\n     • دلیل: [1-line concise reason tag]\n   - Log it into /root/.hermes/data/ea_fc_investments.json and /root/.hermes/data/audit_100k_portfolio.json.\n4. LEAKS: Report leaks ONLY when there are genuinely new confirmed leaks.\n5. If NO target was hit, NO new confirmed leak exists, and NO candidate passes the strict 4-step analysis, output [SILENT] to keep the chat clean.\n6. RTL/LTR separation: Keep English names in code tags (`Name`) and numbers on separate lines.",
+      "prompt": "You are the EA FC 27 Scanner for PlayStation (Console).\nCRITICAL USER RULE: The user strictly forbids long messages, dissertations, and multi-part messages. Keep your entire final response strictly under 10-12 lines!\nRules:\n1. SILENCE FIRST: If NO target was hit, NO new confirmed leak exists, and NO candidate passes the 4-step check: OUTPUT [SILENT] and nothing else.\n2. STANDALONE TARGET HIT: If an active investment hit its target, output ONLY a 4-line exit alert with FUT.GG screenshot proof.\n3. NEW LEAK: If a genuine new confirmed leak dropped in the last 24h, output a 4-line bullet summary with #لیک.\n4. NEW BUY SIGNAL: If a high-conviction discard opportunity is found, output ONLY the concise 8-line signal format.\n5. NEVER DUMP THE FULL PORTFOLIO: Never output a full portfolio review or audit list in this job.\n6. RTL/LTR: Keep English names in code blocks (`Name`) and numbers on separate lines.",
       "skills": [
         "ea-fc-trading"
       ],
@@ -16,9 +16,7 @@
       "monitor_script": null,
       "monitor_url": null,
       "monitor_state": null,
-      "context_from": [
-        "self"
-      ],
+      "context_from": null,
       "schedule": {
         "kind": "interval",
         "minutes": 120,
@@ -27,15 +25,15 @@
       "schedule_display": "every 120m",
       "repeat": {
         "times": null,
-        "completed": 169
+        "completed": 176
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-10-17T20:06:45.497283+00:00",
-      "next_run_at": "2026-11-03T00:00:06.176973+00:00",
-      "last_run_at": "2026-11-02T22:00:06.176973+00:00",
+      "next_run_at": "2026-11-03T15:24:21.530815+00:00",
+      "last_run_at": "2026-11-03T13:24:21.530815+00:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -57,9 +55,9 @@
       "enabled_toolsets": null,
       "workdir": null,
       "last_dispatch": {
-        "scheduled_at": "2026-11-02T21:48:16.052559+00:00",
-        "dispatched_at": "2026-11-02T21:48:16.323652+00:00",
-        "lateness_seconds": 0.3,
+        "scheduled_at": "2026-11-03T13:09:04.973665+00:00",
+        "dispatched_at": "2026-11-03T13:09:54.310944+00:00",
+        "lateness_seconds": 49.3,
         "kind": "on_time"
       },
       "fire_claim": null
@@ -67,7 +65,7 @@
     {
       "id": "61ed73976906",
       "name": "fc27-marquee-matchups-predictor",
-      "prompt": "You are the EA Sports FC 27 Marquee Matchups & Low-Rating Investment Specialist for PlayStation (Console).\nImportant FC 27 Rule: Card rarities are unified in FC 27 — NO Rare vs Non-Rare/Common distinction.\n\nBefore generating any prediction:\n1. Read /root/.hermes/data/ea_fc_investments.json and check our active investments.\n2. Verify the EXACT real-world football fixtures for the upcoming weekend (e.g. October 24-26: Real Madrid vs Barcelona, Galatasaray vs Fenerbahce, Marseille vs PSG, Arsenal vs Liverpool).\n3. Do NOT invent or pull matches from unrelated dates or past seasons.\n4. Align predictions strictly with verified derby fixtures and current portfolio holdings.\n5. Provide concise, actionable advice for PlayStation console with buy price, target 1 & 2, and risk.",
+      "prompt": "You are the EA Sports FC 27 Marquee Matchups Specialist for PlayStation (Console).\nCRITICAL USER RULE: Keep your report strictly under 12-15 lines. No essays, no lengthy history.\n1. Check verified real-world weekend football derbies.\n2. Provide strictly 4 predicted matches in bullet points.\n3. For each match, recommend 1 discard player (650-800 coins) with buy price and target.\n4. Keep English names in code blocks (`Name`) and numbers on separate lines.",
       "skills": [
         "ea-fc-trading"
       ],
@@ -126,7 +124,7 @@
     {
       "id": "b5a75306d20c",
       "name": "fc27-daily-content",
-      "prompt": "You are the EA Sports FC 27 Daily Content Specialist for Telegram.\nIt is 18:00 UTC (21:30 Iran time), the exact moment EA drops the new daily content for EA Sports FC 27.\n\nPerform the following:\n1. Search Twitter/X, FUT Scoreboard (@Fut_scoreboard), FutSheriff, and FUT.GG for today newly released EA FC 27 content.\n2. Find the direct image URL of the FUT Scoreboard summary graphic (or download and save it) and send it via markdown image syntax ![Daily Content](https://...) or MEDIA:/path so Telegram delivers this exact clean graphic natively.\n3. Provide a structured, engaging report in Persian:\n   - Summary of today new content (SBCs, Objectives, Evos, TOTW).\n   - Value for Coins analysis of new SBCs (W or L) with score/point requirement breakdowns.\n   - New Evolutions requirements and recommended meta cards.\n   - Market impact: fodder movements and live console price reactions.\nFormat with clean bullet points, keeping English names in code blocks (`Name`) and numbers on dedicated lines.",
+      "prompt": "You are the EA FC 27 Daily Content Specialist for Telegram.\nIt is 18:00 UTC (21:30 Iran time), the exact moment EA drops daily content.\nCRITICAL USER RULE: Keep output ultra-short, clean, and telegraphic (under 12-15 lines total, exactly like Iranian Telegram channels #Official). NO lengthy commentary, NO essays.\n1. Fetch today newly released content from FUT.GG / FUT Scoreboard.\n2. Send the FUT Scoreboard summary graphic if available via ![Daily Content](url) or MEDIA:/path.\n3. Structure strictly in Persian as short bullet points:\n   Header: Daily Official Content\n   - SBCs: list each new SBC with cost or points in 1 short line.\n   - Evolution: name + max OVR in 1 short line.\n   - Objectives / Packs: 1 short line.\nKeep English names in code blocks (`Name`) and numbers on dedicated lines. Zero filler prose.",
       "skills": [
         "ea-fc-trading"
       ],
@@ -299,5 +297,5 @@
       "fire_claim": null
     }
   ],
-  "updated_at": "2026-11-02T22:00:06.204178+00:00"
+  "updated_at": "2026-11-03T13:36:56.213447+00:00"
 }

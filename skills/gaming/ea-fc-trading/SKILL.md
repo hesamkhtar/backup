@@ -123,9 +123,10 @@ Workflow for analyzing the EA Sports FC Ultimate Team transfer market, identifyi
   - Every position must specify exact verified Lowest BIN from the player's profile page and document an entry screenshot.
 
 ### 4. Delivering Signals & Automated Reporting
-- **Telegram Formatting:**
+- **Telegram Formatting & Ultra-Concise Automated Delivery:**
   - Never mix Persian and English words in the same line without code tags. Always isolate English card names, clubs, and chem styles in code blocks (e.g., `Saliba`, `AS Roma`, `Shadow`).
   - Keep numbers, coin values, and ratings on dedicated lines.
+  - **Zero Wall of Text Policy:** Automated bot posts (leaks, content, scans) MUST stay strictly under 10-15 lines total. Deliver in compact Telegram-channel style with bullet points. NEVER dump full portfolio status tables or write multi-part dissertations.
   - Disable boilerplate cron response headers/footers via `hermes config set cron.wrap_response false`.
 - **Concise Signal Structure:**
   ```markdown

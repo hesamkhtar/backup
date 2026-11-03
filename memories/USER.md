@@ -2,8 +2,6 @@ Plays EA FC Ultimate Team on PlayStation (Console). Trades and invests across al
 §
 User prefers clean separation between Persian and English text to avoid bidirectional (RTL/LTR) formatting issues on Telegram. Avoid mixing Latin player names, numbers, and Persian words in the same line without code blocks or separate lines.
 §
-Do NOT send screenshots with regular signals. Format: Card, Rating, Buy Price, Target 1 & 2, Horizon, Risk, and 1-line reason tag. ONLY capture & send official FUT.GG screenshots when reporting target hits or profit realization as proof. Deliver each signal as a separate standalone message (1 signal per message).
+Only send official FUT.GG screenshots for target hits (1 signal per message); rejects fake HTML cards. Format: Card, Rating, Buy Price, Targets, Horizon, Risk, 1-line reason.
 §
-Insists on 100% genuine screenshots directly from official database sources (specifically approved FUT.GG); strictly rejects synthetic or simulated HTML/mockup cards.
-§
-User prefers friendly, conversational Persian tone ('خودمونی'). Strongly prioritizes cheap cards under 1,000 coins with high ROI over expensive high-rated fodder. Strictly demands authentic live prices without guesswork.
+Friendly, conversational Persian ('خودمونی'). Prioritizes <1,000 coin cards with high ROI. Demands authentic live prices. Strictly forbids long essay bot messages — all automated posts must be ultra-short (<12 lines) and telegraphic.
