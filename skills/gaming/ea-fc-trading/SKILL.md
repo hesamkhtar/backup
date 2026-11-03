@@ -141,6 +141,26 @@ Workflow for analyzing the EA Sports FC Ultimate Team transfer market, identifyi
   • دلیل: [1-line concise reason tag]
   ```
 
+### 5. Pro Trader Playbook & Core Market Laws (YouTube & Elite Trader Principles)
+- **Law 1: Sell into the Hype (Never Hold Through Content Drop):**
+  - The highest, safest profit is made in the run-up to an SBC or promo release (between 16:30 and 17:45 UTC / 20:00 to 21:15 Iran time).
+  - Once content officially drops at 18:00 UTC, hundreds of thousands of investors dump their holdings simultaneously, causing immediate severe undercutting. Always sell 50-70% of speculative investments into pre-content hype.
+- **Law 2: The Evolution 30-Minute Exit Rule:**
+  - On official Evolution release, eligible meta cards peak in the **first 15 to 30 minutes** (18:15 to 18:30 UTC) while hype is viral and before alternative solver solutions are discovered.
+  - Holding past 45 minutes after release is fatal: community undercutting and pack supply swiftly crash prices back down.
+- **Law 3: The 18:00 UTC Content Panic Curve:**
+  - *18:00 - 18:30 UTC:* Panic selling, store pack openings, and severe undercutting. **Never panic sell into this window.**
+  - *18:45 - 19:30 UTC:* Intraday structural floor forms as emotional dumping exhausts. **Prime window to snipe panic dips.**
+  - *20:00 - 22:30 UTC:* Organic market rebound as players actually start completing the SBCs or playing matches.
+- **Law 4: FC 27 Item Score Arbitrage (The 84 vs 83 Ratio):**
+  - In FC 27 Streamlined SBCs, an 83-rated card awards 410 points, while an 84 awards **830 points (over double!)**.
+  - When 84-rated golds trade near 83 prices (e.g. 84s at 850-950 coins vs 83s at 700-750 coins), 84s offer double the SBC progress per coin. Automated solvers and casuals drain the 84 band rapidly.
+- **Law 5: Lazy Listing Mechanism:**
+  - Lazy buyers on console purchase the first card they see without filtering to lowest BIN.
+  - List meta cards, 83-84 fodder, or high-volume items at **15% to 20% above lowest BIN** for 1-hour durations repeatedly. Steady passive coin flow without risk.
+- **Law 6: Capital Preservation & Liquidity Buffer:**
+  - Never allocate more than 30% of total bankroll into a single player or consumable. Always preserve 20-30% in pure liquid coins to capitalize on EA content mistakes or flash crashes.
+
 ## Pitfalls
 
 - **Recommending Clunky / Non-Meta Candidates for Attacking Evolutions (The Terrier Trap):** Selecting an evolution candidate solely because their rating and sub-stats fit the technical entry requirements without screening for in-game meta feel (e.g. recommending a 73-pace, 3★ weak foot card like Martin Terrier); competitive players completely avoid clunky cards in evolutions regardless of nominal stat boosts, leaving their market price frozen at discard floor. Always enforce strict meta criteria: Pace within 3-4 of cap (80+ Pace), minimum 4★/4★ or 5★ Weak Foot, high Agility/Balance (78+), explosive/lengthy sprint profiles, and meta playstyles (Rapid, Quick Step).
