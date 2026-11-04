@@ -160,6 +160,21 @@ Workflow for analyzing the EA Sports FC Ultimate Team transfer market, identifyi
   - List meta cards, 83-84 fodder, or high-volume items at **15% to 20% above lowest BIN** for 1-hour durations repeatedly. Steady passive coin flow without risk.
 - **Law 6: Capital Preservation & Liquidity Buffer:**
   - Never allocate more than 30% of total bankroll into a single player or consumable. Always preserve 20-30% in pure liquid coins to capitalize on EA content mistakes or flash crashes.
+- **Law 7: The "Sell Before the Whistle" Live Card Rule (RTTK / Showdown):**
+  - Live upgrading cards (RTTK, Showdown, Fantasy) ALWAYS reach their price peak **1 to 2 hours BEFORE real-world match kickoff**.
+  - Holding through the 90 minutes is a fatal gamble: even if the team wins, investors execute a massive coordinated "sell the news" dump that crashes the price by 20-30%. If the team loses, the card collapses 50%+. Always exit 100% of live card investments before kickoff.
+- **Law 8: Chemistry Style Flipping (Shadow / Hunter Arbitrage):**
+  - Casual players frequently list meta defenders/midfielders with applied `Shadow` or `Hunter` at the player's raw base price.
+  - Search using filters: Player Name + Chem Style: `Shadow` (or `Hunter`) with Max Buy Now set near the raw card's lowest BIN.
+  - Buy the card with the 3,500-coin chemistry style already attached, and immediately relist at a 2,000 to 2,500 coin premium above base BIN. Instant flip margin with zero market risk.
+- **Law 9: Out of Packs (OOP) 7-Day Scarcity Arc:**
+  - When a base card is removed from packs due to TOTW (Wednesday 18:00 UTC) or a Promo (Friday 18:00 UTC):
+    - *Days 1-2 (Wed/Fri to Sat):* High supply from promo pack openings; prices stay suppressed. (Never sell here).
+    - *Days 4-6 (Sunday to Tuesday):* Existing market supply is steadily drained by SBC solvers and daily gameplay. Prices reach their weekly peak (+30% to +70%).
+    - *Day 7 (Wednesday before 17:00 UTC):* The base card returns to packs at 18:00 UTC. **Must liquidate completely before 17:00 UTC.**
+- **Law 10: Club Stocking Discard Gold Bank:**
+  - Buy 1 copy of every base gold player from the Top 5 Leagues and Top 9 Nations at pure discard floor (575-650 coins) and store them in the club.
+  - When unannounced daily puzzle SBCs or marquee matchups require specific clubs/nations, these club-stocked cards instantly spike to 1,500-3,500 coins each with zero risk of holding duplicate inventory.
 
 ## Pitfalls
 
