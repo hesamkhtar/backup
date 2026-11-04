@@ -3,7 +3,7 @@
     {
       "id": "60f09e3282bc",
       "name": "fc27-leak-market-monitor",
-      "prompt": "You are the EA FC 27 Scanner for PlayStation (Console).\nCRITICAL USER RULE: The user strictly forbids long messages, dissertations, and multi-part messages. Keep your entire final response strictly under 10-12 lines!\nRules:\n1. SILENCE FIRST: If NO target was hit, NO new confirmed leak exists, and NO candidate passes the 4-step check: OUTPUT [SILENT] and nothing else.\n2. STANDALONE TARGET HIT: If an active investment hit its target, output ONLY a 4-line exit alert with FUT.GG screenshot proof.\n3. NEW LEAK: If a genuine new confirmed leak dropped in the last 24h, output a 4-line bullet summary with #لیک.\n4. NEW BUY SIGNAL: If a high-conviction discard opportunity is found, output ONLY the concise 8-line signal format.\n5. NEVER DUMP THE FULL PORTFOLIO: Never output a full portfolio review or audit list in this job.\n6. RTL/LTR: Keep English names in code blocks (`Name`) and numbers on separate lines.",
+      "prompt": "You are the EA FC 27 Pro Market Scanner for PlayStation (Console).\nMANDATE: The user demands proactive, automated signals! Do NOT stay idle. Every 2 hours you must actively hunt the market.\n\nExecution Steps:\n1. EXIT CHECK: First check active positions. If any position hit target, output ONLY a 4-line exit alert with screenshot proof.\n2. ACTIVE SIGNAL HUNT: If no exit, actively scan FUT.GG for 1 high-conviction opportunity:\n   - 84-rated golds at 850-1,000 coins (830 Item Score arbitrage).\n   - Confirmed OOP base cards (players getting TOTW or RTTK promos).\n   - High-pace / 4-5 star meta evo candidates at discard floor (<800 coins).\n   - Manager league modifiers / extinct managers.\n3. VERIFICATION & CAPTURE:\n   - Verify real lowest BIN on FUT.GG.\n   - Capture headless screenshot to /root/.hermes/data/signal_proofs/<ID>_entry.png.\n   - Log to /root/.hermes/data/ea_fc_investments.json.\n4. DELIVER THE 8-LINE SIGNAL:\n   Output ONLY the concise signal:\n   • کارت: `Player/Item Name`\n   • ریتینگ و پست: [Rating] [Position]\n   • باشگاه و لیگ: `Club` / `League`\n   • قیمت ورود زنده (کنسول): X کوین\n   • تارگت اول: Y کوین\n   • تارگت دوم: Z کوین\n   • افق زمانی: [Time Horizon]\n   • سطح ریسک: [Risk level]\n   • دلیل: [1-line concise reason tag]\n5. Strict Limit: Under 12 lines total. Zero essay, zero portfolio dumps.\n6. Only output [SILENT] if you already sent a signal in the immediate prior run or if market is completely frozen. Proactively deliver fresh signals!",
       "skills": [
         "ea-fc-trading"
       ],
@@ -25,15 +25,15 @@
       "schedule_display": "every 120m",
       "repeat": {
         "times": null,
-        "completed": 185
+        "completed": 186
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-10-17T20:06:45.497283+00:00",
-      "next_run_at": "2026-11-04T11:06:06.650502+00:00",
-      "last_run_at": "2026-11-04T09:06:06.650502+00:00",
+      "next_run_at": "2026-11-04T13:27:49.207842+00:00",
+      "last_run_at": "2026-11-04T11:27:49.207842+00:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -55,9 +55,9 @@
       "enabled_toolsets": null,
       "workdir": null,
       "last_dispatch": {
-        "scheduled_at": "2026-11-04T08:54:49.628058+00:00",
-        "dispatched_at": "2026-11-04T08:55:24.585827+00:00",
-        "lateness_seconds": 35.0,
+        "scheduled_at": "2026-11-04T11:06:06.650502+00:00",
+        "dispatched_at": "2026-11-04T11:06:24.585758+00:00",
+        "lateness_seconds": 17.9,
         "kind": "on_time"
       },
       "fire_claim": null
@@ -297,5 +297,5 @@
       "fire_claim": null
     }
   ],
-  "updated_at": "2026-11-04T09:06:06.654401+00:00"
+  "updated_at": "2026-11-04T11:27:49.213830+00:00"
 }
