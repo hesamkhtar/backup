@@ -40,10 +40,18 @@ Workflow for analyzing the EA Sports FC Ultimate Team transfer market, identifyi
   - When users request club, squad, or transfer list analysis, direct them to use **public shareable squad URLs** (e.g., FUT.GG or Futbin Share links) or direct camera screenshots. Never attempt to log into user accounts.
 - **Primary Visual & Pricing Source (FUT.GG):**
   - Unlike FUTBIN which blocks headless browsers with Cloudflare Turnstile, **FUT.GG** (`https://www.fut.gg/players/...`) renders without bot walls.
-  - Headless Chromium captures authentic, official web screenshots from FUT.GG directly. ALWAYS pass `--disable-gpu` to prevent headless Chrome from hanging on software rendering:
-    ```bash
-    /root/.hermes/tools/chromium-1208/chrome-linux64/chrome --headless --no-sandbox --disable-gpu --hide-scrollbars --virtual-time-budget=3000 --window-size=1150,720 --screenshot=/root/.hermes/cache/futgg_card.png "URL"
-    ```
+  - **Hydration & Skeleton Fix (Critical Rule):**
+    - Never use bare headless Chrome with `--virtual-time-budget=3000` to take snapshots of FUT.GG. Virtual time fast-forwards internal timers while aborting external asynchronous API calls, which causes the screenshot to capture blank gray skeleton loading bars (`.animate-pulse`) instead of real coin prices.
+    - ALWAYS capture proof screenshots via `browser_exec` with `wait_for_load()` followed by a 4-5 second sleep for client-side API hydration, or verify that the Lowest BIN DOM element contains digits before taking the snapshot.
+    - Example in `browser_exec`:
+      ```python
+      new_tab("https://www.fut.gg/players/...")
+      wait_for_load()
+      import time, shutil
+      time.sleep(5)
+      path = capture_screenshot()
+      shutil.copy(path, "/root/.hermes/data/signal_proofs/<ID>_proof.png")
+      ```
   - This captures the 100% genuine live page: authentic card, exact stats/playstyles, live Lowest BIN, recent sales history, and price momentum.
   - NEVER fabricate, simulate, or generate fake HTML cards. Always capture the real, authentic web page from FUT.GG.
 - **Daily Content Timing & UTC Conversion (Avoid Timezone Miscalculations):**
