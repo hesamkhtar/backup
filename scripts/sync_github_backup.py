@@ -19,10 +19,16 @@ def sync_backup():
     os.makedirs(f"{REPO_DIR}/scripts", exist_ok=True)
     os.makedirs(f"{REPO_DIR}/cron", exist_ok=True)
 
-    # 1. Copy Skill (FC 27 Trading Workflows, Rules & Knowledge)
-    src_skill = f"{HERMES_DIR}/skills/gaming/ea-fc-trading/SKILL.md"
-    if os.path.exists(src_skill):
-        shutil.copy2(src_skill, f"{REPO_DIR}/skills/gaming/ea-fc-trading/SKILL.md")
+    # 1. Copy Skills (FC 27 Trading Workflows, Rules, Playbook & Knowledge)
+    src_gaming_skills = f"{HERMES_DIR}/skills/gaming"
+    if os.path.exists(src_gaming_skills):
+        for s_name in os.listdir(src_gaming_skills):
+            s_path = os.path.join(src_gaming_skills, s_name)
+            if os.path.isdir(s_path):
+                dest_path = f"{REPO_DIR}/skills/gaming/{s_name}"
+                if os.path.exists(dest_path):
+                    shutil.rmtree(dest_path)
+                shutil.copytree(s_path, dest_path)
 
     # 2. Copy Memories (Learned experiences, rules, user preferences)
     for f in ["USER.md", "MEMORY.md"]:
@@ -53,14 +59,14 @@ set -e
 echo "=== Restoring Hermes FC 27 Bot Knowledge, Skills & Automations ==="
 TARGET_DIR="${HOME}/.hermes"
 
-mkdir -p "${TARGET_DIR}/skills/gaming/ea-fc-trading"
+mkdir -p "${TARGET_DIR}/skills/gaming"
 mkdir -p "${TARGET_DIR}/memories"
 mkdir -p "${TARGET_DIR}/scripts"
 mkdir -p "${TARGET_DIR}/data"
 mkdir -p "${TARGET_DIR}/cron"
 
-if [ -f skills/gaming/ea-fc-trading/SKILL.md ]; then
-    cp -v skills/gaming/ea-fc-trading/SKILL.md "${TARGET_DIR}/skills/gaming/ea-fc-trading/SKILL.md"
+if [ -d skills/gaming ]; then
+    cp -rv skills/gaming/* "${TARGET_DIR}/skills/gaming/"
 fi
 
 if [ -f memories/USER.md ]; then

@@ -4,14 +4,14 @@ set -e
 echo "=== Restoring Hermes FC 27 Bot Knowledge, Skills & Automations ==="
 TARGET_DIR="${HOME}/.hermes"
 
-mkdir -p "${TARGET_DIR}/skills/gaming/ea-fc-trading"
+mkdir -p "${TARGET_DIR}/skills/gaming"
 mkdir -p "${TARGET_DIR}/memories"
 mkdir -p "${TARGET_DIR}/scripts"
 mkdir -p "${TARGET_DIR}/data"
 mkdir -p "${TARGET_DIR}/cron"
 
-if [ -f skills/gaming/ea-fc-trading/SKILL.md ]; then
-    cp -v skills/gaming/ea-fc-trading/SKILL.md "${TARGET_DIR}/skills/gaming/ea-fc-trading/SKILL.md"
+if [ -d skills/gaming ]; then
+    cp -rv skills/gaming/* "${TARGET_DIR}/skills/gaming/"
 fi
 
 if [ -f memories/USER.md ]; then
