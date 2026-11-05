@@ -111,3 +111,15 @@ if __name__ == "__main__":
             price = int(sys.argv[3])
             res = close_investment(inv_id, price)
             print(f"Closed {inv_id}: {res}")
+        elif sys.argv[1] == "add" and len(sys.argv) >= 9:
+            p_name = sys.argv[2]
+            rating = int(sys.argv[3])
+            c_type = sys.argv[4]
+            buy_price = int(sys.argv[5])
+            t1 = int(sys.argv[6])
+            t2 = int(sys.argv[7]) if sys.argv[7] != "None" else None
+            horizon = sys.argv[8]
+            risk = sys.argv[9] if len(sys.argv) > 9 else "کم"
+            img = sys.argv[10] if len(sys.argv) > 10 else None
+            res = add_investment(p_name, rating, c_type, buy_price, t1, t2, horizon, risk, img)
+            print(f"Added {res['id']}: {res['player_name']}")
