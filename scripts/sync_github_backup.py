@@ -42,10 +42,14 @@ def sync_backup():
         if os.path.exists(src_script):
             shutil.copy2(src_script, f"{REPO_DIR}/scripts/{s}")
 
-    # 4. Copy Cron Jobs template/schedules
+    # 4. Copy Cron Jobs template/schedules & Bot Configuration
     src_cron = f"{HERMES_DIR}/cron/jobs.json"
     if os.path.exists(src_cron):
         shutil.copy2(src_cron, f"{REPO_DIR}/cron/jobs.json")
+
+    src_bot = f"{HERMES_DIR}/bot.json"
+    if os.path.exists(src_bot):
+        shutil.copy2(src_bot, f"{REPO_DIR}/bot.json")
 
     # Ensure no data directory exists in the repo
     data_dir = f"{REPO_DIR}/data"

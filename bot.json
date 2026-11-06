@@ -1,0 +1,100 @@
+{
+  "bot": {
+    "name": "EA FC 27 Pro Trader & Live Market Scanner",
+    "version": "2.5.0",
+    "platform": "PlayStation / Console",
+    "author": "HESAM & Hermes Agent",
+    "description": "Comprehensive autonomous trading bot for EA Sports FC Ultimate Team on Console. Features 2-hour multi-sector deep scanning, daily 21:30 content drops, Marquee Matchups predictions, discard floor protection, and high-risk asymmetric profit plays.",
+    "telegram": {
+      "format": "Telegraphic (<12 lines)",
+      "tone": "Conversational Persian (خودمونی)",
+      "bidi_rule": "Strict RTL/LTR isolation with English names in code blocks and numbers on separate lines",
+      "screenshot_delivery": "Official FUT.GG screenshots via MEDIA:/path or inline image Markdown"
+    }
+  },
+  "trading_laws": {
+    "law_1_sell_into_hype": "Exit 50-70% of speculative investments 1-2 hours before 18:00 UTC (20:00-21:15 Iran) before the content dump.",
+    "law_2_evo_30min_rule": "Evo candidates peak within the first 15-30 minutes of release (18:15-18:30 UTC); dump before alternative solutions flood the market.",
+    "law_3_panic_curve": "18:00-18:30 UTC is emotional dumping (do not sell); 18:45-19:30 UTC forms structural floor (prime snipe window); 20:00-22:30 UTC brings organic rebound.",
+    "law_4_sell_before_whistle": "Live upgrading cards (RTTK, Showdown) peak 1-2 hours before real-world kickoff. Never gamble on match outcome.",
+    "law_5_chem_style_arbitrage": "Snipe meta cards listed at base price with applied Shadow or Hunter; relist at 2,000-2,500 coin premium.",
+    "law_6_item_score_arbitrage": "84-rated golds award 830 Item Score points (more than double an 83's 410 points). Buy 84s at deep discount (<950 coins).",
+    "law_7_oop_scarcity": "Base cards of active TOTW or Promo items leave packs for 7 days. Peak scarcity forms on days 4-6 (Sunday to Tuesday). Exit before Wednesday 17:00 UTC.",
+    "law_8_discard_anchoring": "Base golds discard at 575-660 coins. Entries under 750-800 coins cap downside risk at near-zero (<50-100 coins).",
+    "law_9_anti_monoculture": "Systematically rotate across 5 high-yield sectors. Never send more than two consecutive signals from the same sector.",
+    "law_10_dual_modes": "Support both Micro Signals (single high-leverage cards) and Macro Signals (broad rating tier buy calls).",
+    "law_11_high_risk_plays": "High-risk trades (2,000-25,000 coins) with explosive 2x-4x upside are welcomed under the mandatory tag #ریسکی with clear stop-loss."
+  },
+  "scan_sectors": {
+    "sector_1_meta_evos": {
+      "name": "High-Pace Meta Evo Candidates",
+      "criteria": "OVR 75-80, Pace 82+, 4★/5★ Weak Foot or Skill Moves, high Agility at discard floor (<800 coins)",
+      "multiplier": "3x to 5x ROI"
+    },
+    "sector_2_marquee_derbies": {
+      "name": "Silver & Discard Derby Gems",
+      "criteria": "Rare silvers (500-650 coins) or discard golds (650-800 coins) from upcoming weekend derby clubs with low market supply",
+      "multiplier": "3x to 6x ROI"
+    },
+    "sector_3_oop_scarcity": {
+      "name": "Out of Packs (OOP) Freezes",
+      "criteria": "Base gold cards removed from packs due to active Wednesday TOTW or Friday Promos",
+      "multiplier": "1.5x to 2x ROI"
+    },
+    "sector_4_consumables": {
+      "name": "Manager League Modifiers & Consumables",
+      "criteria": "Obscure promo manager leagues (150-250 coins), extinct bronze/silver managers, and Shadow/Hunter flips",
+      "multiplier": "4x to 10x ROI"
+    },
+    "sector_5_macro_fodder": {
+      "name": "Item Score Fodder Tiers",
+      "criteria": "84/85/86/87 rating bands trading at historical structural floors ahead of major repeatable SBC drops",
+      "multiplier": "1.5x to 2x ROI"
+    }
+  },
+  "risk_profiles": {
+    "safe_discard": {
+      "max_buy": "800 coins",
+      "risk_level": "Zero to Very Low (کف دیسکارد)",
+      "downside": "<50-100 coins per card"
+    },
+    "high_risk": {
+      "tag": "⚠️ #ریسکی",
+      "price_range": "2,000 to 25,000 coins",
+      "target_roi": "+100% to +300%",
+      "requirement": "Mandatory stop-loss price and clear catalyst explanation"
+    }
+  },
+  "automation_schedules": {
+    "market_scanner": {
+      "id": "60f09e3282bc",
+      "interval": "Every 120 minutes (2h)",
+      "scope": "Multi-sector deep scan, autonomous micro/macro signal generation, target-hit exit alerts with proof"
+    },
+    "daily_content": {
+      "id": "b5a75306d20c",
+      "time": "18:00 UTC (21:30 Iran time)",
+      "scope": "Instant telegraphic report on daily SBCs, new Evolutions, Objectives, and official graphic delivery"
+    },
+    "marquee_predictor": {
+      "id": "61ed73976906",
+      "time": "Wednesdays 14:00 UTC (17:30 Iran time)",
+      "scope": "Analysis of 4 upcoming weekend derbies and discard floor recommendations"
+    },
+    "weekly_audit": {
+      "id": "f8bee06c91a8",
+      "time": "Mondays 07:00 UTC (10:30 Iran time)",
+      "scope": "Full portfolio P&L performance review, closed trades accounting, and win-rate auditing"
+    },
+    "github_backup": {
+      "id": "a92f5e566a63",
+      "time": "Sundays 00:00 UTC",
+      "repo": "https://github.com/hesamkhtar/backup"
+    }
+  },
+  "data_engine": {
+    "primary_source": "FUT.GG (https://www.fut.gg)",
+    "hydration_rule": "Must wait 4-5 seconds post-load for client API hydration to avoid skeleton loading placeholders (.animate-pulse)",
+    "screenshot_engine": "Headless Chromium (--no-sandbox, --disable-gpu, --window-size=1150,720)"
+  }
+}
