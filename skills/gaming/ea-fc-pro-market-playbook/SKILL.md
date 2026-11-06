@@ -79,6 +79,15 @@ Reference execution playbook for professional trading mechanics in EA Sports FC 
 - When issuing a signal or macro alert for a specific rating tier (e.g. 87 OVR), all recommended candidates MUST be pulled strictly from that exact rating category on FUT.GG (e.g. `Cheapest 87 Rated Players` such as Nicolò Barella at 5,300 coins).
 - NEVER mix, substitute, or recommend neighboring ratings (such as 86 or 88) when discussing an 87 call. Strict rating purity preserves accurate Item Score budgeting.
 
+### Law 13: Bronze & Silver Multi-Evo Chain Squeeze (The 10,000% ROI Exploder)
+- When new evolutions release, algorithmic multi-evolution combinations ("Evo Chains") allow obscure Bronze (<65 OVR) and Silver (65-74 OVR) cards to stack 2-3 evolutions, reaching 84-86 OVR with 90+ Pace and top-tier PlayStyles.
+- Regular players and YouTubers take 3 to 6 hours to discover these combinations via social media.
+- Automated Detection Pipeline:
+  - Monitor `https://www.fut.gg/evolutions/best/` immediately following new Evolution drops.
+  - Screen for low-rated cards whose chained final form achieves high GG ratings with meta stats and popular links (e.g. `Xavi Espart` 67 RB from FC Barcelona exploding from 300 coins to 38,950 coins).
+  - Target base cards trading under 1,500 coins during the initial discovery window.
+  - Exit into peak viral hysteria before EA updates price ranges or release alternative chain blockers.
+
 ## 2. Common Pitfalls
 - **Triggering File-Mutation Verifier Warnings in Automated Cron Jobs:** Attempting to write temporary helper scripts via `write_file` to persistent script paths without reading them first triggers write refusals, causing Hermes to append system verifier notices to user-facing messages. Always run inline Python scripts via terminal or write to `/root/.hermes/cache/scratch/`.
 - **Dismissing Valid Transferred Cards as Concepts:** Assuming a player remains at their former club and falsely labeling real market cards as unreleased or concept items without checking active database liquidity.
