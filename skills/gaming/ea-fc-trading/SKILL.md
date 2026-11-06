@@ -197,8 +197,17 @@ Workflow for analyzing the EA Sports FC Ultimate Team transfer market, identifyi
 - **Law 10: Club Stocking Discard Gold Bank:**
   - Buy 1 copy of every base gold player from the Top 5 Leagues and Top 9 Nations at pure discard floor (575-650 coins) and store them in the club.
   - When unannounced daily puzzle SBCs or marquee matchups require specific clubs/nations, these club-stocked cards instantly spike to 1,500-3,500 coins each with zero risk of holding duplicate inventory.
+- **Law 11: High-Risk Asymmetric Plays (#ریسکی):**
+  - High-risk, high-volatility trades (speculative live cards, price-capped extinct evo candidates, promo short-squeezes at 2,000-25,000 coins) with 2x to 4x upside are permitted.
+  - Must explicitly tag the header with `⚠️ #ریسکی` and specify a strict stop-loss price and underlying catalyst.
+- **Law 12: Strict Rating Purity in Fodder & Macro Calls:**
+  - When issuing a signal or macro alert for a specific rating tier (e.g. 87 OVR), all recommended candidates MUST be pulled strictly from that exact rating category on FUT.GG (e.g. `Cheapest 87 Rated Players` such as Nicolò Barella at 5,300 coins).
+  - NEVER mix, substitute, or recommend neighboring ratings (such as 86 or 88) when discussing an 87 call. Strict rating purity preserves accurate Item Score budgeting.
 
 ## Pitfalls
+
+- **Mixing Ratings in Rating-Tier Calls (The Fodder Purity Violation):** Suggesting neighboring ratings (e.g. including 86 or 88 cards) when giving a specific rating call like 87 OVR; solvers and SBC crafters budget Item Score against exact rating point thresholds. Pull exclusively from the matching `Cheapest [XX] Rated Players` list on FUT.GG.
+- **Soliciting or Accepting Web App / FUT Credentials in Chat:** Never request, accept, or process user account credentials, emails, or passwords for database/companion access; all necessary market data (Lowest BIN, Cheapest by Rating, Evos, SBC requirements) is fully public on FUT.GG without authentication.
 
 - **Triggering File-Mutation Verifier Warnings in Automated Cron Jobs:** Attempting to write temporary helper scripts via `write_file` to persistent script paths (e.g. `/root/.hermes/scripts/check_active_prices.py`) without reading them first triggers write refusals, causing Hermes to append unsightly system verifier notices (`⚠️ File-mutation verifier: N file edit(s) FAILED...`) to user-facing Telegram delivery messages. In automated monitors and cron jobs, execute one-liner Python inline scripts via `terminal(command='python3 -c "..."')` or write temporary files only to `/root/.hermes/cache/scratch/`.
 - **Dismissing Valid Live Transferred Cards as Concepts (The Trent Alexander-Arnold Trap):** Assuming a player still plays for their former club (e.g. assuming Trent Alexander-Arnold is still at Liverpool rather than Real Madrid in FC 27) and falsely labeling legitimate, tradable cards with active transfer market liquidity as "fan concepts" or "untradeable" because of outdated real-world transfer assumptions. Always query the active database to confirm current club affiliation and market price before assessing tradeability.

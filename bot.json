@@ -98,5 +98,14 @@
     "primary_source": "FUT.GG (https://www.fut.gg)",
     "hydration_rule": "Must wait 4-5 seconds post-load for client API hydration to avoid skeleton loading placeholders (.animate-pulse)",
     "screenshot_engine": "Headless Chromium (--no-sandbox, --disable-gpu, --window-size=1150,720)"
+  },
+  "leak_conversion_engine": {
+    "description": "Direct pipeline translating raw confirmed datamined leaks into actionable coin-generating signals",
+    "rules": {
+      "sbc_leaks": "Calculate exact Item Score impact on 84/86/87 fodder bands and issue bulk buy alerts",
+      "promo_player_leaks": "Identify tradeable base gold cards going Out of Packs (OOP) for 7-day scarcity flips",
+      "evolution_leaks": "Datamine stat caps and filter for discard-floor (<800 coins) high-pace meta candidates",
+      "minor_league_leaks": "Instantly target 200-coin Manager League modifiers or rare nation managers"
+    }
   }
 }
