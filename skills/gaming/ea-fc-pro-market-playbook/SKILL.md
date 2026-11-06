@@ -52,6 +52,15 @@ Reference execution playbook for professional trading mechanics in EA Sports FC 
 - Base golds rated 75 discard for 575 coins, 76-79 for 585-610, and 80-82 for 625-660 coins.
 - Entering positions at or near discard (under 750-800 coins) caps mathematical downside risk at near-zero (<50-100 coins per card) while maintaining asymmetric 2x to 4x upside potential.
 
+### Law 9: The 5-Sector Deep Market Scan (Anti-Fodder Monoculture)
+- Never allow automated trading monitors to degenerate into single-tier fodder dispensers (e.g. spamming 84s every cycle).
+- The scanning engine must systematically rotate across 5 distinct high-yield sectors:
+  1. *Sector 1 (Meta Evo Candidates):* OVR 75-80, PAC 82+, 4★/5★ WF/SM, high Agility at discard floor (<800 coins). Multiplier: 3x - 5x.
+  2. *Sector 2 (Silver & Low-Gold Derby Gems):* 500-650 coin silvers/golds from upcoming Marquee Matchup derbies with thin supply. Multiplier: 3x - 6x.
+  3. *Sector 3 (Out of Packs Scarcity):* 7-day supply freeze on TOTW/Promo base cards. Multiplier: 1.5x - 2x.
+  4. *Sector 4 (Consumable & Manager Arbitrage):* Obscure promo manager leagues (150-250 coins), extinct bronze/silver managers, and Shadow flips. Multiplier: 4x - 10x.
+  5. *Sector 5 (Item Score Fodder):* 84/85 cards at deep discount (<850 coins). Enforce strict circuit breaker: maximum 1 fodder signal per 4 runs.
+
 ## 2. Common Pitfalls
 - **Triggering File-Mutation Verifier Warnings in Automated Cron Jobs:** Attempting to write temporary helper scripts via `write_file` to persistent script paths without reading them first triggers write refusals, causing Hermes to append system verifier notices to user-facing messages. Always run inline Python scripts via terminal or write to `/root/.hermes/cache/scratch/`.
 - **Dismissing Valid Transferred Cards as Concepts:** Assuming a player remains at their former club and falsely labeling real market cards as unreleased or concept items without checking active database liquidity.
