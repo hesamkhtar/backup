@@ -203,9 +203,13 @@ Workflow for analyzing the EA Sports FC Ultimate Team transfer market, identifyi
 - **Law 12: Strict Rating Purity in Fodder & Macro Calls:**
   - When issuing a signal or macro alert for a specific rating tier (e.g. 87 OVR), all recommended candidates MUST be pulled strictly from that exact rating category on FUT.GG (e.g. `Cheapest 87 Rated Players` such as Nicolò Barella at 5,300 coins).
   - NEVER mix, substitute, or recommend neighboring ratings (such as 86 or 88) when discussing an 87 call. Strict rating purity preserves accurate Item Score budgeting.
+- **Law 13: Bronze & Silver Multi-Evo Chain Squeeze (The 10,000% ROI Exploder):**
+  - Algorithmic multi-evolution combinations ("Evo Chains") allow obscure Bronze (<65 OVR) and Silver (65-74 OVR) cards to stack 2-3 evolutions, reaching 84-86 OVR with 90+ Pace and top-tier PlayStyles.
+  - Monitor `https://www.fut.gg/evolutions/best/` immediately following new Evolution drops. Target base cards trading under 1,500 coins during the initial discovery window before mainstream hype pushes them extinct (e.g. `Xavi Espart` 67 RB from FC Barcelona exploding from 300 coins to 38,950 coins).
 
 ## Pitfalls
 
+- **Neglecting Low-Rated Bronze/Silver Evolution Chains:** Failing to monitor `https://www.fut.gg/evolutions/best/` immediately following new Evolution releases; obscure 50-70 rated cards that achieve 84+ meta forms through multi-evo chains surge from 300 coins to 10k-40k (+1,000% to +10,000% ROI) before YouTubers and casual players discover them.
 - **Mixing Ratings in Rating-Tier Calls (The Fodder Purity Violation):** Suggesting neighboring ratings (e.g. including 86 or 88 cards) when giving a specific rating call like 87 OVR; solvers and SBC crafters budget Item Score against exact rating point thresholds. Pull exclusively from the matching `Cheapest [XX] Rated Players` list on FUT.GG.
 - **Soliciting or Accepting Web App / FUT Credentials in Chat:** Never request, accept, or process user account credentials, emails, or passwords for database/companion access; all necessary market data (Lowest BIN, Cheapest by Rating, Evos, SBC requirements) is fully public on FUT.GG without authentication.
 

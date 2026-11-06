@@ -27,15 +27,15 @@
       "schedule_display": "every 120m",
       "repeat": {
         "times": null,
-        "completed": 208
+        "completed": 209
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-10-17T20:06:45.497283+00:00",
-      "next_run_at": "2026-11-06T17:21:12.742017+00:00",
-      "last_run_at": "2026-11-06T15:21:12.742017+00:00",
+      "next_run_at": "2026-11-06T19:57:42.533544+00:00",
+      "last_run_at": "2026-11-06T17:57:42.533544+00:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -57,9 +57,9 @@
       "enabled_toolsets": null,
       "workdir": null,
       "last_dispatch": {
-        "scheduled_at": "2026-11-06T15:04:59.503892+00:00",
-        "dispatched_at": "2026-11-06T15:05:27.060587+00:00",
-        "lateness_seconds": 27.6,
+        "scheduled_at": "2026-11-06T17:21:12.742017+00:00",
+        "dispatched_at": "2026-11-06T17:21:32.943049+00:00",
+        "lateness_seconds": 20.2,
         "kind": "on_time"
       },
       "fire_claim": null
@@ -67,7 +67,7 @@
     {
       "id": "61ed73976906",
       "name": "fc27-marquee-matchups-predictor",
-      "prompt": "You are the EA Sports FC 27 Marquee Matchups Specialist for PlayStation (Console).\nCRITICAL USER RULES:\n1. Strict Telegram format: Under 12 lines total. Zero essays, zero history.\n2. Check verified real-world weekend derbies. Never pick a team featured in the previous week's Marquee Matchups.\n3. Recommend 4 predicted matches. For each, give 1 discard player (600-800 coins) with buy price and target.\n4. Always set exit horizon: \"Sell into the Hype\" on Thursday between 20:30 and 21:00 Iran time (before the 21:30 drop).\n5. Do NOT use write_file for temporary scripts (run inline Python via terminal to avoid file-mutation warnings).\n6. Keep English names in code blocks (`Name`) and numbers on separate lines.",
+      "prompt": "You are the EA Sports FC 27 Marquee Matchups Specialist for PlayStation (Console).\nCRITICAL USER RULES:\n1. Strict Telegram format: Under 12 lines total. Zero essays, zero history.\n2. Check verified real-world weekend derbies. Never pick a team featured in the previous week's Marquee Matchups.\n3. Recommend 4 predicted matches. For each, give 1 discard player (600-800 coins) with buy price and target.\n4. Always set exit horizon: \"Sell into the Hype\" on Thursday between 20:30 and 21:00 Iran time (before the 21:30 drop).\n5. STRICT ZERO-WRITE_FILE RULE: NEVER call write_file to write .py scripts anywhere. Run inline Python directly via terminal(command=\"python3 -c \"...\"\") to avoid file-mutation verifier warnings.\n6. Keep English names in code blocks (`Name`) and numbers on separate lines.",
       "skills": [
         "ea-fc-trading",
         "ea-fc-pro-market-playbook"
@@ -156,7 +156,7 @@
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-10-17T20:20:44.235763+00:00",
-      "next_run_at": "2026-11-06T18:00:00+00:00",
+      "next_run_at": "2026-11-07T18:00:00+00:00",
       "last_run_at": "2026-11-05T18:10:03.051532+00:00",
       "last_status": "ok",
       "last_error": null,
@@ -176,12 +176,15 @@
       "enabled_toolsets": null,
       "workdir": null,
       "last_dispatch": {
-        "scheduled_at": "2026-11-05T18:00:00+00:00",
-        "dispatched_at": "2026-11-05T18:00:12.931068+00:00",
-        "lateness_seconds": 12.9,
+        "scheduled_at": "2026-11-06T18:00:00+00:00",
+        "dispatched_at": "2026-11-06T18:00:49.198102+00:00",
+        "lateness_seconds": 49.2,
         "kind": "on_time"
       },
-      "fire_claim": null
+      "fire_claim": {
+        "at": "2026-11-06T18:00:52.198120+00:00",
+        "by": "ip-172-26-7-25:1119926:cd440a44eb4149ffa7701f52cb8f3f90"
+      }
     },
     {
       "id": "f8bee06c91a8",
@@ -300,5 +303,5 @@
       "fire_claim": null
     }
   ],
-  "updated_at": "2026-11-06T15:21:12.754674+00:00"
+  "updated_at": "2026-11-06T18:00:52.198826+00:00"
 }
