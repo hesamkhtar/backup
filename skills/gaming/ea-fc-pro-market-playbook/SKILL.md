@@ -88,6 +88,17 @@ Reference execution playbook for professional trading mechanics in EA Sports FC 
   - Target base cards trading under 1,500 coins during the initial discovery window.
   - Exit into peak viral hysteria before EA updates price ranges or release alternative chain blockers.
 
+### Law 14: Discard-Floor Low-Rated TOTW Evo Arbitrage (The Hadj Moussa Rule)
+- Low-rated Team of the Week (TOTW) in-forms rated 80-83 sit near their discard price floor (10,000 - 11,500 coins).
+- Downside risk: Mathematically near-zero (<500 coins), because quick-sell value recovers ~9,800-10,000 coins at any time.
+- Asymmetric Evo Squeeze:
+  - When an Evolution releases with a low rating cap (e.g. `Max 80 OVR` or `Max 81`) and permits in-forms without PlayStyle+ caps, low-rated TOTWs with unique high-tier stats (e.g. 5★ Skill Moves, 88+ Pace, or 85+ Dribbling like `Anis Hadj Moussa` 80 RW) become top-tier meta cards.
+  - As mainstream players scramble to upgrade, these cards explode from 10,500 coins to 50,000 - 80,000+ coins (+400% to +700% net profit).
+- Execution Strategy:
+  - Continuously track newly released and previous low-rated TOTWs (80-82 OVR) with 5★ Skills or 85+ Pace sitting near 10k-11k.
+  - Club-stock 1-2 tradeable copies at discard floor with zero coin risk.
+  - Sell immediately into the 15-45 minute post-Evo hype window before supply trickles in.
+
 ## 2. Common Pitfalls
 - **Triggering File-Mutation Verifier Warnings in Automated Cron Jobs:** Attempting to write temporary helper scripts via `write_file` (either in `/root/.hermes/scripts/` or `/root/.hermes/cache/scratch/`) triggers write refusals if those filenames already exist from prior runs, causing Hermes to automatically append the ugly `File-mutation verifier: ...` notice to user Telegram messages. In automated cron jobs, NEVER call `write_file` for scripts; always run inline Python directly via `terminal(command='python3 -c "..."')`.
 - **Dismissing Valid Transferred Cards as Concepts:** Assuming a player remains at their former club and falsely labeling real market cards as unreleased or concept items without checking active database liquidity.

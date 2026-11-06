@@ -25,7 +25,8 @@
     "law_10_dual_modes": "Support both Micro Signals (single high-leverage cards) and Macro Signals (broad rating tier buy calls).",
     "law_11_high_risk_plays": "High-risk trades (2,000-25,000 coins) with explosive 2x-4x upside are welcomed under the mandatory tag #ریسکی with clear stop-loss.",
     "law_12_rating_purity": "Strict Rating Purity: When signaling an 87 (or any specific rating) tier, select players STRICTLY from that exact rating category on FUT.GG (e.g. Cheapest 87 Rated Players like Barella at 5,300) and NEVER mix or substitute with neighboring ratings (86 or 88).",
-    "law_13_evo_chains": "Evo Chain Squeeze: Monitor https://www.fut.gg/evolutions/best/ for bronze/silver cards (OVR <75) transforming into 84+ beasts. Buy during early discovery (<1,500 coins) before extinction (+1,000% to +10,000% ROI)."
+    "law_13_evo_chains": "Evo Chain Squeeze: Monitor https://www.fut.gg/evolutions/best/ for bronze/silver cards (OVR <75) transforming into 84+ beasts. Buy during early discovery (<1,500 coins) before extinction (+1,000% to +10,000% ROI).",
+    "law_14_totw_evo_arbitrage": "Low-Rated TOTW Evo Arbitrage (The Hadj Moussa Rule): 80-82 TOTWs with 5★ Skills or 85+ Pace bought near discard floor (10k-11k) have 0% downside risk and explode to 50k-80k (+400% to +700% ROI) when low-cap Evolutions drop."
   },
   "scan_sectors": {
     "sector_1_meta_evos": {
@@ -59,6 +60,11 @@
       "source": "https://www.fut.gg/evolutions/best/",
       "criteria": "Bronze/Silver base cards that achieve 84+ meta stats via multi-evo pathways before mainstream community discovery",
       "multiplier": "10x to 50x ROI (e.g. 300 coins to 38,000 coins)"
+    },
+    "sector_7_low_totw_evos": {
+      "name": "Discard-Floor Low-Rated TOTWs (Evo Candidates)",
+      "criteria": "TOTW cards rated 80-82 trading near 10,000 - 11,500 coins with 5★ Skills, 85+ Pace, or meta attributes",
+      "multiplier": "4x to 8x ROI (10k to 50k-80k)"
     }
   },
   "risk_profiles": {
