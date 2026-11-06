@@ -4,4 +4,4 @@ User prefers clean separation between Persian and English text to avoid bidirect
 §
 Only send official FUT.GG screenshots for target hits (1 signal per message); rejects fake HTML cards. Format: Card, Rating, Buy Price, Targets, Horizon, Risk, 1-line reason.
 §
-Friendly, conversational Persian ('خودمونی'). Prioritizes <1,000 coin cards with high ROI. Demands proactive automated signals from the 2h monitor without waiting to be asked. Strictly forbids long essay bot messages (<12 lines).
+Friendly, conversational Persian ('خودمونی'). Prioritizes <1,000 coin cards with high ROI. Demands proactive automated micro & macro signals from the 2h monitor without waiting to be asked. Keeps bot fully updated on live/upcoming promos & schedules. Strictly forbids long essay bot messages (<12 lines).
