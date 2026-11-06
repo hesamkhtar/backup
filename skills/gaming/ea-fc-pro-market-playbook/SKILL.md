@@ -75,6 +75,10 @@ Reference execution playbook for professional trading mechanics in EA Sports FC 
   - Must explicitly tag the message header with `⚠️ #ریسکی`.
   - State the technical catalyst, maximum upside target, and a strict stop-loss price level to prevent catastrophic loss.
 
+### Law 12: Strict Rating Purity in Fodder & Macro Calls
+- When issuing a signal or macro alert for a specific rating tier (e.g. 87 OVR), all recommended candidates MUST be pulled strictly from that exact rating category on FUT.GG (e.g. `Cheapest 87 Rated Players` such as Nicolò Barella at 5,300 coins).
+- NEVER mix, substitute, or recommend neighboring ratings (such as 86 or 88) when discussing an 87 call. Strict rating purity preserves accurate Item Score budgeting.
+
 ## 2. Common Pitfalls
 - **Triggering File-Mutation Verifier Warnings in Automated Cron Jobs:** Attempting to write temporary helper scripts via `write_file` to persistent script paths without reading them first triggers write refusals, causing Hermes to append system verifier notices to user-facing messages. Always run inline Python scripts via terminal or write to `/root/.hermes/cache/scratch/`.
 - **Dismissing Valid Transferred Cards as Concepts:** Assuming a player remains at their former club and falsely labeling real market cards as unreleased or concept items without checking active database liquidity.

@@ -23,7 +23,8 @@
     "law_8_discard_anchoring": "Base golds discard at 575-660 coins. Entries under 750-800 coins cap downside risk at near-zero (<50-100 coins).",
     "law_9_anti_monoculture": "Systematically rotate across 5 high-yield sectors. Never send more than two consecutive signals from the same sector.",
     "law_10_dual_modes": "Support both Micro Signals (single high-leverage cards) and Macro Signals (broad rating tier buy calls).",
-    "law_11_high_risk_plays": "High-risk trades (2,000-25,000 coins) with explosive 2x-4x upside are welcomed under the mandatory tag #ریسکی with clear stop-loss."
+    "law_11_high_risk_plays": "High-risk trades (2,000-25,000 coins) with explosive 2x-4x upside are welcomed under the mandatory tag #ریسکی with clear stop-loss.",
+    "law_12_rating_purity": "Strict Rating Purity: When signaling an 87 (or any specific rating) tier, select players STRICTLY from that exact rating category on FUT.GG (e.g. Cheapest 87 Rated Players like Barella at 5,300) and NEVER mix or substitute with neighboring ratings (86 or 88)."
   },
   "scan_sectors": {
     "sector_1_meta_evos": {
@@ -49,7 +50,8 @@
     "sector_5_macro_fodder": {
       "name": "Item Score Fodder Tiers",
       "criteria": "84/85/86/87 rating bands trading at historical structural floors ahead of major repeatable SBC drops",
-      "multiplier": "1.5x to 2x ROI"
+      "multiplier": "1.5x to 2x ROI",
+      "strict_rule": "When analyzing or calling a specific rating tier (e.g. 87), all named candidates must belong 100% to that exact overall rating list from FUT.GG Cheapest by Rating."
     }
   },
   "risk_profiles": {
