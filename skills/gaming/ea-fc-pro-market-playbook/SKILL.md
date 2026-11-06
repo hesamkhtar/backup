@@ -65,6 +65,16 @@ Reference execution playbook for professional trading mechanics in EA Sports FC 
 - **Micro Signals:** Single high-leverage card (Evo target, Derby gem, OOP freeze) with verified Lowest BIN and screenshot proof.
 - **Macro Bulk Signals:** Full rating tier calls (e.g. "Sweep 86s under 4,800 coins" or "Accumulate 87s under 7,500 coins" ahead of a leaked Icon/Hero SBC). When an entire rating band sits at its historical floor, advise bulk acquisition across that entire rating band rather than picking a single player.
 
+### Law 11: High-Risk Asymmetric Plays (#ریسکی)
+- The user explicitly accepts high-risk, high-volatility trading setups provided they carry explosive 2x to 4x upside potential.
+- Eligible High-Risk Setups:
+  - Speculative Live Cards (RTTK / Showdown) entering key European fixtures.
+  - Price-capped / Extinct Evolution candidates trading at 3,000 to 25,000 coins ahead of price range updates.
+  - Short-squeeze flips on low-supply promo cards during panic dumps.
+- Mandatory Execution Rules:
+  - Must explicitly tag the message header with `⚠️ #ریسکی`.
+  - State the technical catalyst, maximum upside target, and a strict stop-loss price level to prevent catastrophic loss.
+
 ## 2. Common Pitfalls
 - **Triggering File-Mutation Verifier Warnings in Automated Cron Jobs:** Attempting to write temporary helper scripts via `write_file` to persistent script paths without reading them first triggers write refusals, causing Hermes to append system verifier notices to user-facing messages. Always run inline Python scripts via terminal or write to `/root/.hermes/cache/scratch/`.
 - **Dismissing Valid Transferred Cards as Concepts:** Assuming a player remains at their former club and falsely labeling real market cards as unreleased or concept items without checking active database liquidity.
