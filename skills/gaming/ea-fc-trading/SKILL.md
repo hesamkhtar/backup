@@ -137,17 +137,30 @@ Workflow for analyzing the EA Sports FC Ultimate Team transfer market, identifyi
   - Keep numbers, coin values, and ratings on dedicated lines.
   - **Zero Wall of Text Policy:** Automated bot posts (leaks, content, scans) MUST stay strictly under 10-15 lines total. Deliver in compact Telegram-channel style with bullet points. NEVER dump full portfolio status tables or write multi-part dissertations.
   - Disable boilerplate cron response headers/footers via `hermes config set cron.wrap_response false`.
-- **Concise Signal Structure:**
+- **Concise Signal Structures (Micro Card vs Macro Tier Call):**
+  *Mode 1: Micro Card Signal:*
   ```markdown
-  📢 **سیگنال: `Player/Item Name`**
+  📢 **سیگنال خرید تک‌کارت (PS5/Xbox):**
+  • کارت: `Player/Item Name`
   • ریتینگ و پست: XX OVR (POS)
   • باشگاه و لیگ: `Club Name` / `League Name`
-  • قیمت ورود زنده (کنسول): Y کوین
+  • قیمت ورود زنده: Y کوین
   • تارگت اول: Z کوین
   • تارگت دوم: W کوین
   • افق زمانی: [Time Horizon]
   • سطح ریسک: صفر درصد / بسیار کم
   • دلیل: [1-line concise reason tag]
+  MEDIA:/root/.hermes/data/signal_proofs/<ID>_entry.png
+  ```
+  *Mode 2: Macro Tier Bulk Call:*
+  ```markdown
+  📢 **سیگنال کلان بازار (Macro Alert):**
+  • تایر هدف: فادرهای ریتینگ [XX] (مثلاً ۸۶ یا ۸۷)
+  • محدوده خرید امن: زیر X کوین
+  • تارگت فروش: Y تا Z کوین
+  • رویداد و محرک: [Upcoming SBC or Promo]
+  • افق زمانی: [Time Horizon]
+  • توصیه عملی: هر چند تا کارت ریتینگ [XX] زیر قیمت X توی مارکت دیدی با بید یا بایناو کف جمع کن!
   ```
 
 ### 5. Pro Trader Playbook & Core Market Laws (YouTube & Elite Trader Principles)
