@@ -218,8 +218,27 @@ Workflow for analyzing the EA Sports FC Ultimate Team transfer market, identifyi
   - Downside risk: Mathematically near-zero (<500 coins), because quick-sell value recovers ~9,800-10,000 coins at any time.
   - When an Evolution releases with a low rating cap (e.g. `Max 80 OVR` or `Max 81`) and permits in-forms without PlayStyle+ caps, low-rated TOTWs with unique meta stats (e.g. 5★ Skill Moves, 88+ Pace, or 85+ Dribbling like `Anis Hadj Moussa` 80 RW) explode from 10,500 coins to 50,000 - 80,000+ coins (+400% to +700% net profit).
   - Track newly released and previous low-rated TOTWs (80-82 OVR) with 5★ Skills or 85+ Pace near 10k-11k, club-stock 1-2 tradeable copies at discard floor, and sell into the 15-45 minute post-Evo hype window before supply trickles in.
+- **Law 15: Automated Target & Near-Target Exit Alerts:**
+  - The primary duty of every automated market monitor run is capital protection and profit taking on active holdings before issuing new buy calls.
+  - In every 2h scan, the bot must first inspect active positions in `ea_fc_investments.json` against live FUT.GG market prices:
+    1. *Target Hit:* If a card touches Target 1 or Target 2, immediately issue a standalone Profit Alert with official FUT.GG screenshot proof, advising the user to exit and bank coins.
+    2. *Near-Target Alert:* If a card reaches 85-90% of Target 1 or enters substantial profit (+35% to +50% net ROI), issue an urgent early-profit alert advising to list 50% for lazy sale or cash out before expected market dips.
+    3. When an exit or near-target alert is triggered, it takes priority over buy signals to prevent cluttering the user's focus.
+- **Law 16: The Secondary Derby Wildcard Rule (The Turkey vs Brugge Balance):**
+  - EA Sports does NOT always guarantee a secondary league derby in Marquee Matchups; in some weeks, all 4 slots are awarded to Top 5 league derbies (e.g. EA completely skipped Galatasaray vs Fenerbahçe to feature PSG-Lyon, Chelsea-Spurs, Real-Barca, and Napoli-Roma).
+  - Include at most 1 high-profile secondary derby as a potential wildcard alongside 3 top-5 derbies.
+  - Strict Entry Price: NEVER pay inflated prices for secondary derby cards. Buy STRICTLY at discard floor (300-450 coins for silver/bronze, 650 for gold) so that if EA skips the fixture, mathematical downside risk is 0 coins (quick-sell recovers full capital).
+- **Law 17: Post-Content 15-Minute Evo Rush (The Extinction Front-Runner):**
+  - Peak price explosion for meta Evolution candidates occurs in the first 15 to 30 minutes following the 18:00 UTC content drop (21:45 - 22:00 Iran time).
+  - Daily at 18:15 UTC (21:45 Iran), execute an urgent targeted scan on newly released Evolutions to front-run the viral community spike before cards hit maximum price caps (e.g. Amaiur Sarriegi at 10k cap, Hadj Moussa surging from 10k to 60k).
+- **Law 18: Built-in Chemistry Package Solver (Link Assistant):**
+  - Whenever issuing a signal for a card from an obscure nation, minor league (e.g. Saudi, MLS, Championship), or women's league (e.g. Liga F) where chemistry links are difficult, automatically append a 1-line `💡 پکیج کمستری پیشنهادی` suggesting 1-2 cheap, meta teammates or a matching 200-coin manager league item.
+- **Law 19: Repeatable SBC Refresh & Expiry Arbitrage:**
+  - High-demand repeatable upgrade SBCs (e.g. `83+ x2 Upgrade`, `Base Hero Upgrade`, `Player Picks`) follow deterministic 2 to 4 day refresh timers (e.g. refreshing every 48 or 72 hours at 18:00 UTC).
+  - Track SBC countdown timers on FUT.GG and issue accumulation buy calls 12 hours prior to the refresh window, then sell into the immediate post-reset demand spike.
 
 ## Pitfalls
+- **Treating Secondary League Derbies as 100% Guaranteed Locks:** Assuming EA will always include a minor-league derby and paying pre-inflated prices; EA frequently runs all 4 matches from the Top 5 leagues (e.g. skipping the Turkish Derby). Always treat secondary derbies as wildcards and enter strictly at discard floor.
 - **Overlooking Discard-Floor Low-Rated TOTWs for Evolution Squeezes:** Ignoring 80-82 rated TOTWs with 5★ Skills or high pace trading at their 10,000-coin discard floor; these cards carry zero coin risk (quicksell recovers ~10k) while offering asymmetric 500%+ explosions when low-rating cap evolutions drop (e.g. Hadj Moussa 80 RW surging from 10k to 60k+).
 
 - **Neglecting Low-Rated Bronze/Silver Evolution Chains:** Failing to monitor `https://www.fut.gg/evolutions/best/` immediately following new Evolution releases; obscure 50-70 rated cards that achieve 84+ meta forms through multi-evo chains surge from 300 coins to 10k-40k (+1,000% to +10,000% ROI) before YouTubers and casual players discover them.
