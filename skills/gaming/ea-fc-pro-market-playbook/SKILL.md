@@ -100,6 +100,7 @@ Reference execution playbook for professional trading mechanics in EA Sports FC 
   - Sell immediately into the 15-45 minute post-Evo hype window before supply trickles in.
 
 ## 2. Common Pitfalls
+- **Overlooking Discard-Floor Low-Rated TOTWs for Evolution Squeezes:** Ignoring 80-82 rated TOTWs with 5★ Skills or high pace trading at their 10,000-coin discard floor; these cards carry zero coin risk (quicksell recovers ~10k) while offering asymmetric 500%+ explosions when low-rating cap evolutions drop (e.g. Hadj Moussa 80 RW surging from 10k to 60k+).
 - **Triggering File-Mutation Verifier Warnings in Automated Cron Jobs:** Attempting to write temporary helper scripts via `write_file` (either in `/root/.hermes/scripts/` or `/root/.hermes/cache/scratch/`) triggers write refusals if those filenames already exist from prior runs, causing Hermes to automatically append the ugly `File-mutation verifier: ...` notice to user Telegram messages. In automated cron jobs, NEVER call `write_file` for scripts; always run inline Python directly via `terminal(command='python3 -c "..."')`.
 - **Dismissing Valid Transferred Cards as Concepts:** Assuming a player remains at their former club and falsely labeling real market cards as unreleased or concept items without checking active database liquidity.
 - **Holding Live Cards Through Matches:** Gambling on real-world results instead of banking guaranteed pre-match hype profits.

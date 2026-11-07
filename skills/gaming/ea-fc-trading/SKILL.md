@@ -206,8 +206,14 @@ Workflow for analyzing the EA Sports FC Ultimate Team transfer market, identifyi
 - **Law 13: Bronze & Silver Multi-Evo Chain Squeeze (The 10,000% ROI Exploder):**
   - Algorithmic multi-evolution combinations ("Evo Chains") allow obscure Bronze (<65 OVR) and Silver (65-74 OVR) cards to stack 2-3 evolutions, reaching 84-86 OVR with 90+ Pace and top-tier PlayStyles.
   - Monitor `https://www.fut.gg/evolutions/best/` immediately following new Evolution drops. Target base cards trading under 1,500 coins during the initial discovery window before mainstream hype pushes them extinct (e.g. `Xavi Espart` 67 RB from FC Barcelona exploding from 300 coins to 38,950 coins).
+- **Law 14: Discard-Floor Low-Rated TOTW Evo Arbitrage (The Hadj Moussa Rule):**
+  - Low-rated Team of the Week (TOTW) in-forms rated 80-83 sit near their discard price floor (10,000 - 11,500 coins).
+  - Downside risk: Mathematically near-zero (<500 coins), because quick-sell value recovers ~9,800-10,000 coins at any time.
+  - When an Evolution releases with a low rating cap (e.g. `Max 80 OVR` or `Max 81`) and permits in-forms without PlayStyle+ caps, low-rated TOTWs with unique meta stats (e.g. 5★ Skill Moves, 88+ Pace, or 85+ Dribbling like `Anis Hadj Moussa` 80 RW) explode from 10,500 coins to 50,000 - 80,000+ coins (+400% to +700% net profit).
+  - Track newly released and previous low-rated TOTWs (80-82 OVR) with 5★ Skills or 85+ Pace near 10k-11k, club-stock 1-2 tradeable copies at discard floor, and sell into the 15-45 minute post-Evo hype window before supply trickles in.
 
 ## Pitfalls
+- **Overlooking Discard-Floor Low-Rated TOTWs for Evolution Squeezes:** Ignoring 80-82 rated TOTWs with 5★ Skills or high pace trading at their 10,000-coin discard floor; these cards carry zero coin risk (quicksell recovers ~10k) while offering asymmetric 500%+ explosions when low-rating cap evolutions drop (e.g. Hadj Moussa 80 RW surging from 10k to 60k+).
 
 - **Neglecting Low-Rated Bronze/Silver Evolution Chains:** Failing to monitor `https://www.fut.gg/evolutions/best/` immediately following new Evolution releases; obscure 50-70 rated cards that achieve 84+ meta forms through multi-evo chains surge from 300 coins to 10k-40k (+1,000% to +10,000% ROI) before YouTubers and casual players discover them.
 - **Mixing Ratings in Rating-Tier Calls (The Fodder Purity Violation):** Suggesting neighboring ratings (e.g. including 86 or 88 cards) when giving a specific rating call like 87 OVR; solvers and SBC crafters budget Item Score against exact rating point thresholds. Pull exclusively from the matching `Cheapest [XX] Rated Players` list on FUT.GG.
