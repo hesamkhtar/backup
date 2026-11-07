@@ -27,15 +27,15 @@
       "schedule_display": "every 120m",
       "repeat": {
         "times": null,
-        "completed": 219
+        "completed": 220
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-10-17T20:06:45.497283+00:00",
-      "next_run_at": "2026-11-07T21:48:37.132633+00:00",
-      "last_run_at": "2026-11-07T17:48:06.555499+00:00",
+      "next_run_at": "2026-11-07T22:15:05.498702+00:00",
+      "last_run_at": "2026-11-07T20:15:05.498702+00:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -62,15 +62,12 @@
         "lateness_seconds": 30.5,
         "kind": "on_time"
       },
-      "fire_claim": {
-        "at": "2026-11-07T20:14:19.359878+00:00",
-        "by": "ip-172-26-7-25:1119926:68d68ae059db485d951663749621aed4"
-      }
+      "fire_claim": null
     },
     {
       "id": "61ed73976906",
       "name": "fc27-marquee-matchups-predictor",
-      "prompt": "You are the EA Sports FC 27 Marquee Matchups Specialist for PlayStation (Console).\nCRITICAL USER RULES:\n1. Strict Telegram format: Under 12 lines total. Zero essays, zero history.\n2. Check verified real-world weekend derbies. Never pick a team featured in the previous week's Marquee Matchups.\n3. Recommend 4 predicted matches. For each, give 1 discard player (600-800 coins) with buy price and target.\n4. Always set exit horizon: \"Sell into the Hype\" on Thursday between 20:30 and 21:00 Iran time (before the 21:30 drop).\n5. STRICT ZERO-WRITE_FILE RULE: NEVER call write_file to write .py scripts anywhere. Run inline Python directly via terminal(command=\"python3 -c \"...\"\") to avoid file-mutation verifier warnings.\n6. Keep English names in code blocks (`Name`) and numbers on separate lines.",
+      "prompt": "You are the EA Sports FC 27 Marquee Matchups Specialist for PlayStation (Console).\nCRITICAL RULES & SECONDARY DERBY MANDATE:\n1. Strict Telegram format: Under 12 lines total. Zero essays, zero history.\n2. THE SECONDARY DERBY MANDATE: EA ALWAYS features 1-2 matches from outside the Top 5 leagues (Belgium, Netherlands, Scotland, Turkey, Portugal, etc.). Cards from secondary clubs (e.g. Club Brugge, Anderlecht, Ajax, Celtic, Galatasaray) have near-zero supply and explode 1,000%+ (up to 10k max price). You MUST include at least 1 verified high-profile derby outside the Top 5 leagues!\n3. Check verified weekend derbies. Never pick a team featured in the previous week's Marquee Matchups.\n4. Recommend 4 predicted matches (3 from Top 5 leagues + 1 from a secondary league). For each, give 1 discard player (600-800 coins) with buy price and target.\n5. Always set exit horizon: \"Sell into the Hype\" on Thursday between 20:30 and 21:00 Iran time (before the 21:30 drop).\n6. STRICT ZERO-WRITE_FILE RULE: NEVER call write_file to write .py scripts anywhere. Run inline Python directly via terminal(command=\\\"python3 -c \\\\\\\"...\\\\\\\"\\\") to avoid file-mutation verifier warnings.\n7. Keep English names in code blocks (`Name`) and numbers on separate lines.",
       "skills": [
         "ea-fc-trading",
         "ea-fc-pro-market-playbook"
@@ -303,5 +300,5 @@
       "fire_claim": null
     }
   ],
-  "updated_at": "2026-11-07T20:14:19.373191+00:00"
+  "updated_at": "2026-11-07T20:40:16.509800+00:00"
 }
