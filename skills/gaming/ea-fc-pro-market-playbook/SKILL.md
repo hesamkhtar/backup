@@ -123,10 +123,10 @@ Reference execution playbook for professional trading mechanics in EA Sports FC 
   - Match requirements against meta sub-80 base cards, 5★ skillers, and discard-floor cards with secondary positions.
   - Front-run the viral community spike and alert the user immediately before cards hit maximum price caps (e.g. Amaiur Sarriegi at 10k cap, Hadj Moussa surging from 10k to 60k).
 
-### Law 18: Built-in Chemistry Package Solver (Link Assistant)
-- Whenever issuing a signal for a card from an obscure nation, minor league (e.g. Saudi, MLS, Championship), or women's league (e.g. Liga F) where chemistry links are difficult:
-  - Never leave the user hanging on chemistry.
-  - Automatically append a dedicated 1-line `💡 پکیج کمستری پیشنهادی`: Suggest 1-2 cheap, meta club/nation teammates or a matching 200-coin manager league item to easily achieve 3 chemistry diamonds.
+### Law 18: Built-in Chemistry Link Solver & Manager Arbitrage Signals
+- Whenever a leaked promo player, SBC, or meta Evolution candidate drops with difficult chemistry links (obscure nation, secondary league, or women's league):
+  1. *Squad-Building Link Assistant:* Automatically append a 1-line `💡 پکیج کمستری پیشنهادی` (1-2 cheap meta link cards or 200-coin manager league item).
+  2. *Manager Investment Signals (The Tunisia / Brazil Play):* If the player's nation has few or rare managers (e.g. Tunisia for Hannibal Mejbri, Gabon for Aubameyang, Georgia for Kvaratskhelia, South Korea for Son) or rare leagues (MLS, ROSHN, Championship), **issue an immediate Buy Signal for the Manager item or Manager League card** at discard floor (200-250 coins) to capture the 2,000 - 5,000 coin demand squeeze (+800% to +2,000% ROI!).
 
 ### Law 19: Repeatable SBC Refresh & Expiry Arbitrage
 - High-demand repeatable upgrade SBCs (e.g. `83+ x2 Upgrade`, `Base Hero Upgrade`, `Player Picks`) follow deterministic 2 to 4 day refresh timers (e.g. refreshing every 48 or 72 hours at 18:00 UTC).
