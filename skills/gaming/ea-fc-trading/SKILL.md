@@ -231,13 +231,22 @@ Workflow for analyzing the EA Sports FC Ultimate Team transfer market, identifyi
 - **Law 17: Post-Content 15-Minute Evo Rush (The Extinction Front-Runner):**
   - Peak price explosion for meta Evolution candidates occurs in the first 15 to 30 minutes following the 18:00 UTC content drop (21:45 - 22:00 Iran time).
   - Daily at 18:15 UTC (21:45 Iran), execute an urgent targeted scan on newly released Evolutions to front-run the viral community spike before cards hit maximum price caps (e.g. Amaiur Sarriegi at 10k cap, Hadj Moussa surging from 10k to 60k).
-- **Law 18: Built-in Chemistry Package Solver (Link Assistant):**
-  - Whenever issuing a signal for a card from an obscure nation, minor league (e.g. Saudi, MLS, Championship), or women's league (e.g. Liga F) where chemistry links are difficult, automatically append a 1-line `💡 پکیج کمستری پیشنهادی` suggesting 1-2 cheap, meta teammates or a matching 200-coin manager league item.
+- **Law 18: Built-in Chemistry Link Solver & Manager Arbitrage Signals:**
+  - Whenever a leaked promo player, SBC, or meta Evolution candidate drops with difficult chemistry links (obscure nation, secondary league, or women's league):
+    1. *Squad-Building Link Assistant:* Automatically append a 1-line `💡 پکیج کمستری پیشنهادی` (1-2 cheap meta link cards or 200-coin manager league item).
+    2. *Manager Investment Signals (The Tunisia / Brazil Play):* If the player's nation has few or rare managers (e.g. Tunisia for Hannibal Mejbri, Gabon for Aubameyang, Georgia for Kvaratskhelia, South Korea for Son) or rare leagues (MLS, ROSHN, Championship), **issue an immediate Buy Signal for the Manager item or Manager League card** at discard floor (200-250 coins) to capture the 2,000 - 5,000 coin demand squeeze (+800% to +2,000% ROI!).
 - **Law 19: Repeatable SBC Refresh & Expiry Arbitrage:**
   - High-demand repeatable upgrade SBCs (e.g. `83+ x2 Upgrade`, `Base Hero Upgrade`, `Player Picks`) follow deterministic 2 to 4 day refresh timers (e.g. refreshing every 48 or 72 hours at 18:00 UTC).
   - Track SBC countdown timers on FUT.GG and issue accumulation buy calls 12 hours prior to the refresh window, then sell into the immediate post-reset demand spike.
+- **Law 20: Dynamic Momentum & Discretionary Capital Recycling (No Zombie Positions):**
+  - Never allow active investment positions to linger indefinitely waiting for an unrealistic Target 1 when momentum has died or catalysts have passed.
+  - *Plateau / Stalled Momentum Exit (+10% to +20%):* If a card gained a modest +10% to +20% gain but price momentum turns negative (`Price Momentum` red/falling) or buying volume dries up, do NOT greedily hold into a reversal. Issue an Early Profit Alert to lock in the +10-15% win and liberate liquid capital.
+  - *Passed Catalyst / Dead Money Exit:* If the underlying event has concluded (e.g. Marquee Matchups released without the card's derby, or Evolution launched and alternative cards took the viral hype), do not hold hoping for a rebound. If the card is near break-even or modest profit, immediately advise liquidating to free up transfer slots and cash for fresh high-velocity trades.
+  - *Pre-Dump Capital Defense:* If EA unexpectedly schedules massive pack supply (e.g. lightning rounds or reward floods) that threatens an active card's modest gain, trigger an early cash-out alert before paper profits evaporate.
 
 ## Pitfalls
+- **Zombie Positions & Holding Through Stalled Momentum:** Refusing to exit positions when gains stall at +10% to +20% or after an event catalyst has expired; holding dead capital in hope of distant targets risks market reversal and locks liquid coins needed for fresh opportunities.
+- **Low-RAM VPS Thrashing on Headless Browser Operations:** Running headless Chromium on 1GB RAM instances without sufficient swap space causes memory thrashing, rendering timeouts, and process terminations. Configuring at least 4GB of swap space (`/swapfile` + `/swapfile2`) eliminates OOM risk and guarantees sub-second execution.
 - **Treating Secondary League Derbies as 100% Guaranteed Locks:** Assuming EA will always include a minor-league derby and paying pre-inflated prices; EA frequently runs all 4 matches from the Top 5 leagues (e.g. skipping the Turkish Derby). Always treat secondary derbies as wildcards and enter strictly at discard floor.
 - **Overlooking Discard-Floor Low-Rated TOTWs for Evolution Squeezes:** Ignoring 80-82 rated TOTWs with 5★ Skills or high pace trading at their 10,000-coin discard floor; these cards carry zero coin risk (quicksell recovers ~10k) while offering asymmetric 500%+ explosions when low-rating cap evolutions drop (e.g. Hadj Moussa 80 RW surging from 10k to 60k+).
 
