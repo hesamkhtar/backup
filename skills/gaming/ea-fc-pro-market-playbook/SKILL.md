@@ -106,18 +106,17 @@ Reference execution playbook for professional trading mechanics in EA Sports FC 
   2. *Near-Target Alert:* If a card reaches 85-90% of Target 1 or enters substantial profit (+35% to +50% net ROI), issue an urgent early-profit alert advising to list 50% for lazy sale or cash out before expected market dips.
   3. When an exit or near-target alert is triggered, it takes priority over buy signals to prevent cluttering the user's focus.
 
-### Law 16: The Secondary Derby Golden Rule (The Club Brugge Lesson)
-- In Thursday Marquee Matchups, EA Sports **ALWAYS** dedicates 1 to 2 squad slots to derbies outside the Top 5 European Leagues (e.g. Belgium Jupiler Pro League, Netherlands Eredivisie, Scotland Premiership, Turkey Süper Lig, Portugal Primeira Liga).
-- Why Secondary Derbies Explode:
-  - Big 5 league cards (Premier League, La Liga) have massive pack supply, so their price rises are often muted (+30% to +80%).
-  - Secondary league clubs (e.g. `Club Brugge vs Anderlecht`, `Ajax vs Feyenoord`, `Celtic vs Rangers`, `Galatasaray vs Fenerbahçe`) have near-zero organic pack supply.
-  - When EA mandates 1 player from these clubs, their 300-400 coin discard cards experience an extreme supply squeeze, exploding to **5,000 to 10,000 coins (Extinction / +1,000% to +2,500% ROI!)** (e.g. Hans Vanaken 81 CAM hitting 10,000 max price).
-- Strict Prediction Protocol:
-  - NEVER predict 4 matches exclusively from the Top 5 leagues.
-  - Mandatory requirement: At least 1 (ideally 2) of the 4 predicted matches MUST be a verified high-profile derby from a secondary European league (Belgium, Netherlands, Scotland, Turkey, Portugal).
+### Law 16: The Secondary Derby Wildcard Rule (The Turkey vs Brugge Balance)
+- EA Sports does NOT always guarantee a secondary league derby in Marquee Matchups; in some weeks, all 4 slots are awarded to Top 5 league derbies (e.g. EA completely skipped Galatasaray vs Fenerbahçe to feature PSG-Lyon, Chelsea-Spurs, Real-Barca, and Napoli-Roma).
+- Secondary Derbies as Asymmetric Wildcards:
+  - When EA DOES include a secondary derby (e.g. `Club Brugge vs Anderlecht`), cards explode +1,000% to 10,000 max price due to paper-thin market supply.
+  - When EA SKIPS a secondary derby (like Turkey), hype drops instantly to discard floor.
+- Strict Risk-Managed Protocol:
+  - Include at most 1 high-profile secondary derby as a potential wildcard alongside 3 top-5 derbies.
+  - Strict Entry Price: NEVER pay inflated prices for secondary derby cards. Buy STRICTLY at discard floor (300-450 coins for silver/bronze, 650 for gold) so that if EA skips the fixture, mathematical downside risk is 0 coins (quick-sell recovers full capital).
 
 ## 2. Common Pitfalls
-- **Predicting Marquee Matchups Exclusively from Top 5 Leagues (The Club Brugge Blunder):** Focusing 100% on big leagues (England, Spain, Italy, Germany) and failing to predict secondary league derbies (like Belgium's Club Brugge vs Anderlecht); secondary derbies are EA's favorite inclusion and yield the highest ROI (up to 10,000 coins max price) due to thin market supply. Always mandate at least one verified non-top-5 derby.
+- **Treating Secondary League Derbies as 100% Guaranteed Locks:** Assuming EA will always include a minor-league derby and paying pre-inflated prices; EA frequently runs all 4 matches from the Top 5 leagues (e.g. skipping the Turkish Derby). Always treat secondary derbies as wildcards and enter strictly at discard floor.
 - **Overlooking Discard-Floor Low-Rated TOTWs for Evolution Squeezes:** Ignoring 80-82 rated TOTWs with 5★ Skills or high pace trading at their 10,000-coin discard floor; these cards carry zero coin risk (quicksell recovers ~10k) while offering asymmetric 500%+ explosions when low-rating cap evolutions drop (e.g. Hadj Moussa 80 RW surging from 10k to 60k+).
 - **Triggering File-Mutation Verifier Warnings in Automated Cron Jobs:** Attempting to write temporary helper scripts via `write_file` (either in `/root/.hermes/scripts/` or `/root/.hermes/cache/scratch/`) triggers write refusals if those filenames already exist from prior runs, causing Hermes to automatically append the ugly `File-mutation verifier: ...` notice to user Telegram messages. In automated cron jobs, NEVER call `write_file` for scripts; always run inline Python directly via `terminal(command='python3 -c "..."')`. The system-level verifier can be disabled permanently via `hermes config set display.file_mutation_verifier false`.
 - **Omitting Proof Screenshots in Automated Micro Signals:** Generating signal text without capturing proof and omitting the `MEDIA:` footer line; every single micro signal must have a captured proof screenshot and end with `MEDIA:/root/.hermes/data/signal_proofs/<ID>_entry.png` so Telegram natively renders the authentic card.

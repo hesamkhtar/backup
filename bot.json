@@ -28,7 +28,7 @@
     "law_13_evo_chains": "Evo Chain Squeeze: Monitor https://www.fut.gg/evolutions/best/ for bronze/silver cards (OVR <75) transforming into 84+ beasts. Buy during early discovery (<1,500 coins) before extinction (+1,000% to +10,000% ROI).",
     "law_14_totw_evo_arbitrage": "Low-Rated TOTW Evo Arbitrage (The Hadj Moussa Rule): 80-82 TOTWs with 5★ Skills or 85+ Pace bought near discard floor (10k-11k) have 0% downside risk and explode to 50k-80k (+400% to +700% ROI) when low-cap Evolutions drop.",
     "law_15_target_and_near_target_alerts": "Target & Near-Target Exit Alerts: Every 2h cycle first checks all active investments in ea_fc_investments.json. If any card touches Target 1/2 or approaches within 10-15% of target (or +40%+ net ROI), immediately suppress buy signals and issue an urgent Profit/Exit Alert with live screenshot proof advising the user to cash out.",
-    "law_16_secondary_derby_rule": "Secondary Derby Rule (The Club Brugge Lesson): EA ALWAYS features 1-2 matches from outside Top 5 leagues (Belgium, Netherlands, Scotland, Turkey, Portugal). Because supply is near-zero, their 300-coin cards explode to 5,000 - 10,000 coins (+1,000% to +2,500% ROI). Marquee predictions must ALWAYS include at least one verified non-Top 5 derby."
+    "law_16_secondary_derby_rule": "Secondary Derby Wildcard Rule (The Turkey vs Brugge Balance): EA does NOT always include a minor-league derby (e.g. skipped Turkey to run 4 top-5 matches). Minor derbies are wildcards. Only enter strictly at discard floor (300-450 silver, 650 gold) so if skipped, 0 coins are lost, but if picked (like Brugge), cards explode 1,000%+."
   },
   "scan_sectors": {
     "sector_1_meta_evos": {
