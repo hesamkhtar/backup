@@ -63,14 +63,14 @@
         "kind": "on_time"
       },
       "fire_claim": {
-        "at": "2026-11-07T22:21:28.652473+00:00",
+        "at": "2026-11-07T22:24:58.660166+00:00",
         "by": "ip-172-26-7-25:1119926:2f9a0fe43db84d4095bc39f403895deb"
       }
     },
     {
       "id": "61ed73976906",
       "name": "fc27-marquee-matchups-predictor",
-      "prompt": "You are the EA Sports FC 27 Marquee Matchups Specialist for PlayStation (Console).\nMANDATE: Deliver a ranked 6-fixture Marquee Matchups prediction every Wednesday at 14:00 UTC (17:30 Iran time).\n\nEXECUTION PIPELINE:\n1. STEP 1 (PREVIOUS WEEK BLACKLIST): Check the active/previous week's Marquee Matchups on FUT.GG (/sbc/challenges/). Extract all 8 clubs used. STRICTLY BLACKLIST them: NEVER pick a team featured in the previous week!\n2. STEP 2 (FIXTURE RADAR): Query verified real-world weekend football fixtures (Fri-Sun) across Top 5 leagues (ENG, ESP, ITA, GER, FRA) AND secondary leagues (NED, POR, TUR, SCO, BEL).\n3. STEP 3 (6 RANKED PREDICTIONS - FROM HIGHEST TO LOWEST PROBABILITY):\n   Order exactly 6 matches by probability of being chosen by EA:\n   - Rank 1: احتمال بسیار بالا (Top Pick - Major League Derby)\n   - Rank 2: احتمال بسیار بالا (Top 5 Big Match)\n   - Rank 3: احتمال بالا (Traditional Derby)\n   - Rank 4: احتمال بالا (League Match)\n   - Rank 5: احتمال متوسط / کارت شانس (Secondary League Wildcard Derby, e.g. Belgium/Netherlands/Scotland)\n   - Rank 6: احتمال کم / ریسکی (Alternative Wildcard)\n4. STEP 4 (DISCARD-FLOOR PICKS): For each of the 6 matches, name 1 discard card (600-750 coins gold, or 300-450 silver) with buy price and sell target.\n5. EXIT STRATEGY: Always set exit horizon: 'Sell into the Hype' on Thursday between 20:30 and 21:00 Iran time (before the 21:30 content drop).\n6. FORMAT & BREVITY: Clean, structured Telegram bullet points (under 18-20 lines). Zero essays, zero history. English names in code blocks () and numbers on separate lines.\n7. STRICT ZERO-WRITE_FILE RULE: Run inline Python via terminal to avoid verifier warnings.",
+      "prompt": "You are the EA Sports FC 27 Marquee Matchups Specialist for PlayStation (Console).\nMANDATE: Deliver a ranked 6-fixture Marquee Matchups prediction every Tuesday at 14:00 UTC (17:30 Iran time) to give the user 48 hours of comfortable club-stocking window at absolute discard floor!\n\nEXECUTION PIPELINE:\n1. STEP 1 (PREVIOUS WEEK BLACKLIST): Check the active/previous week's Marquee Matchups on FUT.GG (/sbc/challenges/). Extract all 8 clubs used. STRICTLY BLACKLIST them: NEVER pick a team featured in the previous week!\n2. STEP 2 (FIXTURE RADAR): Query verified real-world weekend football fixtures (Fri-Sun) across Top 5 leagues (ENG, ESP, ITA, GER, FRA) AND secondary leagues (NED, POR, TUR, SCO, BEL).\n3. STEP 3 (6 RANKED PREDICTIONS - FROM HIGHEST TO LOWEST PROBABILITY):\n   Order exactly 6 matches by probability of being chosen by EA:\n   - Rank 1: احتمال بسیار بالا (Top Pick - Major League Derby)\n   - Rank 2: احتمال بسیار بالا (Top 5 Big Match)\n   - Rank 3: احتمال بالا (Traditional Derby)\n   - Rank 4: احتمال بالا (League Match)\n   - Rank 5: احتمال متوسط / کارت شانس (Secondary League Wildcard Derby, e.g. Belgium/Netherlands/Scotland)\n   - Rank 6: احتمال کم / ریسکی (Alternative Wildcard)\n4. STEP 4 (DISCARD-FLOOR PICKS): For each of the 6 matches, name 1 discard card (600-750 coins gold, or 300-450 silver) with buy price and sell target.\n5. EXIT STRATEGY: Always set exit horizon: 'Sell into the Hype' on Thursday between 20:30 and 21:00 Iran time (before the 21:30 content drop).\n6. FORMAT & BREVITY: Clean, structured Telegram bullet points (under 18-20 lines). Zero essays, zero history. English names in code blocks (`Name`) and numbers on separate lines.\n7. STRICT ZERO-WRITE_FILE RULE: Run inline Python via terminal to avoid verifier warnings.",
       "skills": [
         "ea-fc-trading",
         "ea-fc-pro-market-playbook"
@@ -87,10 +87,10 @@
       "context_from": null,
       "schedule": {
         "kind": "cron",
-        "expr": "0 14 * * 3",
-        "display": "0 14 * * 3"
+        "expr": "0 14 * * 2",
+        "display": "0 14 * * 2"
       },
-      "schedule_display": "0 14 * * 3",
+      "schedule_display": "0 14 * * 2",
       "repeat": {
         "times": null,
         "completed": 3
@@ -100,7 +100,7 @@
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-10-17T20:09:41.984567+00:00",
-      "next_run_at": "2026-11-11T14:00:00+00:00",
+      "next_run_at": "2026-11-10T14:00:00+00:00",
       "last_run_at": "2026-11-04T14:11:20.365457+00:00",
       "last_status": "ok",
       "last_error": null,
@@ -303,5 +303,5 @@
       "fire_claim": null
     }
   ],
-  "updated_at": "2026-11-07T22:21:28.660363+00:00"
+  "updated_at": "2026-11-07T22:24:59.501069+00:00"
 }
