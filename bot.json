@@ -106,7 +106,13 @@
     "marquee_predictor": {
       "id": "61ed73976906",
       "time": "Wednesdays 14:00 UTC (17:30 Iran time)",
-      "scope": "Analysis of 4 upcoming weekend derbies and discard floor recommendations"
+      "scope": "Ranked 6-fixture Marquee Matchups prediction pipeline",
+      "pipeline": [
+        "Step 1: Check active/previous week Marquee Matchups on FUT.GG and strictly blacklist all 8 clubs used.",
+        "Step 2: Scan verified real-world weekend fixtures across Top 5 leagues and secondary leagues.",
+        "Step 3: Deliver 6 ranked predictions from highest probability (بسیار بالا) to wildcard/medium (متوسط/شانسی).",
+        "Step 4: Suggest 1 discard-floor card for each fixture (300-450 silver, 600-750 gold) with buy price and hype sell target."
+      ]
     },
     "weekly_audit": {
       "id": "f8bee06c91a8",
