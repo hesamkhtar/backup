@@ -26,7 +26,8 @@
     "law_11_high_risk_plays": "High-risk trades (2,000-25,000 coins) with explosive 2x-4x upside are welcomed under the mandatory tag #ریسکی with clear stop-loss.",
     "law_12_rating_purity": "Strict Rating Purity: When signaling an 87 (or any specific rating) tier, select players STRICTLY from that exact rating category on FUT.GG (e.g. Cheapest 87 Rated Players like Barella at 5,300) and NEVER mix or substitute with neighboring ratings (86 or 88).",
     "law_13_evo_chains": "Evo Chain Squeeze: Monitor https://www.fut.gg/evolutions/best/ for bronze/silver cards (OVR <75) transforming into 84+ beasts. Buy during early discovery (<1,500 coins) before extinction (+1,000% to +10,000% ROI).",
-    "law_14_totw_evo_arbitrage": "Low-Rated TOTW Evo Arbitrage (The Hadj Moussa Rule): 80-82 TOTWs with 5★ Skills or 85+ Pace bought near discard floor (10k-11k) have 0% downside risk and explode to 50k-80k (+400% to +700% ROI) when low-cap Evolutions drop."
+    "law_14_totw_evo_arbitrage": "Low-Rated TOTW Evo Arbitrage (The Hadj Moussa Rule): 80-82 TOTWs with 5★ Skills or 85+ Pace bought near discard floor (10k-11k) have 0% downside risk and explode to 50k-80k (+400% to +700% ROI) when low-cap Evolutions drop.",
+    "law_15_target_and_near_target_alerts": "Target & Near-Target Exit Alerts: Every 2h cycle first checks all active investments in ea_fc_investments.json. If any card touches Target 1/2 or approaches within 10-15% of target (or +40%+ net ROI), immediately suppress buy signals and issue an urgent Profit/Exit Alert with live screenshot proof advising the user to cash out."
   },
   "scan_sectors": {
     "sector_1_meta_evos": {
@@ -84,7 +85,17 @@
     "market_scanner": {
       "id": "60f09e3282bc",
       "interval": "Every 120 minutes (2h)",
-      "scope": "Multi-sector deep scan, autonomous micro/macro signal generation, target-hit exit alerts with proof"
+      "scope": "Multi-sector deep scan, autonomous micro/macro signal generation, target-hit exit alerts with proof",
+      "target_exit_monitoring": {
+        "status": "Active Priority 1",
+        "triggers": [
+          "Target 1 hit",
+          "Target 2 hit",
+          "Within 10-15% of target (near-target)",
+          "+40% net profit reached"
+        ],
+        "action": "Deliver standalone profit realization alert with official FUT.GG screenshot proof and advise scaling out"
+      }
     },
     "daily_content": {
       "id": "b5a75306d20c",
