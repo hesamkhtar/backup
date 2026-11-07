@@ -117,6 +117,24 @@ Reference execution playbook for professional trading mechanics in EA Sports FC 
   - Provide exactly 6 ranked predictions from highest probability (100% / very high) to wildcard/medium (e.g. Ranks 1-2: Top 5 major derbies; Ranks 3-4: Top 5 traditional rivalries; Rank 5: Secondary league wildcard derby; Rank 6: Alternative wildcard).
   - Strict Entry Price: NEVER pay inflated prices for secondary derby cards. Buy STRICTLY at discard floor (300-450 coins for silver/bronze, 650 for gold) so that if EA skips the fixture, mathematical downside risk is 0 coins (quick-sell recovers full capital). Sell into the hype Thursday 20:30-21:00 Iran time.
 
+### Law 17: Post-Content 15-Minute Evo Rush (The Extinction Front-Runner)
+- Peak price explosion for meta Evolution candidates occurs in the first 15 to 30 minutes following the 18:00 UTC content drop (21:45 - 22:00 Iran time).
+- Daily at 18:15 UTC (21:45 Iran), execute an urgent targeted scan on newly released Evolutions:
+  - Match requirements against meta sub-80 base cards, 5★ skillers, and discard-floor cards with secondary positions.
+  - Front-run the viral community spike and alert the user immediately before cards hit maximum price caps (e.g. Amaiur Sarriegi at 10k cap, Hadj Moussa surging from 10k to 60k).
+
+### Law 18: Built-in Chemistry Package Solver (Link Assistant)
+- Whenever issuing a signal for a card from an obscure nation, minor league (e.g. Saudi, MLS, Championship), or women's league (e.g. Liga F) where chemistry links are difficult:
+  - Never leave the user hanging on chemistry.
+  - Automatically append a dedicated 1-line `💡 پکیج کمستری پیشنهادی`: Suggest 1-2 cheap, meta club/nation teammates or a matching 200-coin manager league item to easily achieve 3 chemistry diamonds.
+
+### Law 19: Repeatable SBC Refresh & Expiry Arbitrage
+- High-demand repeatable upgrade SBCs (e.g. `83+ x2 Upgrade`, `Base Hero Upgrade`, `Player Picks`) follow deterministic 2 to 4 day refresh timers (e.g. refreshing every 48 or 72 hours at 18:00 UTC).
+- Market Behavior:
+  - In the 12-18 hours prior to an active SBC's expiration and refresh, fodder demand temporarily lulls and prices hit an intra-week trough as players await the reset.
+  - When the SBC officially refreshes at 18:00 UTC, demand reignites instantly.
+- Execution: Track SBC countdown timers on FUT.GG and issue accumulation buy calls 12 hours prior to the refresh window, then sell into the immediate post-reset demand spike.
+
 ## 2. Common Pitfalls
 - **Treating Secondary League Derbies as 100% Guaranteed Locks:** Assuming EA will always include a minor-league derby and paying pre-inflated prices; EA frequently runs all 4 matches from the Top 5 leagues (e.g. skipping the Turkish Derby). Always treat secondary derbies as wildcards and enter strictly at discard floor.
 - **Overlooking Discard-Floor Low-Rated TOTWs for Evolution Squeezes:** Ignoring 80-82 rated TOTWs with 5★ Skills or high pace trading at their 10,000-coin discard floor; these cards carry zero coin risk (quicksell recovers ~10k) while offering asymmetric 500%+ explosions when low-rating cap evolutions drop (e.g. Hadj Moussa 80 RW surging from 10k to 60k+).

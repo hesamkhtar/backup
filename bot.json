@@ -28,7 +28,10 @@
     "law_13_evo_chains": "Evo Chain Squeeze: Monitor https://www.fut.gg/evolutions/best/ for bronze/silver cards (OVR <75) transforming into 84+ beasts. Buy during early discovery (<1,500 coins) before extinction (+1,000% to +10,000% ROI).",
     "law_14_totw_evo_arbitrage": "Low-Rated TOTW Evo Arbitrage (The Hadj Moussa Rule): 80-82 TOTWs with 5★ Skills or 85+ Pace bought near discard floor (10k-11k) have 0% downside risk and explode to 50k-80k (+400% to +700% ROI) when low-cap Evolutions drop.",
     "law_15_target_and_near_target_alerts": "Target & Near-Target Exit Alerts: Every 2h cycle first checks all active investments in ea_fc_investments.json. If any card touches Target 1/2 or approaches within 10-15% of target (or +40%+ net ROI), immediately suppress buy signals and issue an urgent Profit/Exit Alert with live screenshot proof advising the user to cash out.",
-    "law_16_secondary_derby_rule": "Secondary Derby Wildcard Rule (The Turkey vs Brugge Balance): EA does NOT always include a minor-league derby (e.g. skipped Turkey to run 4 top-5 matches). Minor derbies are wildcards. Only enter strictly at discard floor (300-450 silver, 650 gold) so if skipped, 0 coins are lost, but if picked (like Brugge), cards explode 1,000%+."
+    "law_16_secondary_derby_rule": "Secondary Derby Wildcard Rule (The Turkey vs Brugge Balance): EA does NOT always include a minor-league derby (e.g. skipped Turkey to run 4 top-5 matches). Minor derbies are wildcards. Only enter strictly at discard floor (300-450 silver, 650 gold) so if skipped, 0 coins are lost, but if picked (like Brugge), cards explode 1,000%+.",
+    "law_17_post_content_evo_rush": "Post-Content 15-Minute Evo Rush: Daily at 18:15 UTC (21:45 Iran), target newly released evolutions to catch meta candidates (5★ skillers, sub-80 pacey cards) before community discovery causes max price cap extinction.",
+    "law_18_chemistry_link_solver": "Built-in Chemistry Link Solver: When signaling hard-to-link cards (obscure nations, minor leagues, women leagues), automatically append a 1-line package of 1-2 cheap meta teammates or a 200-coin manager league item to secure 3 chemistry.",
+    "law_19_sbc_refresh_arbitrage": "Repeatable SBC Refresh & Expiry Arbitrage: Track 48-72h refresh timers on popular upgrade SBCs (e.g. 83+ x2, Hero pick). Accumulate fodder in the 12h lull before expiry and sell into the post-refresh demand spike."
   },
   "scan_sectors": {
     "sector_1_meta_evos": {
@@ -125,6 +128,10 @@
       "id": "a92f5e566a63",
       "time": "Sundays 00:00 UTC",
       "repo": "https://github.com/hesamkhtar/backup"
+    },
+    "post_content_rush": {
+      "time": "Daily 18:15 UTC (21:45 Iran time)",
+      "scope": "Targeted 15-minute Evo rush scanner to front-run extinction on newly dropped evolutions"
     }
   },
   "data_engine": {
