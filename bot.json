@@ -31,7 +31,8 @@
     "law_16_secondary_derby_rule": "Secondary Derby Wildcard Rule (The Turkey vs Brugge Balance): EA does NOT always include a minor-league derby (e.g. skipped Turkey to run 4 top-5 matches). Minor derbies are wildcards. Only enter strictly at discard floor (300-450 silver, 650 gold) so if skipped, 0 coins are lost, but if picked (like Brugge), cards explode 1,000%+.",
     "law_17_post_content_evo_rush": "Post-Content 15-Minute Evo Rush: Daily at 18:15 UTC (21:45 Iran), target newly released evolutions to catch meta candidates (5★ skillers, sub-80 pacey cards) before community discovery causes max price cap extinction.",
     "law_18_chemistry_link_solver": "Chemistry Link Solver & Manager Arbitrage Signals: When a promo card or SBC drops with difficult chemistry links (e.g. Hannibal Tunisia, Son Korea, MLS, Saudi), the bot outputs BOTH a squad link recommendation AND a direct BUY SIGNAL for the 200-250 coin Managers or Manager League cards to capture the 2,000-5,000 coin demand squeeze (+800% to +2,000% ROI).",
-    "law_19_sbc_refresh_arbitrage": "Repeatable SBC Refresh & Expiry Arbitrage: Track 48-72h refresh timers on popular upgrade SBCs (e.g. 83+ x2, Hero pick). Accumulate fodder in the 12h lull before expiry and sell into the post-refresh demand spike."
+    "law_19_sbc_refresh_arbitrage": "Repeatable SBC Refresh & Expiry Arbitrage: Track 48-72h refresh timers on popular upgrade SBCs (e.g. 83+ x2, Hero pick). Accumulate fodder in the 12h lull before expiry and sell into the post-refresh demand spike.",
+    "law_20_discretionary_exit": "Dynamic Momentum & Discretionary Capital Recycling: Never let positions become dead money or zombie trades. If a card is up +10% to +20% but momentum stalls/reverses, or if the catalyst has passed, the bot has full discretion to trigger an Early Exit / Capital Release Alert to bank the small win, protect against drops, and free liquid coins for fresh opportunities."
   },
   "scan_sectors": {
     "sector_1_meta_evos": {
@@ -99,7 +100,12 @@
           "+40% net profit reached"
         ],
         "action": "Deliver standalone profit realization alert with official FUT.GG screenshot proof and advise scaling out"
-      }
+      },
+      "discretionary_exit_triggers": [
+        "Plateau / Stalled Momentum (+10% to +20% with falling momentum)",
+        "Catalyst Concluded / Dead Money (event passed, cash out at breakeven/small profit)",
+        "Pre-Dump Capital Defense (exit before major promo/rewards supply influx)"
+      ]
     },
     "daily_content": {
       "id": "b5a75306d20c",

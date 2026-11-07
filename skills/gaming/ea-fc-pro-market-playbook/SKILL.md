@@ -135,6 +135,13 @@ Reference execution playbook for professional trading mechanics in EA Sports FC 
   - When the SBC officially refreshes at 18:00 UTC, demand reignites instantly.
 - Execution: Track SBC countdown timers on FUT.GG and issue accumulation buy calls 12 hours prior to the refresh window, then sell into the immediate post-reset demand spike.
 
+### Law 20: Dynamic Momentum & Discretionary Capital Recycling (No Zombie Positions)
+- Never allow active investment positions to linger indefinitely waiting for an unrealistic Target 1 when momentum has died or catalysts have passed.
+- Discretionary Exit Triggers (Bank Small Profits & Cut Risk):
+  1. *Plateau / Stalled Momentum Exit (+10% to +20%):* If a card gained a modest +10% to +20% gain but price momentum turns negative (`Price Momentum` red/falling) or buying volume dries up, do NOT greedily hold into a reversal. Issue an Early Profit Alert to lock in the +10-15% win and liberate liquid capital.
+  2. *Passed Catalyst / Dead Money Exit:* If the underlying event has concluded (e.g. Marquee Matchups released without the card's derby, or Evolution launched and alternative cards took the viral hype), do not hold hoping for a rebound. If the card is near break-even or modest profit, immediately advise liquidating to free up transfer slots and cash for fresh high-velocity trades.
+  3. *Pre-Dump Capital Defense:* If EA unexpectedly schedules massive pack supply (e.g. lightning rounds or reward floods) that threatens an active card's modest gain, trigger an early cash-out alert before paper profits evaporate.
+
 ## 2. Common Pitfalls
 - **Treating Secondary League Derbies as 100% Guaranteed Locks:** Assuming EA will always include a minor-league derby and paying pre-inflated prices; EA frequently runs all 4 matches from the Top 5 leagues (e.g. skipping the Turkish Derby). Always treat secondary derbies as wildcards and enter strictly at discard floor.
 - **Overlooking Discard-Floor Low-Rated TOTWs for Evolution Squeezes:** Ignoring 80-82 rated TOTWs with 5★ Skills or high pace trading at their 10,000-coin discard floor; these cards carry zero coin risk (quicksell recovers ~10k) while offering asymmetric 500%+ explosions when low-rating cap evolutions drop (e.g. Hadj Moussa 80 RW surging from 10k to 60k+).
