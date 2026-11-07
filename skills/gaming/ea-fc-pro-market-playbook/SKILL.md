@@ -111,9 +111,11 @@ Reference execution playbook for professional trading mechanics in EA Sports FC 
 - Secondary Derbies as Asymmetric Wildcards:
   - When EA DOES include a secondary derby (e.g. `Club Brugge vs Anderlecht`), cards explode +1,000% to 10,000 max price due to paper-thin market supply.
   - When EA SKIPS a secondary derby (like Turkey), hype drops instantly to discard floor.
-- Strict Risk-Managed Protocol:
-  - Include at most 1 high-profile secondary derby as a potential wildcard alongside 3 top-5 derbies.
-  - Strict Entry Price: NEVER pay inflated prices for secondary derby cards. Buy STRICTLY at discard floor (300-450 coins for silver/bronze, 650 for gold) so that if EA skips the fixture, mathematical downside risk is 0 coins (quick-sell recovers full capital).
+- Tuesday 6-Fixture Ranked Marquee Predictor Pipeline:
+  - Issue Marquee predictions every **Tuesday at 14:00 UTC (17:30 Iran time)** to secure a full 48-hour quiet accumulation window before Thursday evening content.
+  - Prior-Week Club Blacklist: Completely eliminate all 8 participating clubs from the previous week's active Marquee Matchups SBC on FUT.GG (EA never repeats clubs in consecutive weeks).
+  - Provide exactly 6 ranked predictions from highest probability (100% / very high) to wildcard/medium (e.g. Ranks 1-2: Top 5 major derbies; Ranks 3-4: Top 5 traditional rivalries; Rank 5: Secondary league wildcard derby; Rank 6: Alternative wildcard).
+  - Strict Entry Price: NEVER pay inflated prices for secondary derby cards. Buy STRICTLY at discard floor (300-450 coins for silver/bronze, 650 for gold) so that if EA skips the fixture, mathematical downside risk is 0 coins (quick-sell recovers full capital). Sell into the hype Thursday 20:30-21:00 Iran time.
 
 ## 2. Common Pitfalls
 - **Treating Secondary League Derbies as 100% Guaranteed Locks:** Assuming EA will always include a minor-league derby and paying pre-inflated prices; EA frequently runs all 4 matches from the Top 5 leagues (e.g. skipping the Turkish Derby). Always treat secondary derbies as wildcards and enter strictly at discard floor.

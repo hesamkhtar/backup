@@ -122,11 +122,18 @@ Workflow for analyzing the EA Sports FC Ultimate Team transfer market, identifyi
   $$\text{Net Profit} = (\text{Sell Price} \times 0.95) - \text{Buy Price}$$
 
 ### 3. Intra-Day Active Trading Methods (Flipping & Sniping)
-- **Live Marquee SBC Trading (Thursday 21:30 Iran / 18:00 UTC):**
-  - Regular Marquee Matchups features 4 squads chosen strictly from upcoming weekend domestic league fixtures (Friday to Monday).
-  - **Prior-Week Team Disqualification Rule:** EA never features the same club in consecutive Marquee Matchup weeks. Always check the active SBC challenge list from the previous Thursday and completely eliminate all 8 participating clubs from current week prediction pools (e.g., if Liverpool vs Arsenal was used last week, neither Liverpool nor Arsenal will appear this week).
-  - Low-supply non-top-5 derbies (e.g. Edinburgh Derby, Old Firm, Süper Lig, De Klassieker) yield 300%-600% ROI due to near-zero pack opening.
-  - Sell into the initial 15-45 minute release window or pre-content hype window.
+- **Tuesday 6-Fixture Ranked Marquee Predictor Pipeline (The 48-Hour Entry Window):**
+  - Run predictions every **Tuesday at 14:00 UTC (17:30 Iran time)** to secure a full 48-hour quiet accumulation window before Thursday evening content.
+  - *Step 1 (Prior-Week Club Blacklist):* Check the active SBC challenge list from the previous Thursday on FUT.GG and completely eliminate all 8 participating clubs from the prediction pool (EA maintains strict fixture diversity and never repeats clubs in back-to-back weeks).
+  - *Step 2 (European Fixture Radar):* Query verified weekend fixtures (Fri-Sun) across Top 5 leagues (ENG, ESP, ITA, GER, FRA) and secondary leagues (NED, POR, TUR, SCO, BEL).
+  - *Step 3 (Ranked 6-Prediction Cascade):* Order exactly 6 fixtures by probability:
+    1. Ranks 1-2: Extremely High Probability (Major European derby / title clash in Top 5).
+    2. Ranks 3-4: High Probability (Traditional rivalry / key European league matchup).
+    3. Rank 5: Medium Probability / Wildcard (High-profile secondary league derby outside Top 5).
+    4. Rank 6: Low Probability / Speculative Alternative.
+  - *Step 4 (Discard-Floor Anchoring):* For each of the 6 matches, identify 1 player at discard floor (600-750 coins gold, 300-450 silver). Never buy pre-inflated cards.
+  - *Step 5 (Sell into the Hype Exit):* Liquidate holdings on Thursday between 20:30 and 21:00 Iran time (before the 21:30 drop) into casual buyer panic.
+  - *Secondary Derby Wildcard Rule:* Minor-league derbies (Belgium, Turkey, Scotland, Netherlands) are wildcards, not guaranteed fixtures (e.g. EA completely skipped Galatasaray vs Fenerbahçe). Only enter at absolute discard so that if skipped, 0 coins are lost, but if chosen (like Club Brugge vs Anderlecht), cards explode to 5k-10k max price (+1,000%+ ROI).
 - **Independent 100k Audit & Paper-Trading Protocol:**
   - When managing an audit portfolio with a fixed budget (e.g. 100,000 coins) targeting +50,000 coins net profit, track all trades in `/root/.hermes/scripts/audit_portfolio.py` and `/root/.hermes/data/audit_100k_portfolio.json`.
   - Every position must specify exact verified Lowest BIN from the player's profile page and document an entry screenshot.
