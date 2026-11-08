@@ -1,7 +1,7 @@
 ---
 name: ea-fc-trading
 description: "Use when trading EA FC Ultimate Team or analyzing market."
-version: 1.12.0
+version: 1.13.0
 author: Hermes Agent
 license: MIT
 platforms: [linux, macos, windows]
@@ -152,11 +152,12 @@ Workflow for analyzing the EA Sports FC Ultimate Team transfer market, identifyi
   - *Step 5 (Sell into the Hype Exit):* Liquidate holdings on Thursday between 20:30 and 21:00 Iran time (before the 21:30 drop) into casual buyer panic.
   - *Secondary Derby Wildcard Rule:* Minor-league derbies (Belgium, Turkey, Scotland, Netherlands) are wildcards, not guaranteed fixtures (e.g. EA completely skipped Galatasaray vs Fenerbahçe). Only enter at absolute discard so that if skipped, 0 coins are lost, but if chosen (like Club Brugge vs Anderlecht), cards explode to 5k-10k max price (+1,000%+ ROI).
 - **Telegram Multi-Topic Forum Architecture & Automated Cron Routing:**
-  When deploying automated trading operations into a dedicated Telegram group, configure a 4-topic forum architecture to prevent conversational chat from burying high-conviction signals:
+  When deploying automated trading operations into a dedicated Telegram group, configure a pure signal-only forum architecture without general chat topics to prevent conversational chat from burying high-conviction signals:
   1. *Topic 1:* `📢 سیگنال‌های خرید (Buy Signals)` — Dedicated solely to new micro/macro buy signals with Lowest BIN and verified screenshot proof.
   2. *Topic 2:* `💰 اعلام سود و خروج (Profit & Exit Alerts)` — Dedicated to target hits, near-target alerts, and Law 20 discretionary momentum exits.
   3. *Topic 3:* `⚡️ کانتنت و پیش‌بین مارکی (Daily Content & Marquees)` — 21:30 fast content drops and Tuesday 17:30 6-fixture Marquee Matchups.
-  4. *Topic 4:* `💬 گفتگوی عمومی و تحلیل (General Chat & Strategy)` — Casual discussions, squad questions, and strategy talk without spamming signal feeds.
+  4. *Topic 4:* `🚨 اخبار و لیک‌های قطعی (Verified Leaks)` — Real-time verified market leaks and OOP conversion opportunities.
+  - *Strict Zero-Chat Rule in Groups (Private DM for Chat):* NEVER keep a general chat, discussion, or Q&A topic inside the trading group. Trading groups must remain 100% pure operational feeds. All two-way conversations, Q&A, and custom requests must occur EXCLUSIVELY in the private Telegram DM with the operator. If a legacy chat topic exists, delete it immediately via `deleteForumTopic` (`chat_id` and `message_thread_id`).
   - *Telegram Bot API Forum Constraint & Immediate Execution:* Bots cannot programmatically convert a standard group into a forum or toggle "Topics" on. The group owner must manually open Group Settings -> Edit -> toggle "Topics" ON, assign the bot "Manage Topics" admin permissions, and post at least one initial message so the gateway captures the group's `chat_id`. As soon as these prerequisites are met, DO NOT wait or ask what to do — immediately create the 4 topics via `createForumTopic`, post an introductory pinned message into each, and update all scheduled cron monitors (`cronjob_manage`) with explicit delivery targets (`deliver='telegram:<chat_id>:<thread_id>'`).
   - *Active Portfolio Backfill on Topic Creation:* Immediately following topic creation, backfill all active open positions from `ea_fc_investments.json` into Topic 1 (`📢 سیگنال‌های خرید`) with their authentic screenshot proofs (`sendPhoto`). Leaving Topic 1 empty forces users to consult stale private DMs and creates a disconnect when future exit alerts land in Topic 2.
   - *Dual-Topic Cron Routing for Monitor Jobs (Strict Topic Separation):* When a 2h monitor inspects active holdings before hunting new trades:
@@ -275,6 +276,15 @@ Workflow for analyzing the EA Sports FC Ultimate Team transfer market, identifyi
   - *Plateau / Stalled Momentum Exit (+10% to +20%):* If a card gained a modest +10% to +20% gain but price momentum turns negative (`Price Momentum` red/falling) or buying volume dries up, do NOT greedily hold into a reversal. Issue an Early Profit Alert to lock in the +10-15% win and liberate liquid capital.
   - *Passed Catalyst / Dead Money Exit:* If the underlying event has concluded (e.g. Marquee Matchups released without the card's derby, or Evolution launched and alternative cards took the viral hype), do not hold hoping for a rebound. If the card is near break-even or modest profit, immediately advise liquidating to free up transfer slots and cash for fresh high-velocity trades.
   - *Pre-Dump Capital Defense:* If EA unexpectedly schedules massive pack supply (e.g. lightning rounds or reward floods) that threatens an active card's modest gain, trigger an early cash-out alert before paper profits evaporate.
+- **Law 21: Capital Defense & Algorithmic Stop-Loss Guard (The Panic Shield):**
+  - For high-risk (#ریسکی) setups, live cards, or unexpected market crashes (e.g. EA surprise store pack supply): if an active position drops below -7% to -10% of buy price, the bot triggers an immediate Stop-Loss Alert directly to Topic 2 (`💰 سود و خروج`).
+  - Liquidate immediately to cap loss, prevent bag-holding dead capital, and preserve liquid coins for the next high-conviction trade.
+- **Law 22: Strict Bankroll Sizing & Sniping Filter Discipline:**
+  - Every issued buy signal must specify the exact club allocation tier and instant execution parameters:
+    - *Discard Floor / Zero-Risk Investments:* Allocate 30% to 50% of club coins (heavy volume accumulation).
+    - *Fodder Macro Waves:* Allocate 20% to 35% of club coins.
+    - *High-Risk / Speculative (#ریسکی) Plays:* Allocate strictly 5% to 10% of club coins (asymmetric risk, never overexposed).
+    - *Sniping & Bidding Filters:* Always specify `Max Buy Now` and `Max Bid` so the user can sweep cards on console/companion app in under 2 minutes.
 
 ## Pitfalls
 - **Exposing User Trading Bots via Public Repositories:** Scaffolding or pushing trading bots, scrapers, database seeds, or automation code to GitHub with default public visibility; this exposes sensitive investment databases, custom trading thresholds, and Telegram chat identifiers. When initializing or pushing repositories on behalf of the user, ALWAYS pass `"private": true` from the initial repository creation API call.

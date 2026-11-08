@@ -25,7 +25,7 @@ Comprehensive guide for building, deploying, and maintaining 24/7 autonomous EA 
 - **Navigation Timeout on Ad-Heavy Sites (domcontentloaded vs networkidle2):**
   - Never use `waitUntil: 'networkidle2'` on ad-supported platforms like FUT.GG. Continuous advertising streams, tracking beacons, and video players prevent network activity from ever dropping, causing `Navigation timeout of 35000 ms exceeded` and worker failures.
   - Always navigate with `waitUntil: 'domcontentloaded'` (resolves in 1-2 seconds) followed by explicitly waiting for the target DOM element (`waitForFunction(() => document.querySelector('.tabular-nums'))`).
-- **GDPR / UniConsent Cookie Backdrop Dismissal (Mandatory in Cloudflare Workers):**
+- **UniConsent Cookie Backdrop Dismissal (Mandatory in Cloudflare Workers):**
   - Because Cloudflare Workers run in global/EU edge datacenters, European GDPR/TCF consent popups (specifically UniConsent with `#uniccmp`, `.unic-modal-container`, and `Agree and proceed` buttons) render across the entire viewport with a dark backdrop.
   - *Dual Failure Mechanism:*
     1. Screenshots capture the dark translucent backdrop obscuring the player card and live stats.
@@ -34,58 +34,32 @@ Comprehensive guide for building, deploying, and maintaining 24/7 autonomous EA 
     1. Click any button matching "agree and proceed" / "consent" / "accept all".
     2. Completely remove `#uniccmp`, `.unic-modal-container`, `.unic-bar`, and `[class*="unic-"]` elements from the DOM.
     3. Reset `document.body.style.overflow = 'auto'` and `document.documentElement.style.overflow = 'auto'`.
-    4. Guard price extraction by querying `.tabular-nums` directly and enforcing a minimum coin floor (`parsed >= 150`) to ignore timestamp digits.
+- **Targeting Lowest BIN vs Item Score (Grading Score Collisions):**
+  - On FUT.GG card profiles, the SBC Item Score (`Grading Score`, e.g. `830` for 84s) renders inside a `.tabular-nums` div located higher in the DOM than Lowest BIN.
+  - Generic selectors querying the first `.tabular-nums` >= 150 mistakenly extract the SBC Item Score (830) instead of the market price (950).
+  - Explicitly locate the element with text `Lowest BIN`, traverse to its card container (`header.closest('.flex.flex-col')`), and extract specifically from `.text-2xl .tabular-nums` or `img[alt*="Coin"] ~ span`.
 - **Cloudflare Workers Cron Trigger Ceiling (5 Crons Cap):**
   - Cloudflare Free accounts enforce an account-wide limit of **5 cron triggers** (API error `code: 10072: This account has reached the Workers Free limit of 5 cron triggers per account`).
-  - Never allocate dedicated cron lines for every individual task. Consolidate into 3 core schedules:
-    ```jsonc
-    "crons": [
-      "0 */2 * * *",  // 2h market monitor & buy hunter
-      "0 18 * * *",   // 21:30 Iran (18:00 UTC) daily content drop
-      "15 18 * * *"   // 21:45 Iran (18:15 UTC) 15-minute evo rush
-    ]
-    ```
-  - Handle weekly routines (Tuesday 14:00 UTC Marquee Matchups, Monday 07:00 UTC Weekly Audit) conditionally inside the 2h loop or daily content handler using `now.getUTCDay()` and `now.getUTCHours()` instead of creating extra cron triggers.
+  - Consolidate schedules into 3 core triggers (`0 */2 * * *`, `0 18 * * *`, `15 18 * * *`) and handle weekly events (Tuesday Marquee, Monday Audit) conditionally in code using `new Date().getUTCDay()`.
 - **Flagged `workers.dev` Subdomain Bypass (Custom Domain Routing):**
-  - If a Cloudflare account previously deployed VPN, proxy, or tunneling workers, Cloudflare edge blocks the account's `*.workers.dev` routing zone, returning HTTP 500 / `error code: 1101` on every invocation before worker script execution.
-  - Bypass `workers.dev` completely by attaching a custom domain or subdomain from the account's active zones in `wrangler.jsonc`:
-    ```jsonc
-    "routes": [
-      {
-        "pattern": "ea-bot.yourdomain.com",
-        "custom_domain": true
-      }
-    ]
-    ```
-- **Global API Key (`cfk_...`) Authentication Rules:**
-  - Cloudflare Global API Keys use the scannable `cfk_` prefix and require `CLOUDFLARE_EMAIL` alongside `CLOUDFLARE_API_KEY` (`X-Auth-Email` / `X-Auth-Key`).
-  - Direct REST calls to `/accounts/.../workers/domains` with Global API Keys return `10405 Method not allowed`. However, Wrangler CLI handles custom domain registration natively during `wrangler deploy`.
+  - If an account's `*.workers.dev` subdomain is edge-blocked (HTTP 500 / `error code: 1101`), attach a custom domain or subdomain in `wrangler.jsonc` via `routes: [{ pattern: "hostname", custom_domain: true }]`.
 
-### 2. Database & State Management (Cloudflare D1)
-- **Database Provisioning:**
-  ```bash
-  npx wrangler d1 create fc27_investments
-  ```
-  Insert the returned `database_id` into `wrangler.jsonc` under `d1_databases`.
-- **Clean-Slate Starter Kit Mandate:**
-  - When scaffolding a fresh bot deployment for a user, NEVER seed historical trade logs or prior test signals into `seed.sql`.
-  - Deliver empty tables (`count = 0`) via `DELETE FROM price_history; DELETE FROM investments;` so that `/status` reports a true fresh start.
+### 2. Workers AI Integration & Model Selection
+- **Workers AI Binding:** Bind Cloudflare Workers AI natively via `"ai": { "binding": "AI" }` in `wrangler.jsonc`.
+- **Model Selection for Telegram Chat (Avoid Reasoning Loops):**
+  - Avoid reasoning/distilled models like DeepSeek-R1-Distill for interactive Telegram chat. In non-streaming serverless workers, they exhaust token limits generating internal `<think>...</think>` monologues and regurgitating system prompts.
+  - Use fast, direct instruct models like `@cf/mistralai/mistral-small-3.1-24b-instruct` or `@cf/meta/llama-3.3-70b-instruct-fp8-fast`.
+- **Dynamic Clock & Market Phase Injection (Preventing Day Hallucinations):**
+  - Models without runtime timestamps hallucinate arbitrary days of the week based on static prompt text.
+  - Dynamically compute live UTC and Iran Standard Time (`now.getTime() + 3.5 * 3600 * 1000`), day of week in Persian, and current weekly market phase, and inject into the system prompt on every invocation.
 
-### 3. Telegram Routing & Multi-Topic Forum Automation
-- **Private DM vs Forum Supergroup Routing:**
-  - Inspect `TELEGRAM_CHAT_ID`:
-    - *Private Chat (`chat_id > 0`):* Do NOT pass `message_thread_id` to Telegram Bot API `sendMessage` or `sendPhoto`; Telegram rejects topic parameters on standard private DMs with `Bad Request`.
-    - *Forum Supergroup (`chat_id < 0`, starts with `-100`):* Attach `message_thread_id` to route messages into the 4 standard topics.
-- **Dynamic Origin Chat Routing on Webhook Replies:**
-  - In webhook command handlers (`/check`, `/status`, `/setup_topics`), never rely exclusively on the static `env.TELEGRAM_CHAT_ID` fallback. Pass `targetChatId: message.chat.id` and `threadId: message.message_thread_id` dynamically to send helpers so responses always return directly to the exact chat and thread where the command was issued.
-- **Self-Service Topic Provisioning (`/setup_topics`):**
-  - Implement a `/setup_topics` command in the worker's webhook handler.
-  - When the bot is added to any new topic-enabled supergroup as administrator with `can_manage_topics: true`, typing `/setup_topics` calls `createForumTopic` for the 4 core topics:
-    1. `📢 سیگنال‌های خرید` (icon_color: 7322096)
-    2. `💰 سود و خروج` (icon_color: 9367192)
-    3. `⚡️ کانتنت روزانه و مارکت` (icon_color: 16766590)
-    4. `💬 گپ و گفتگو` (icon_color: 7322096)
-  - Returns the generated thread IDs immediately to the group.
+### 3. Telegram Routing & 5-Topic Forum Architecture
+- **Standard 5-Topic Hierarchy:**
+  1. `📢 سیگنال‌های خرید` (Buy Signals)
+  2. `💰 سود و خروج` (Profit & Target Exits)
+  3. `⚡️ کانتنت روزانه و مارکت` (Daily 21:30 & Weekly Marquees)
+  4. `💬 گپ و گفتگو` (Conversational AI Chat)
+  5. `🚨 اخبار و لیک‌های قطعی` (Confirmed Leaks & Datamines)
 
 ### 4. Pro Trading Rules in Serverless Code
 - **15-Minute Evo Rush (21:45 Iran / 18:15 UTC):**
