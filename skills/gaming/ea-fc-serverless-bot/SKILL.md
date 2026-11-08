@@ -20,8 +20,18 @@ Comprehensive guide for building, deploying, and maintaining 24/7 autonomous EA 
 ### 1. Architectural Architecture & Free Tier Constraints
 - **The Serverless Browser Rendering Engine:**
   - FUT.GG employs client-side React hydration and cryptographic token signing (`/api/fut/price-access/sign/`). Raw HTTP GET requests return unhydrated skeleton placeholder bars (`.animate-pulse`), and direct API calls return `HTTP 403 Forbidden`.
-  - In Cloudflare Workers, bind Browser Rendering (`browser: { "binding": "MYBROWSER" }` in `wrangler.jsonc`) and import `@cloudflare/puppeteer`.
+  - In Cloudflare Workers, bind Browser Rendering (`browser: { "binding": "MYBROWSER" }` in `wrangler.jsonc`) and dynamically import `@cloudflare/puppeteer` (`await import('@cloudflare/puppeteer')`).
   - Cloudflare Workers Free accounts include **10 minutes per day** of headless browser time. At ~5-8 seconds per check, a 2-hour scan cycle consumes ~1.5 to 2.0 minutes per day (<20% of free quota).
+- **GDPR / UniConsent Cookie Backdrop Dismissal (Mandatory in Cloudflare Workers):**
+  - Because Cloudflare Workers run in global/EU edge datacenters, European GDPR/TCF consent popups (specifically UniConsent with `#uniccmp`, `.unic-modal-container`, and `Agree and proceed` buttons) render across the entire viewport with a dark backdrop.
+  - *Dual Failure Mechanism:*
+    1. Screenshots capture the dark translucent backdrop obscuring the player card and live stats.
+    2. Heuristic text search for `Lowest BIN` captures relative timestamp strings right below the header (e.g., `Lowest BIN - 6 seconds ago` returning `6` coins) instead of the actual card price.
+  - *Execution Sequence in `page.evaluate`:*
+    1. Click any button matching "agree and proceed" / "consent" / "accept all".
+    2. Completely remove `#uniccmp`, `.unic-modal-container`, `.unic-bar`, and `[class*="unic-"]` elements from the DOM.
+    3. Reset `document.body.style.overflow = 'auto'` and `document.documentElement.style.overflow = 'auto'`.
+    4. Guard price extraction by querying `.tabular-nums` directly and enforcing a minimum coin floor (`parsed >= 150`) to ignore timestamp digits.
 - **Cloudflare Workers Cron Trigger Ceiling (5 Crons Cap):**
   - Cloudflare Free accounts enforce an account-wide limit of **5 cron triggers** (API error `code: 10072: This account has reached the Workers Free limit of 5 cron triggers per account`).
   - Never allocate dedicated cron lines for every individual task. Consolidate into 3 core schedules:
@@ -83,6 +93,8 @@ Comprehensive guide for building, deploying, and maintaining 24/7 autonomous EA 
   - Check active positions every 2h. If Target 1 is hit OR net gain exceeds +35% to +50%, dispatch an Exit Alert to Topic 2 (`💰 سود و خروج`) with proof screenshot and update status to `WIN` in D1.
 
 ## Pitfalls
+- **UniConsent Cookie Backdrop Obscuring Cloud Screenshots & Capturing Timestamp Digits as Prices:** Failing to dismiss and strip UniConsent GDPR modals in cloud-rendered headless browsers; screenshots capture dark translucent overlays and regex parsers capture relative timestamp numbers (e.g. reporting 6 coins from "6 seconds ago") instead of the real coin price. Always click Agree, remove `#uniccmp` from the DOM, and enforce `parsed >= 150`.
+- **Top-Level Static Import of `@cloudflare/puppeteer`:** Importing `@cloudflare/puppeteer` statically at the module top level instead of dynamic `await import(...)`; introduces unnecessary worker startup overhead and causes runtime crashes on non-browser endpoints.
 - **Exceeding Cloudflare Free Plan 5 Cron Trigger Ceiling (Code 10072):** Adding individual cron schedules for every feature (2h monitor, daily content, evo rush, marquee predictor, weekly audit); Cloudflare Free accounts reject deployments exceeding 5 cron triggers across the account. Consolidate into 3 core schedules and evaluate day/hour in code.
 - **Passing `message_thread_id` to Telegram Private DMs:** Appending forum topic IDs to `sendMessage`/`sendPhoto` when `chat_id` is a private user ID (`> 0`); Telegram rejects the payload with `Bad Request`. Only attach `message_thread_id` when targeting forum supergroups (`-100...`).
 - **Seeding Historical Signal Logs into Fresh Bot Deployments:** Including past trade records in starter SQL files for a new user deployment; this causes `/status` to report dozens of historical trades and confuses the user into thinking the bot is running on a stale session. Always deliver clean empty tables on new deployments.
