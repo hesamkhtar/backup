@@ -34,7 +34,7 @@
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-10-17T20:06:45.497283+00:00",
-      "next_run_at": "2026-11-08T00:33:32.702723+00:00",
+      "next_run_at": "2026-11-08T02:34:20.073386+00:00",
       "last_run_at": "2026-11-07T22:33:32.702723+00:00",
       "last_status": "ok",
       "last_error": null,
@@ -57,12 +57,15 @@
       "enabled_toolsets": null,
       "workdir": null,
       "last_dispatch": {
-        "scheduled_at": "2026-11-07T22:15:05.498702+00:00",
-        "dispatched_at": "2026-11-07T22:15:54.237409+00:00",
-        "lateness_seconds": 48.7,
+        "scheduled_at": "2026-11-08T00:33:32.702723+00:00",
+        "dispatched_at": "2026-11-08T00:34:20.022656+00:00",
+        "lateness_seconds": 47.3,
         "kind": "on_time"
       },
-      "fire_claim": null
+      "fire_claim": {
+        "at": "2026-11-08T00:47:44.078997+00:00",
+        "by": "ip-172-26-7-25:1119926:c13e45c0eaca4666899d2df78223b87d"
+      }
     },
     {
       "id": "61ed73976906",
@@ -266,7 +269,7 @@
       "schedule_display": "0 0 * * 0",
       "repeat": {
         "times": null,
-        "completed": 2
+        "completed": 3
       },
       "enabled": true,
       "state": "scheduled",
@@ -274,7 +277,7 @@
       "paused_reason": null,
       "created_at": "2026-10-18T07:58:18.727609+00:00",
       "next_run_at": "2026-11-15T00:00:00+00:00",
-      "last_run_at": "2026-11-01T00:00:36.296752+00:00",
+      "last_run_at": "2026-11-08T00:00:47.691470+00:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -298,10 +301,7 @@
         "lateness_seconds": 20.0,
         "kind": "on_time"
       },
-      "fire_claim": {
-        "at": "2026-11-08T00:00:24.974164+00:00",
-        "by": "ip-172-26-7-25:1119926:71778aaf1331476bac164a83c90ff759"
-      }
+      "fire_claim": null
     },
     {
       "id": "6d66f4227f4f",
@@ -357,5 +357,5 @@
       "workdir": null
     }
   ],
-  "updated_at": "2026-11-08T00:00:24.975047+00:00"
+  "updated_at": "2026-11-08T00:47:44.095351+00:00"
 }
