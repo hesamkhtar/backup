@@ -22,6 +22,9 @@ Comprehensive guide for building, deploying, and maintaining 24/7 autonomous EA 
   - FUT.GG employs client-side React hydration and cryptographic token signing (`/api/fut/price-access/sign/`). Raw HTTP GET requests return unhydrated skeleton placeholder bars (`.animate-pulse`), and direct API calls return `HTTP 403 Forbidden`.
   - In Cloudflare Workers, bind Browser Rendering (`browser: { "binding": "MYBROWSER" }` in `wrangler.jsonc`) and dynamically import `@cloudflare/puppeteer` (`await import('@cloudflare/puppeteer')`).
   - Cloudflare Workers Free accounts include **10 minutes per day** of headless browser time. At ~5-8 seconds per check, a 2-hour scan cycle consumes ~1.5 to 2.0 minutes per day (<20% of free quota).
+- **Navigation Timeout on Ad-Heavy Sites (domcontentloaded vs networkidle2):**
+  - Never use `waitUntil: 'networkidle2'` on ad-supported platforms like FUT.GG. Continuous advertising streams, tracking beacons, and video players prevent network activity from ever dropping, causing `Navigation timeout of 35000 ms exceeded` and worker failures.
+  - Always navigate with `waitUntil: 'domcontentloaded'` (resolves in 1-2 seconds) followed by explicitly waiting for the target DOM element (`waitForFunction(() => document.querySelector('.tabular-nums'))`).
 - **GDPR / UniConsent Cookie Backdrop Dismissal (Mandatory in Cloudflare Workers):**
   - Because Cloudflare Workers run in global/EU edge datacenters, European GDPR/TCF consent popups (specifically UniConsent with `#uniccmp`, `.unic-modal-container`, and `Agree and proceed` buttons) render across the entire viewport with a dark backdrop.
   - *Dual Failure Mechanism:*
@@ -73,6 +76,8 @@ Comprehensive guide for building, deploying, and maintaining 24/7 autonomous EA 
   - Inspect `TELEGRAM_CHAT_ID`:
     - *Private Chat (`chat_id > 0`):* Do NOT pass `message_thread_id` to Telegram Bot API `sendMessage` or `sendPhoto`; Telegram rejects topic parameters on standard private DMs with `Bad Request`.
     - *Forum Supergroup (`chat_id < 0`, starts with `-100`):* Attach `message_thread_id` to route messages into the 4 standard topics.
+- **Dynamic Origin Chat Routing on Webhook Replies:**
+  - In webhook command handlers (`/check`, `/status`, `/setup_topics`), never rely exclusively on the static `env.TELEGRAM_CHAT_ID` fallback. Pass `targetChatId: message.chat.id` and `threadId: message.message_thread_id` dynamically to send helpers so responses always return directly to the exact chat and thread where the command was issued.
 - **Self-Service Topic Provisioning (`/setup_topics`):**
   - Implement a `/setup_topics` command in the worker's webhook handler.
   - When the bot is added to any new topic-enabled supergroup as administrator with `can_manage_topics: true`, typing `/setup_topics` calls `createForumTopic` for the 4 core topics:
@@ -93,6 +98,8 @@ Comprehensive guide for building, deploying, and maintaining 24/7 autonomous EA 
   - Check active positions every 2h. If Target 1 is hit OR net gain exceeds +35% to +50%, dispatch an Exit Alert to Topic 2 (`💰 سود و خروج`) with proof screenshot and update status to `WIN` in D1.
 
 ## Pitfalls
+- **Using 'networkidle2' on Ad-Heavy Sites in Cloudflare Puppeteer:** Setting `waitUntil: 'networkidle2'` on platforms with persistent advertising scripts, tracking beacons, and video streams; network connections never drop to zero, causing a 35-second navigation timeout that halts worker execution. Always navigate using `waitUntil: 'domcontentloaded'` and wait specifically for the target DOM element.
+- **Hardcoding Destination Chat ID on Webhook Command Responses:** Using static `env.TELEGRAM_CHAT_ID` for responding to incoming Telegram commands; if the bot is added to another group or messaged in DM, responses fail to deliver to the invoking chat. Always pass `message.chat.id` and `message.message_thread_id` dynamically to reply helpers.
 - **UniConsent Cookie Backdrop Obscuring Cloud Screenshots & Capturing Timestamp Digits as Prices:** Failing to dismiss and strip UniConsent GDPR modals in cloud-rendered headless browsers; screenshots capture dark translucent overlays and regex parsers capture relative timestamp numbers (e.g. reporting 6 coins from "6 seconds ago") instead of the real coin price. Always click Agree, remove `#uniccmp` from the DOM, and enforce `parsed >= 150`.
 - **Top-Level Static Import of `@cloudflare/puppeteer`:** Importing `@cloudflare/puppeteer` statically at the module top level instead of dynamic `await import(...)`; introduces unnecessary worker startup overhead and causes runtime crashes on non-browser endpoints.
 - **Exceeding Cloudflare Free Plan 5 Cron Trigger Ceiling (Code 10072):** Adding individual cron schedules for every feature (2h monitor, daily content, evo rush, marquee predictor, weekly audit); Cloudflare Free accounts reject deployments exceeding 5 cron triggers across the account. Consolidate into 3 core schedules and evaluate day/hour in code.
