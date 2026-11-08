@@ -1,7 +1,7 @@
 ---
 name: ea-fc-fast-trading
 description: "Use when executing fast EA FC flips, sniping, and bidding."
-version: 1.1.0
+version: 1.2.0
 author: Hermes Agent
 license: MIT
 platforms: [linux, macos, windows]
@@ -19,7 +19,7 @@ Comprehensive operational methodology for executing short-window, high-velocity 
 - **Investing:** Multi-hour to multi-day capital lockup anticipating a catalyst (SBC, promo, matchday). High profit percentage (+30% to +100%), lower velocity.
 - **Fast Trading / Flipping:** Zero holding time. Buy right now via open bid or sniping, and IMMEDIATELY relist at higher market/lazy price. Velocity-driven: repeat 10-30 times an hour to compound coins without overnight price exposure risk.
 
-## The 5 Core Fast Trading Categories
+## The 6 Core Fast Trading Categories
 
 ### 1. Bid-to-BIN Spread Arbitrage (شکارچی اختلاف بید تا بایناو - The Golden Spread)
 - **The Concept:** The most profitable and rarest cards in FC 27 trading are cards whose live Lowest BIN has a wide gap (500 to 2,500+ coins) from where open bids regularly end.
@@ -34,7 +34,14 @@ Comprehensive operational methodology for executing short-window, high-velocity 
   2. IMMEDIATELY relist at Lowest BIN (or Lowest BIN minus 100 coins for guaranteed 10-minute liquidation).
   3. Clear pure instant profit with zero multi-day market risk.
 
-### 2. Mass Bidding (اوپن بید گروهی)
+### 2. High-Spread Niche Sectors (سیلورها، مربی‌ها، کمستری و لیگ مربی)
+- **The Highest ROI in FC 27 Trading:** These non-player and niche items have the highest percentage spreads because pack supply is low and casual players dump them at 150-200 coin minimum bid without checking prices:
+  1. *Rare Nation Managers (مربی‌های نایاب):* Brazil, Netherlands, France, Colombia, Norway, Egypt. Open bids slip through at 150-300 coins while Lowest BIN is 1,500 to 5,000 coins (+500% to +1,500% ROI instant flip!).
+  2. *In-Demand Silvers (سیلورهای کلیدی):* Top-5 league or high-pace silvers needed for Marquee Matchups or Evolutions. Bids sit at 150-300 coins, Lowest BIN at 1,200 - 3,500 coins.
+  3. *Manager League Modifiers (لیگ مربی):* Premier League, LaLiga, Serie A. Bid at 200 coins, relist at 800 - 1,800 coins.
+  4. *Raw Chemistry Styles (کمستری‌های پرمصرف):* Shadow, Hunter, Anchor. Bid 700-1,100 coins during low-traffic hours, relist at 1,800 - 3,000 coins during peak hours.
+
+### 3. Mass Bidding (اوپن بید گروهی)
 - **Target:** High-liquidity base cards (82-84 meta golds, in-demand SBC requirements, discard TOTWs).
 - **Calculation Rule:**
   $$\text{Max Bid} = (\text{Lowest BIN} \times 0.95) - \text{Target Profit}$$
@@ -42,19 +49,19 @@ Comprehensive operational methodology for executing short-window, high-velocity 
 - **Execution:** Place maximum calculated bids across 20-40 cards simultaneously expiring within 5-10 minutes. Win rate typically 25% - 40%.
 - **Exit:** Immediately relist won cards on a 1-hour cycle at exact live Lowest BIN (or +100 coins) for instant liquidation.
 
-### 2. 59th-Minute Sniping (اسنایپ زیر قیمت مارکت)
+### 4. 59th-Minute Sniping (اسنایپ زیر قیمت مارکت)
 - **Target:** Meta players or high-demand evolution candidates.
 - **Filter Setup:** Set `Max Buy Now` at 15% to 25% below live Lowest BIN to cover EA 5% tax and lock in guaranteed margin.
 - **Execution:** Fast cycle min-bid to refresh market results; purchase immediately on discovery.
 - **Exit:** Immediately relist at Lowest BIN. Zero holding time.
 
-### 3. Chemistry Style Arbitrage (فلیپ کمستری شادو و هانتر)
+### 5. Chemistry Style Arbitrage (فلیپ کمستری شادو و هانتر روی بازیکن)
 - **Target:** Meta CBs, fullbacks, CDMs (looking for `Shadow`) or meta STs/wingers (looking for `Hunter`).
 - **Filter Setup:** Filter by player name + Chemistry Style: `Shadow` (or `Hunter`). Set `Max Buy Now` equal to the raw card's Lowest BIN.
 - **Mechanism:** Casual users frequently list players with applied Shadow/Hunter at default un-styled price.
 - **Exit:** Buy at raw floor, immediately relist at `Raw Lowest BIN + 1,200 to 2,000 coins`. Sells rapidly within 15-30 minutes.
 
-### 4. Lazy Listing Arbitrage (فلیپ خریدار تنبل)
+### 6. Lazy Listing Arbitrage (فلیپ خریدار تنبل)
 - **Target:** Highly demanded SBC fodder (83, 84, 85) or popular squad-building meta cards.
 - **Execution:** Buy at the exact Lowest BIN (or winning bid).
 - **Relist Strategy:** Immediately list for 1 hour at +10% to +15% above Lowest BIN. Casual companion app users and players sorting by remaining time frequently purchase these lazy listings.
