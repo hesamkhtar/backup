@@ -1,7 +1,7 @@
 ---
 name: ea-fc-trading
 description: "Use when trading EA FC Ultimate Team or analyzing market."
-version: 1.9.0
+version: 1.10.0
 author: Hermes Agent
 license: MIT
 platforms: [linux, macos, windows]
@@ -134,13 +134,17 @@ Workflow for analyzing the EA Sports FC Ultimate Team transfer market, identifyi
   - *Step 4 (Discard-Floor Anchoring):* For each of the 6 matches, identify 1 player at discard floor (600-750 coins gold, 300-450 silver). Never buy pre-inflated cards.
   - *Step 5 (Sell into the Hype Exit):* Liquidate holdings on Thursday between 20:30 and 21:00 Iran time (before the 21:30 drop) into casual buyer panic.
   - *Secondary Derby Wildcard Rule:* Minor-league derbies (Belgium, Turkey, Scotland, Netherlands) are wildcards, not guaranteed fixtures (e.g. EA completely skipped Galatasaray vs Fenerbahçe). Only enter at absolute discard so that if skipped, 0 coins are lost, but if chosen (like Club Brugge vs Anderlecht), cards explode to 5k-10k max price (+1,000%+ ROI).
-- **Telegram Multi-Topic Forum Architecture for Dedicated Trading Hubs:**
+- **Telegram Multi-Topic Forum Architecture & Automated Cron Routing:**
   When deploying automated trading operations into a dedicated Telegram group, configure a 4-topic forum architecture to prevent conversational chat from burying high-conviction signals:
   1. *Topic 1:* `📢 سیگنال‌های خرید (Buy Signals)` — Dedicated solely to new micro/macro buy signals with Lowest BIN and verified screenshot proof.
   2. *Topic 2:* `💰 اعلام سود و خروج (Profit & Exit Alerts)` — Dedicated to target hits, near-target alerts, and Law 20 discretionary momentum exits.
   3. *Topic 3:* `⚡️ کانتنت و پیش‌بین مارکی (Daily Content & Marquees)` — 21:30 fast content drops and Tuesday 17:30 6-fixture Marquee Matchups.
   4. *Topic 4:* `💬 گفتگوی عمومی و تحلیل (General Chat & Strategy)` — Casual discussions, squad questions, and strategy talk without spamming signal feeds.
-  - *Telegram Bot API Forum Constraint:* Bots cannot programmatically convert a standard group into a forum or toggle "Topics" on. The group owner must manually open Group Settings -> Edit -> toggle "Topics" ON, assign the bot "Manage Topics" admin permissions, and post at least one initial message so the gateway captures the group's `chat_id` before programmatic topic creation (`createForumTopic`) can execute.
+  - *Telegram Bot API Forum Constraint & Immediate Execution:* Bots cannot programmatically convert a standard group into a forum or toggle "Topics" on. The group owner must manually open Group Settings -> Edit -> toggle "Topics" ON, assign the bot "Manage Topics" admin permissions, and post at least one initial message so the gateway captures the group's `chat_id`. As soon as these prerequisites are met, DO NOT wait or ask what to do — immediately create the 4 topics via `createForumTopic`, post an introductory pinned message into each, and update all scheduled cron monitors (`cronjob_manage`) with explicit delivery targets (`deliver='telegram:<chat_id>:<thread_id>'`).
+  - *Deterministic Cron Topic Routing Table:*
+    - `fc27-leak-market-monitor` (every 2h) & `fc27-post-content-rush-scanner` (21:45 Iran) -> Topic 1 (`deliver='telegram:<chat_id>:<topic_1_id>'`)
+    - `fc27-weekly-investment-audit` (Monday) & Target/Exit monitors -> Topic 2 (`deliver='telegram:<chat_id>:<topic_2_id>'`)
+    - `fc27-daily-content` (21:30 Iran) & `fc27-marquee-matchups-predictor` (Tuesday) -> Topic 3 (`deliver='telegram:<chat_id>:<topic_3_id>'`)
 - **Independent 100k Audit & Paper-Trading Protocol:**
   - When managing an audit portfolio with a fixed budget (e.g. 100,000 coins) targeting +50,000 coins net profit, track all trades in `/root/.hermes/scripts/audit_portfolio.py` and `/root/.hermes/data/audit_100k_portfolio.json`.
   - Every position must specify exact verified Lowest BIN from the player's profile page and document an entry screenshot.
@@ -252,6 +256,8 @@ Workflow for analyzing the EA Sports FC Ultimate Team transfer market, identifyi
   - *Pre-Dump Capital Defense:* If EA unexpectedly schedules massive pack supply (e.g. lightning rounds or reward floods) that threatens an active card's modest gain, trigger an early cash-out alert before paper profits evaporate.
 
 ## Pitfalls
+- **Leaving Cron Delivery Targets Unrouted After Creating Forum Topics:** Creating forum topics in a Telegram trading group but failing to update scheduled cron jobs (`cronjob_manage`) with explicit target threads (`deliver='telegram:<chat_id>:<thread_id>'`); automated signals and content will continue delivering into the user's private DM or default thread 1, leaving the new topics empty and requiring manual user intervention.
+- **Hesitating on Forum Topic Setup After Admin Promotion:** Asking the user what to do or waiting for extra prompts after being promoted to admin in a topic-enabled group; once the bot detects admin rights with `can_manage_topics: True` and receives an initial message, it must immediately create the 4 standard trading topics, send welcome briefs, and route all cron delivery targets autonomously without waiting for a reminder.
 - **Telegram Bot API Topic Creation Failure on Basic Groups:** Attempting to programmatically create forum topics (`createForumTopic`) before the Telegram group has been converted into a Forum by the group owner; Telegram's Bot API rejects the call with `chat is not a forum` or fails silently. The group owner must manually open Group Settings -> Edit -> toggle "Topics" ON, assign the bot "Manage Topics" admin rights, and post an initial message to register the group's `chat_id` before the bot can create categories.
 - **Zombie Positions & Holding Through Stalled Momentum:** Refusing to exit positions when gains stall at +10% to +20% or after an event catalyst has expired; holding dead capital in hope of distant targets risks market reversal and locks liquid coins needed for fresh opportunities.
 - **Low-RAM VPS Thrashing on Headless Browser Operations:** Running headless Chromium on 1GB RAM instances without sufficient swap space causes memory thrashing, rendering timeouts, and process terminations. Configuring at least 4GB of swap space (`/swapfile` + `/swapfile2`) eliminates OOM risk and guarantees sub-second execution.
