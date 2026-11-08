@@ -85,8 +85,15 @@ def get_weekly_report():
     report.append(f"• سیگنال‌های فعال (در حال نگهداری): {stats['active']}")
     report.append(f"• معاملات موفق (سودده): {stats['wins']}")
     report.append(f"• معاملات ناموفق (ضرر): {stats['losses']}")
+    rois = [x.get("roi_percent", 0.0) for x in closed_items if x.get("roi_percent") is not None]
+    avg_roi = round(sum(rois) / len(rois), 1) if rois else 0.0
+    win_rois = [x["roi_percent"] for x in closed_items if x["status"] == "WIN" and x.get("roi_percent") is not None]
+    avg_win_roi = round(sum(win_rois) / len(win_rois), 1) if win_rois else 0.0
+
     report.append(f"• نرخ موفقیت (Win Rate): {stats['win_rate_percent']}%")
-    report.append(f"• سود خالص تجمعی: {stats['total_net_profit_coins']:,} کوین\n")
+    report.append(f"• میانگین بازدهی معاملات (Avg ROI): +{avg_roi}%")
+    report.append(f"• میانگین بازدهی سیگنال‌های موفق: +{avg_win_roi}%")
+    report.append(f"• سود پایه تک‌کارتی (Unit Profit): {stats['total_net_profit_coins']:,} کوین (مبنای ۱ عدد - سود کل شما ضرب در تعداد خرید است)\n")
     
     if active_items:
         report.append("📌 **سیگنال‌های باز در حال حاضر:**")
