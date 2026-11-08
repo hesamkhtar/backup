@@ -5,3 +5,5 @@ User prefers clean separation between Persian and English text to avoid bidirect
 Only send official FUT.GG screenshots for target hits (1 signal per message); rejects fake HTML cards. Format: Card, Rating, Buy Price, Targets, Horizon, Risk, 1-line reason.
 §
 Friendly, conversational Persian ('خودمونی'). Welcomes safe discard trades and high-risk/high-reward setups tagged #ریسکی. Demands proactive automated micro & macro signals from 2h monitor. Keeps bot fully updated on live/upcoming promos & schedules. Strictly forbids long essay bot messages (<12 lines).
+§
+Personal Telegram ID: 1345961075. Operates test group 'Invest test' (-1004398489967) with dedicated standalone bot @Fcfcbotbot.
