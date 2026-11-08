@@ -1,7 +1,7 @@
 ---
 name: ea-fc-trading
 description: "Use when trading EA FC Ultimate Team or analyzing market."
-version: 1.13.0
+version: 1.14.0
 author: Hermes Agent
 license: MIT
 platforms: [linux, macos, windows]
@@ -187,11 +187,13 @@ Workflow for analyzing the EA Sports FC Ultimate Team transfer market, identifyi
   • قیمت ورود زنده: Y کوین
   • تارگت اول: Z کوین
   • تارگت دوم: W کوین
+  • مدیریت سرمایه: [۳۰٪ تا ۵۰٪ کلاب (ورود سنگین دیسکارد) یا ۵٪ تا ۱۰٪ کلاب (ورود سبک #ریسکی)]
   • افق زمانی: [Time Horizon]
-  • سطح ریسک: صفر درصد / بسیار کم
+  • سطح ریسک: صفر درصد / بسیار کم (یا بالا #ریسکی)
   • دلیل: [1-line concise reason tag]
   MEDIA:/root/.hermes/data/signal_proofs/<ID>_entry.png
   ```
+  *(Note: Never append separate sniping or bidding filter blocks; keep signals focused strictly on live entry, targets, and allocation sizing).*
   *Mode 2: Macro Tier Bulk Call:*
   ```markdown
   📢 **سیگنال کلان بازار (Macro Alert):**
@@ -284,8 +286,15 @@ Workflow for analyzing the EA Sports FC Ultimate Team transfer market, identifyi
     - *Discard Floor / Zero-Risk Investments:* Allocate 30% to 50% of club coins (heavy volume accumulation).
     - *Fodder Macro Waves:* Allocate 20% to 35% of club coins.
     - *High-Risk / Speculative (#ریسکی) Plays:* Allocate strictly 5% to 10% of club coins (asymmetric risk, never overexposed).
+- **Law 23: Live Card Fixture Front-Running & Upgrade Radar (The 72h Pre-Match Engine):**
+  - Monitor live upgrading promos (RTTK, Showdown, Primetime, Fantasy, Thunderstruck) and real-world European/domestic match schedules.
+  - *The 48-72h Pre-Buy Window:* Identify cards whose clubs face favorable fixtures or need 1 win / clean sheet for their next rating boost. Enter 2-4 days before kickoff during quiet weekly troughs (late Sunday, Monday, Tuesday) while cards trade at un-hyped floor prices.
+  - *The Anticipation Ride:* As the fixture approaches (12-24h before kickoff), casual demand and social media hype swell, pumping the card +20% to +45% purely on expectation.
+  - *Exit Discipline:* Recommend locking in guaranteed profits 2-3 hours before kickoff into peak anticipation, avoiding in-match unpredictability or "sell the news" post-match dumps.
 
 ## Pitfalls
+- **Over-Complicating Buy Signals with Unwanted Execution Filters (The Sniping Filter Anti-Pattern):** Adding speculative bidding or sniping filters (`Max Buy Now`, `Max Bid`) into user buy signals when the user did not request them; this bloats signal messages, creates visual noise, and distracts from core entry prices and allocation sizing. Keep signals strictly focused on live entry price, targets, bankroll allocation, and concise technical justification.
+- **Retaining Chit-Chat or General Discussion Topics in Dedicated Trading Forum Groups:** Leaving a general chat / Q&A topic inside an automated Telegram trading forum; conversational discussions bury high-conviction buy and exit feeds, confusing the user and diluting the VIP signal stream. All conversational Q&A and strategic back-and-forth must remain strictly in private Telegram DM, while the trading group remains 100% pure operational topics (`سیگنال‌های خرید`, `سود و خروج`, `کانتنت و مارکت`, `اخبار و لیک‌های قطعی`). If a general chat topic exists, delete it immediately via `deleteForumTopic`.
 - **Exposing User Trading Bots via Public Repositories:** Scaffolding or pushing trading bots, scrapers, database seeds, or automation code to GitHub with default public visibility; this exposes sensitive investment databases, custom trading thresholds, and Telegram chat identifiers. When initializing or pushing repositories on behalf of the user, ALWAYS pass `"private": true` from the initial repository creation API call.
 - **Stumbling on Cloudflare Error 1101 on Blocked workers.dev Subdomains:** Deploying workers to an account whose `*.workers.dev` subdomain has been flagged or blocked by Cloudflare (e.g. from prior proxy/VPN worker traffic), causing all requests to return HTTP 500 / Error 1101 before worker initialization; do not waste time debugging worker code. Bypass workers.dev entirely by configuring a custom domain in `wrangler.jsonc` via `routes: [{ pattern: "<hostname>", custom_domain: true }]`.
 - **Serverless Raw Fetch Failure on FUT.GG Hydration:** Attempting to run trading monitors on basic serverless runtimes using raw HTTP fetch; FUT.GG's client-side React hydration and cryptographic price-access signatures return HTTP 403 or empty skeleton bars. Serverless deployments must bind Cloudflare Browser Rendering (@cloudflare/puppeteer) or a headless Chromium instance to execute client scripts.
