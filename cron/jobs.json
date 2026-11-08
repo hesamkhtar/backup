@@ -27,24 +27,24 @@
       "schedule_display": "every 120m",
       "repeat": {
         "times": null,
-        "completed": 225
+        "completed": 226
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-10-17T20:06:45.497283+00:00",
-      "next_run_at": "2026-11-08T09:28:07.412364+00:00",
-      "last_run_at": "2026-11-08T07:28:07.412364+00:00",
-      "last_status": "ok",
-      "last_error": null,
+      "next_run_at": "2026-11-08T11:41:41.669687+00:00",
+      "last_run_at": "2026-11-08T09:41:41.669687+00:00",
+      "last_status": "error",
+      "last_error": "RuntimeError: ⚠️ No reply: the turn stopped while a tool result was still pending and the model produced no follow-up text. Send `continue` to let it summarize.",
       "last_delivery_error": null,
       "last_delivery_unverified": null,
       "last_failure": {
-        "at": "2026-10-20T11:38:36.007343+00:00",
-        "detail": "RuntimeError: agent reported failure"
+        "at": "2026-11-08T09:41:41.669687+00:00",
+        "detail": "RuntimeError: ⚠️ No reply: the turn stopped while a tool result was still pending and the model produced no follow-up text. Send `continue` to let it summarize."
       },
-      "failure_streak": 0,
+      "failure_streak": 1,
       "deliver": "telegram:-1004318896580:6",
       "origin": {
         "platform": "telegram",
@@ -57,9 +57,9 @@
       "enabled_toolsets": null,
       "workdir": null,
       "last_dispatch": {
-        "scheduled_at": "2026-11-08T07:11:14.994872+00:00",
-        "dispatched_at": "2026-11-08T07:11:59.343676+00:00",
-        "lateness_seconds": 44.3,
+        "scheduled_at": "2026-11-08T09:28:07.412364+00:00",
+        "dispatched_at": "2026-11-08T09:30:09.062344+00:00",
+        "lateness_seconds": 121.6,
         "kind": "on_time"
       },
       "fire_claim": null
@@ -354,5 +354,5 @@
       "workdir": null
     }
   ],
-  "updated_at": "2026-11-08T08:57:38.514258+00:00"
+  "updated_at": "2026-11-08T09:41:41.670578+00:00"
 }

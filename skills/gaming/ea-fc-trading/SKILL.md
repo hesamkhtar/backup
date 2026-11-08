@@ -1,7 +1,7 @@
 ---
 name: ea-fc-trading
 description: "Use when trading EA FC Ultimate Team or analyzing market."
-version: 1.10.0
+version: 1.11.0
 author: Hermes Agent
 license: MIT
 platforms: [linux, macos, windows]
@@ -141,8 +141,12 @@ Workflow for analyzing the EA Sports FC Ultimate Team transfer market, identifyi
   3. *Topic 3:* `⚡️ کانتنت و پیش‌بین مارکی (Daily Content & Marquees)` — 21:30 fast content drops and Tuesday 17:30 6-fixture Marquee Matchups.
   4. *Topic 4:* `💬 گفتگوی عمومی و تحلیل (General Chat & Strategy)` — Casual discussions, squad questions, and strategy talk without spamming signal feeds.
   - *Telegram Bot API Forum Constraint & Immediate Execution:* Bots cannot programmatically convert a standard group into a forum or toggle "Topics" on. The group owner must manually open Group Settings -> Edit -> toggle "Topics" ON, assign the bot "Manage Topics" admin permissions, and post at least one initial message so the gateway captures the group's `chat_id`. As soon as these prerequisites are met, DO NOT wait or ask what to do — immediately create the 4 topics via `createForumTopic`, post an introductory pinned message into each, and update all scheduled cron monitors (`cronjob_manage`) with explicit delivery targets (`deliver='telegram:<chat_id>:<thread_id>'`).
+  - *Active Portfolio Backfill on Topic Creation:* Immediately following topic creation, backfill all active open positions from `ea_fc_investments.json` into Topic 1 (`📢 سیگنال‌های خرید`) with their authentic screenshot proofs (`sendPhoto`). Leaving Topic 1 empty forces users to consult stale private DMs and creates a disconnect when future exit alerts land in Topic 2.
+  - *Dual-Topic Cron Routing for Monitor Jobs (Strict Topic Separation):* When a 2h monitor inspects active holdings before hunting new trades:
+    1. If Step 1 triggers a Profit Alert, Target Hit, or Law 20 Discretionary Exit: The job MUST explicitly post the exit alert with its proof screenshot directly to Topic 2 (`message_thread_id=<topic_2_id>`, 💰 سود و خروج) via the Telegram Bot API (`sendPhoto`), and return `[EXIT_SENT_TO_TOPIC_7]` or `[SILENT]` in its final response so Topic 1 remains 100% pure buy signals.
+    2. Only when Step 1 finds no exits does Step 2 proceed to issue a Buy Signal, which delivers normally through the cron delivery channel into Topic 1 (`deliver='telegram:<chat_id>:<topic_1_id>'`).
   - *Deterministic Cron Topic Routing Table:*
-    - `fc27-leak-market-monitor` (every 2h) & `fc27-post-content-rush-scanner` (21:45 Iran) -> Topic 1 (`deliver='telegram:<chat_id>:<topic_1_id>'`)
+    - `fc27-leak-market-monitor` (every 2h) & `fc27-post-content-rush-scanner` (21:45 Iran) -> Topic 1 (`deliver='telegram:<chat_id>:<topic_1_id>'`) [with internal API dispatch of exits to Topic 2]
     - `fc27-weekly-investment-audit` (Monday) & Target/Exit monitors -> Topic 2 (`deliver='telegram:<chat_id>:<topic_2_id>'`)
     - `fc27-daily-content` (21:30 Iran) & `fc27-marquee-matchups-predictor` (Tuesday) -> Topic 3 (`deliver='telegram:<chat_id>:<topic_3_id>'`)
 - **Independent 100k Audit & Paper-Trading Protocol:**
@@ -256,6 +260,9 @@ Workflow for analyzing the EA Sports FC Ultimate Team transfer market, identifyi
   - *Pre-Dump Capital Defense:* If EA unexpectedly schedules massive pack supply (e.g. lightning rounds or reward floods) that threatens an active card's modest gain, trigger an early cash-out alert before paper profits evaporate.
 
 ## Pitfalls
+- **Delivering Target Exits into the Buy Signal Topic:** Relying solely on the scheduled cron job's default delivery thread for both buy signals and exit alerts; monitors configured with `deliver='telegram:<chat_id>:<topic_1_id>'` will dump profit and exit alerts into the Buy Signals topic, polluting the signal feed and leaving Topic 2 (`💰 اعلام سود و خروج`) empty. Always programmatically route exit dispatches directly to Topic 2 via Telegram Bot API (`message_thread_id=7`) and return `[EXIT_SENT_TO_TOPIC_7]` from the job.
+- **Exceeding Telegram 1024-Character Photo Caption Limits on Backfills & Signals:** Sending `sendPhoto` with analytical signal captions exceeding 1024 characters; Telegram Bot API strictly rejects requests with `HTTP 400 Bad Request: message caption is too long`. Keep structured signal captions under 900 characters or split extended macro commentary into a follow-up text message.
+- **Flooding Telegram Forum Topics on Bulk Signal Backfills:** Dispatching large batches (>20 messages) without pacing; Telegram supergroups enforce ~20 messages/minute rate limits, triggering `HTTP 429 Too Many Requests` or timing out foreground terminal commands (180s cap). Always enforce a 2.5–3.0 second sleep between sends, catch 429 retry-after headers, and track sent IDs to avoid duplicate postings.
 - **Leaving Cron Delivery Targets Unrouted After Creating Forum Topics:** Creating forum topics in a Telegram trading group but failing to update scheduled cron jobs (`cronjob_manage`) with explicit target threads (`deliver='telegram:<chat_id>:<thread_id>'`); automated signals and content will continue delivering into the user's private DM or default thread 1, leaving the new topics empty and requiring manual user intervention.
 - **Hesitating on Forum Topic Setup After Admin Promotion:** Asking the user what to do or waiting for extra prompts after being promoted to admin in a topic-enabled group; once the bot detects admin rights with `can_manage_topics: True` and receives an initial message, it must immediately create the 4 standard trading topics, send welcome briefs, and route all cron delivery targets autonomously without waiting for a reminder.
 - **Telegram Bot API Topic Creation Failure on Basic Groups:** Attempting to programmatically create forum topics (`createForumTopic`) before the Telegram group has been converted into a Forum by the group owner; Telegram's Bot API rejects the call with `chat is not a forum` or fails silently. The group owner must manually open Group Settings -> Edit -> toggle "Topics" ON, assign the bot "Manage Topics" admin rights, and post an initial message to register the group's `chat_id` before the bot can create categories.
