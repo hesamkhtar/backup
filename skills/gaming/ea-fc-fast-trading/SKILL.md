@@ -15,11 +15,19 @@ metadata:
 
 Comprehensive operational methodology for executing short-window, high-velocity transfer market trades in EA Sports FC Ultimate Team (Console PS5/Xbox).
 
+## When to Use
+Use when:
+- Executing intraday, short-window transfer market flips (under 15-30 minutes turnaround).
+- Scouting and issuing Bid-to-BIN spread opportunities (net profit >= 250 coins).
+- Running mass bidding on high-demand gold, silver, or consumable markets.
+- Sniping mispriced 59th-minute listings, rare managers, or chemistry style arbitrage.
+- Formatting signals specifically for Topic 5 (`🎯 ترید سریع و اسنایپ`, thread_id: 196).
+
 ## Core Principle: Trading vs Investing
 - **Investing:** Multi-hour to multi-day capital lockup anticipating a catalyst (SBC, promo, matchday). High profit percentage (+30% to +100%), lower velocity.
 - **Fast Trading / Flipping:** Zero holding time. Buy right now via open bid or sniping, and IMMEDIATELY relist at higher market/lazy price. Velocity-driven: repeat 10-30 times an hour to compound coins without overnight price exposure risk.
 
-## The 6 Core Fast Trading Categories
+## The 7 Core Fast Trading Categories
 
 ### 1. Bid-to-BIN Spread Arbitrage (شکارچی اختلاف بید تا بایناو - The Golden Spread)
 - **The Concept:** The most profitable and rarest cards in FC 27 trading are cards whose live Lowest BIN has a wide gap (500 to 2,500+ coins) from where open bids regularly end.
@@ -34,7 +42,16 @@ Comprehensive operational methodology for executing short-window, high-velocity 
   2. IMMEDIATELY relist at Lowest BIN (or Lowest BIN minus 100 coins for guaranteed 10-minute liquidation).
   3. Clear pure instant profit with zero multi-day market risk.
 
-### 2. High-Spread Niche Sectors (سیلورها، مربی‌ها، کمستری و لیگ مربی)
+### 2. Content Panic Rebound Flips (فلیپ ریباند پنیک کانتنت ۲۱:۳۰ - VIP Rebound)
+- **The Market Mechanics:** At 18:00 UTC (21:30 Iran), when big promos, pack lightning rounds, or hyped SBCs drop, casual players dump their valuable meta cards on panic open bids or underpriced BINs to quickly fund new packs.
+- **The Golden Rebound Window (21:45 to 22:15 Iran / 18:15 to 18:45 UTC):** During this 30-minute panic selloff, high-demand meta cards drop 10% to 25% below their true market value due to temporary oversupply.
+- **Execution:**
+  1. Scan for popular meta cards (82-88 OVR) that experienced an abrupt -10% to -20% dip right after 21:30.
+  2. Snatch them up at the panic trough via lowest BIN or expiring open bids.
+  3. List immediately at the normal pre-content price (or hold 1-2 hours until midnight when the panic subsides and prices bounce back).
+  4. Net margin: +15% to +30% pure rebound profit!
+
+### 3. High-Spread Niche Sectors (سیلورها، مربی‌ها، کمستری و لیگ مربی)
 - **The Highest ROI in FC 27 Trading:** These non-player and niche items have the highest percentage spreads because pack supply is low and casual players dump them at 150-200 coin minimum bid without checking prices:
   1. *Rare Nation Managers (مربی‌های نایاب):* Brazil, Netherlands, France, Colombia, Norway, Egypt. Open bids slip through at 150-300 coins while Lowest BIN is 1,500 to 5,000 coins (+500% to +1,500% ROI instant flip!).
   2. *In-Demand Silvers (سیلورهای کلیدی):* Top-5 league or high-pace silvers needed for Marquee Matchups or Evolutions. Bids sit at 150-300 coins, Lowest BIN at 1,200 - 3,500 coins.

@@ -1,7 +1,7 @@
 ---
 name: ea-fc-trading
 description: "Use when trading EA FC Ultimate Team or analyzing market."
-version: 1.14.0
+version: 1.15.0
 author: Hermes Agent
 license: MIT
 platforms: [linux, macos, windows]
@@ -153,10 +153,11 @@ Workflow for analyzing the EA Sports FC Ultimate Team transfer market, identifyi
   - *Secondary Derby Wildcard Rule:* Minor-league derbies (Belgium, Turkey, Scotland, Netherlands) are wildcards, not guaranteed fixtures (e.g. EA completely skipped Galatasaray vs Fenerbahçe). Only enter at absolute discard so that if skipped, 0 coins are lost, but if chosen (like Club Brugge vs Anderlecht), cards explode to 5k-10k max price (+1,000%+ ROI).
 - **Telegram Multi-Topic Forum Architecture & Automated Cron Routing:**
   When deploying automated trading operations into a dedicated Telegram group, configure a pure signal-only forum architecture without general chat topics to prevent conversational chat from burying high-conviction signals:
-  1. *Topic 1:* `📢 سیگنال‌های خرید (Buy Signals)` — Dedicated solely to new micro/macro buy signals with Lowest BIN and verified screenshot proof.
-  2. *Topic 2:* `💰 اعلام سود و خروج (Profit & Exit Alerts)` — Dedicated to target hits, near-target alerts, and Law 20 discretionary momentum exits.
-  3. *Topic 3:* `⚡️ کانتنت و پیش‌بین مارکی (Daily Content & Marquees)` — 21:30 fast content drops and Tuesday 17:30 6-fixture Marquee Matchups.
-  4. *Topic 4:* `🚨 اخبار و لیک‌های قطعی (Verified Leaks)` — Real-time verified market leaks and OOP conversion opportunities.
+  1. *Topic 1:* `📢 سیگنال‌های خرید (Buy Signals)` — Dedicated solely to new micro/macro buy signals with Lowest BIN and verified screenshot proof (thread_id: 6).
+  2. *Topic 2:* `💰 اعلام سود و خروج (Profit & Exit Alerts)` — Dedicated to target hits, near-target alerts, and Law 20/21 discretionary momentum and stop-loss exits (thread_id: 7).
+  3. *Topic 3:* `⚡️ کانتنت و پیش‌بین مارکی (Daily Content & Marquees)` — 21:30 fast content drops and Tuesday 17:30 6-fixture Marquee Matchups (thread_id: 8).
+  4. *Topic 4:* `🚨 اخبار و لیک‌های قطعی (Verified Leaks)` — Real-time verified market leaks and OOP conversion opportunities (thread_id: 157).
+  5. *Topic 5:* `🎯 ترید سریع و اسنایپ (Fast Flips)` — High-velocity short-window flips, mass bidding, and Bid-to-BIN spread arbitrage with >= 250 coins net profit (thread_id: 196; governed by `ea-fc-fast-trading`).
   - *Strict Zero-Chat Rule in Groups (Private DM for Chat):* NEVER keep a general chat, discussion, or Q&A topic inside the trading group. Trading groups must remain 100% pure operational feeds. All two-way conversations, Q&A, and custom requests must occur EXCLUSIVELY in the private Telegram DM with the operator. If a legacy chat topic exists, delete it immediately via `deleteForumTopic` (`chat_id` and `message_thread_id`).
   - *Telegram Bot API Forum Constraint & Immediate Execution:* Bots cannot programmatically convert a standard group into a forum or toggle "Topics" on. The group owner must manually open Group Settings -> Edit -> toggle "Topics" ON, assign the bot "Manage Topics" admin permissions, and post at least one initial message so the gateway captures the group's `chat_id`. As soon as these prerequisites are met, DO NOT wait or ask what to do — immediately create the 4 topics via `createForumTopic`, post an introductory pinned message into each, and update all scheduled cron monitors (`cronjob_manage`) with explicit delivery targets (`deliver='telegram:<chat_id>:<thread_id>'`).
   - *Active Portfolio Backfill on Topic Creation:* Immediately following topic creation, backfill all active open positions from `ea_fc_investments.json` into Topic 1 (`📢 سیگنال‌های خرید`) with their authentic screenshot proofs (`sendPhoto`). Leaving Topic 1 empty forces users to consult stale private DMs and creates a disconnect when future exit alerts land in Topic 2.

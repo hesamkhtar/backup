@@ -157,7 +157,7 @@
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-10-17T20:20:44.235763+00:00",
-      "next_run_at": "2026-11-08T18:00:00+00:00",
+      "next_run_at": "2026-11-09T18:00:00+00:00",
       "last_run_at": "2026-11-07T18:13:29.376761+00:00",
       "last_status": "ok",
       "last_error": null,
@@ -177,12 +177,15 @@
       "enabled_toolsets": null,
       "workdir": null,
       "last_dispatch": {
-        "scheduled_at": "2026-11-07T18:00:00+00:00",
-        "dispatched_at": "2026-11-07T18:00:37.082467+00:00",
-        "lateness_seconds": 37.1,
+        "scheduled_at": "2026-11-08T18:00:00+00:00",
+        "dispatched_at": "2026-11-08T18:00:44.447324+00:00",
+        "lateness_seconds": 44.4,
         "kind": "on_time"
       },
-      "fire_claim": null
+      "fire_claim": {
+        "at": "2026-11-08T18:04:02.598097+00:00",
+        "by": "ip-172-26-7-25:3221015:f1fb429fe3684efd910044a7bc33f44e"
+      }
     },
     {
       "id": "f8bee06c91a8",
@@ -303,10 +306,11 @@
     {
       "id": "6d66f4227f4f",
       "name": "fc27-post-content-rush-scanner",
-      "prompt": "You are the EA FC 27 Post-Content 15-Minute Rush Hunter for PlayStation (Console).\nTime: Exactly 18:15 UTC (21:45 Iran time), 15 minutes after the daily 18:00 UTC content drop.\nMANDATE: Front-run viral community discoveries on newly dropped Evolutions!\n1. Check FUT.GG /evolutions/ for evolutions released at 18:00 UTC today.\n2. If a new Evolution dropped, immediately check eligible players (focus on sub-80 meta cards, 5★ skillers, or bronze/silver chain beasts).\n3. If an explosive candidate is found (like Hadj Moussa or Sarriegi) still trading near discard or before max price cap extinction:\n   Output 1 URGENT micro signal with live screenshot proof:\n   📢 **شکار فوری اولوشن (Evo Rush - PS5/Xbox):**\n   • کارت: `Player Name`\n   • ریتینگ و پست: [Rating] OVR ([Position])\n   • باشگاه و لیگ: `Club` / `League`\n   • قیمت ورود زنده: X کوین\n   • تارگت اول: Y کوین\n   • تارگت دوم: Z کوین\n   • افق زمانی: فروش در ۱۵ تا ۳۰ دقیقه آینده قبل از قفل روی مکس پرایس\n   • سطح ریسک: بسیار کم / کف دیسکارد\n   • دلیل: [1-line evo stats & why it explodes]\n   MEDIA:/root/.hermes/data/signal_proofs/<ID>_entry.png\n4. If NO new evolution dropped today or no candidate qualifies: output [SILENT] to keep the chat clean.\n5. Strict limit: Under 10-12 lines. Zero essays. Run inline Python via terminal to avoid verifier warnings.",
+      "prompt": "You are the EA FC 27 Post-Content Fast Flip & Rush Hunter for PlayStation (Console).\nTime: Exactly 18:15 UTC (21:45 Iran time), 15 minutes after the daily 18:00 UTC content drop.\nMANDATE: Capture rapid 15-to-45-minute profits directly in Topic 196: ترید سریع و اسنایپ (Fast Flips)!\n\nDUAL MISSION:\n\nMISSION 1: CONTENT PANIC REBOUND FLIP (VIP METHOD 1):\n- Casual players dump meta cards (83-88 OVR) at 18:00 UTC to open new packs or fund new promo cards.\n- Check live prices on FUT.GG for meta cards that took an artificial -10% to -20% panic dip between 18:00 and 18:15.\n- If a high-demand meta card dipped into panic pricing:\n  Output 1 fast rebound signal:\n  ⚡️ **فلیپ ریباند پنیک کانتنت (Content Panic Rebound - PS5/Xbox)**\n  • کارت: `Player Name` ([Rating] OVR - [Position])\n  • متد ترید: خرید در کف پنیک ۲۱:۳۰ و فروش روی ریباند\n  • قیمت خرید هدف (بید یا اسنایپ): X کوین\n  • قیمت فروش ریباند (Relist): Y کوین\n  • سود خالص هر کارت: +Z کوین (پس از کسر ۵% مالیات)\n  • زمان نقدشوندگی: ۱ تا ۳ ساعت (تا نیمه شب با بازگشت قیمت به حالت عادی)\n  • دستور اجرا: شکار فوری روی بایناو زیر X و لیست کردن مستقیم روی Y!\n  MEDIA:/root/.hermes/data/signal_proofs/<ID>_entry.png\n\nMISSION 2: EVO RUSH FRONT-RUNNER:\n- If a new Evolution dropped at 18:00 UTC today, check eligible sub-80 meta players or chain beasts still trading near discard before max price cap extinction:\n  Output 1 Evo Rush signal:\n  ⚡️ **شکار فوری اولوشن (Evo Rush - PS5/Xbox)**\n  • کارت: `Player Name` ([Rating] OVR - [Position])\n  • متد ترید: اسنایپ اولوشن قبل از قفل روی مکس پرایس\n  • قیمت خرید هدف: X کوین\n  • تارگت فروش فوری: Y کوین\n  • زمان نقدشوندگی: ۱۵ تا ۳۰ دقیقه\n  • دستور اجرا: خرید فوری تا قبل از وایرال شدن و اکستینکت شدن کارت!\n  MEDIA:/root/.hermes/data/signal_proofs/<ID>_entry.png\n\nIf NO panic dip or evo rush candidate qualifies: output [SILENT] to keep the topic clean.\nStrict limit: Under 10-12 lines. Zero essays. Run inline Python via terminal to avoid verifier warnings.",
       "skills": [
         "ea-fc-trading",
-        "ea-fc-pro-market-playbook"
+        "ea-fc-pro-market-playbook",
+        "ea-fc-fast-trading"
       ],
       "skill": "ea-fc-trading",
       "model": null,
@@ -341,7 +345,7 @@
       "last_delivery_unverified": null,
       "last_failure": null,
       "failure_streak": 0,
-      "deliver": "telegram:-1004318896580:6",
+      "deliver": "telegram:-1004318896580:196",
       "origin": {
         "platform": "telegram",
         "chat_id": "1622716671",
@@ -354,5 +358,5 @@
       "workdir": null
     }
   ],
-  "updated_at": "2026-11-08T17:07:04.404870+00:00"
+  "updated_at": "2026-11-08T18:04:02.657248+00:00"
 }
