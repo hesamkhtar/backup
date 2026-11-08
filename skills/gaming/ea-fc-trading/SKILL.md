@@ -279,12 +279,11 @@ Workflow for analyzing the EA Sports FC Ultimate Team transfer market, identifyi
 - **Law 21: Capital Defense & Algorithmic Stop-Loss Guard (The Panic Shield):**
   - For high-risk (#ریسکی) setups, live cards, or unexpected market crashes (e.g. EA surprise store pack supply): if an active position drops below -7% to -10% of buy price, the bot triggers an immediate Stop-Loss Alert directly to Topic 2 (`💰 سود و خروج`).
   - Liquidate immediately to cap loss, prevent bag-holding dead capital, and preserve liquid coins for the next high-conviction trade.
-- **Law 22: Strict Bankroll Sizing & Sniping Filter Discipline:**
-  - Every issued buy signal must specify the exact club allocation tier and instant execution parameters:
+- **Law 22: Strict Bankroll Sizing & Allocation Discipline:**
+  - Every issued buy signal must specify the exact club allocation tier:
     - *Discard Floor / Zero-Risk Investments:* Allocate 30% to 50% of club coins (heavy volume accumulation).
     - *Fodder Macro Waves:* Allocate 20% to 35% of club coins.
     - *High-Risk / Speculative (#ریسکی) Plays:* Allocate strictly 5% to 10% of club coins (asymmetric risk, never overexposed).
-    - *Sniping & Bidding Filters:* Always specify `Max Buy Now` and `Max Bid` so the user can sweep cards on console/companion app in under 2 minutes.
 
 ## Pitfalls
 - **Exposing User Trading Bots via Public Repositories:** Scaffolding or pushing trading bots, scrapers, database seeds, or automation code to GitHub with default public visibility; this exposes sensitive investment databases, custom trading thresholds, and Telegram chat identifiers. When initializing or pushing repositories on behalf of the user, ALWAYS pass `"private": true` from the initial repository creation API call.
