@@ -1,7 +1,7 @@
 ---
 name: ea-fc-fast-trading
 description: "Use when executing fast EA FC flips, sniping, and bidding."
-version: 1.3.0
+version: 1.4.0
 author: Hermes Agent
 license: MIT
 platforms: [linux, macos, windows]
@@ -58,27 +58,27 @@ Use when:
   3. *Manager League Modifiers (لیگ مربی):* Premier League, LaLiga, Serie A. Bid at 200 coins, relist at 800 - 1,800 coins.
   4. *Raw Chemistry Styles (کمستری‌های پرمصرف):* Shadow, Hunter, Anchor. Bid 700-1,100 coins during low-traffic hours, relist at 1,800 - 3,000 coins during peak hours.
 
-### 3. Mass Bidding (اوپن بید گروهی)
+### 4. Mass Bidding (اوپن بید گروهی)
 - **Target:** High-liquidity base cards (82-84 meta golds, in-demand SBC requirements, discard TOTWs).
 - **Calculation Rule:**
   $$\text{Max Bid} = (\text{Lowest BIN} \times 0.95) - \text{Target Profit}$$
-  Minimum target profit: 200 to 500 coins per card.
+  Minimum target profit: 250 coins net per card.
 - **Execution:** Place maximum calculated bids across 20-40 cards simultaneously expiring within 5-10 minutes. Win rate typically 25% - 40%.
 - **Exit:** Immediately relist won cards on a 1-hour cycle at exact live Lowest BIN (or +100 coins) for instant liquidation.
 
-### 4. 59th-Minute Sniping (اسنایپ زیر قیمت مارکت)
+### 5. 59th-Minute Sniping (اسنایپ زیر قیمت مارکت)
 - **Target:** Meta players or high-demand evolution candidates.
 - **Filter Setup:** Set `Max Buy Now` at 15% to 25% below live Lowest BIN to cover EA 5% tax and lock in guaranteed margin.
 - **Execution:** Fast cycle min-bid to refresh market results; purchase immediately on discovery.
 - **Exit:** Immediately relist at Lowest BIN. Zero holding time.
 
-### 5. Chemistry Style Arbitrage (فلیپ کمستری شادو و هانتر روی بازیکن)
+### 6. Chemistry Style Arbitrage (فلیپ کمستری شادو و هانتر روی بازیکن)
 - **Target:** Meta CBs, fullbacks, CDMs (looking for `Shadow`) or meta STs/wingers (looking for `Hunter`).
 - **Filter Setup:** Filter by player name + Chemistry Style: `Shadow` (or `Hunter`). Set `Max Buy Now` equal to the raw card's Lowest BIN.
 - **Mechanism:** Casual users frequently list players with applied Shadow/Hunter at default un-styled price.
 - **Exit:** Buy at raw floor, immediately relist at `Raw Lowest BIN + 1,200 to 2,000 coins`. Sells rapidly within 15-30 minutes.
 
-### 6. Lazy Listing Arbitrage (فلیپ خریدار تنبل)
+### 7. Lazy Listing Arbitrage (فلیپ خریدار تنبل)
 - **Target:** Highly demanded SBC fodder (83, 84, 85) or popular squad-building meta cards.
 - **Execution:** Buy at the exact Lowest BIN (or winning bid).
 - **Relist Strategy:** Immediately list for 1 hour at +10% to +15% above Lowest BIN. Casual companion app users and players sorting by remaining time frequently purchase these lazy listings.
@@ -95,6 +95,9 @@ Header: ⚡️ **سیگنال ترید سریع و اسنایپ (Fast Flip - PS5
 • دستور اجرا: [دستور کوتاه بید زدن تا سقف X و لیست فوری روی بایناو Y]
 
 ## Pitfalls
+- **Excluding Non-Player and Consumable Markets from Fast Flips:** Restricting fast bidding/sniping solely to gold players; rare nation managers, in-demand silver cards, chemistry styles, and manager league modifiers frequently offer 300% to 1,500% net spreads with zero bidding competition.
+- **Enforcing Arbitrary 500+ Coin Spread Floors on High-Velocity Flips:** Rejecting 250-400 coin spread cards; on high-volume bidding cycles, 250 coins net after tax compounds to 5,000-10,000 pure coins per hour with instant liquidation.
+- **Conflating Fast Flips with Multi-Day Investments in Signal Delivery:** Posting fast flips or execution filters into the core buy signal topic (Topic 6); fast flips belong strictly in Topic 196 (`🎯 ترید سریع و اسنایپ`), while Topic 6 remains dedicated to multi-hour/multi-day catalyst investments.
 - **Holding Fast Flips Through Market Shifts:** Treating a fast flip as a long-term investment. If a card was bought for a quick flip, list it immediately. Holding invites price degradation.
-- **Ignoring the EA 5% Transfer Tax in Fast Trades:** Fast trades have tighter margins (300-1,000 coins). Always compute $(\text{Sell Price} \times 0.95) - \text{Buy Price}$ before issuing the signal.
+- **Ignoring the EA 5% Transfer Tax in Fast Trades:** Fast trades have tighter margins. Always compute $(\text{Sell Price} \times 0.95) - \text{Buy Price} \ge 250$ before issuing the signal.
 - **Overbidding in Mass Bids:** Getting caught in bidding wars above Max Bid. Set the firm cap and let contested cards go.

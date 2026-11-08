@@ -294,6 +294,12 @@ Workflow for analyzing the EA Sports FC Ultimate Team transfer market, identifyi
   - *The Anticipation Ride:* As the fixture approaches (12-24h before kickoff), casual demand and social media hype swell, pumping the card +20% to +45% purely on expectation.
   - *Exit Discipline:* Recommend locking in guaranteed profits 2-3 hours before kickoff into peak anticipation, avoiding in-match unpredictability or "sell the news" post-match dumps.
 
+- **Splitting Signal Proof and Analytical Caption into Two Messages (The Gateway MEDIA Trap):**
+  - Relying on the gateway's trailing `MEDIA:<path>` directive to deliver entry or exit proof screenshots; Hermes streams the textual body first as an independent message bubble, and then uploads the photo attachment as a separate secondary bubble. This creates an unpolished user experience and pollutes forum topics with detached message pairs.
+  - *The Single-Bubble Mandate:* Always dispatch the authentic FUT.GG proof screenshot and formatted markdown text together as ONE unified message directly via Telegram Bot API `sendPhoto` (`photo=open(image_path, "rb")`, `caption=formatted_text`, `parse_mode="Markdown"`).
+  - Ensure caption length remains strictly under Telegram's 1024-character photo limit.
+  - Terminate the agent turn by returning strictly `[SILENT]` so the Hermes delivery gateway dispatches no redundant trailing text.
+
 ## Pitfalls
 - **Over-Complicating Buy Signals with Unwanted Execution Filters (The Sniping Filter Anti-Pattern):** Adding speculative bidding or sniping filters (`Max Buy Now`, `Max Bid`) into user buy signals when the user did not request them; this bloats signal messages, creates visual noise, and distracts from core entry prices and allocation sizing. Keep signals strictly focused on live entry price, targets, bankroll allocation, and concise technical justification.
 - **Retaining Chit-Chat or General Discussion Topics in Dedicated Trading Forum Groups:** Leaving a general chat / Q&A topic inside an automated Telegram trading forum; conversational discussions bury high-conviction buy and exit feeds, confusing the user and diluting the VIP signal stream. All conversational Q&A and strategic back-and-forth must remain strictly in private Telegram DM, while the trading group remains 100% pure operational topics (`سیگنال‌های خرید`, `سود و خروج`, `کانتنت و مارکت`, `اخبار و لیک‌های قطعی`). If a general chat topic exists, delete it immediately via `deleteForumTopic`.
