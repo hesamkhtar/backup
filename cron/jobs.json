@@ -27,15 +27,15 @@
       "schedule_display": "every 120m",
       "repeat": {
         "times": null,
-        "completed": 224
+        "completed": 225
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-10-17T20:06:45.497283+00:00",
-      "next_run_at": "2026-11-08T09:11:59.389347+00:00",
-      "last_run_at": "2026-11-08T05:11:14.994872+00:00",
+      "next_run_at": "2026-11-08T09:28:07.412364+00:00",
+      "last_run_at": "2026-11-08T07:28:07.412364+00:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -45,7 +45,7 @@
         "detail": "RuntimeError: agent reported failure"
       },
       "failure_streak": 0,
-      "deliver": "origin",
+      "deliver": "telegram:-1004318896580:6",
       "origin": {
         "platform": "telegram",
         "chat_id": "1622716671",
@@ -62,10 +62,7 @@
         "lateness_seconds": 44.3,
         "kind": "on_time"
       },
-      "fire_claim": {
-        "at": "2026-11-08T07:26:52.943572+00:00",
-        "by": "ip-172-26-7-25:1119926:86cabab530b74f089bd3314f6c04f6ad"
-      }
+      "fire_claim": null
     },
     {
       "id": "61ed73976906",
@@ -108,7 +105,7 @@
       "last_delivery_unverified": null,
       "last_failure": null,
       "failure_streak": 0,
-      "deliver": "origin",
+      "deliver": "telegram:-1004318896580:8",
       "origin": {
         "platform": "telegram",
         "chat_id": "1622716671",
@@ -168,7 +165,7 @@
       "last_delivery_unverified": null,
       "last_failure": null,
       "failure_streak": 0,
-      "deliver": "origin",
+      "deliver": "telegram:-1004318896580:8",
       "origin": {
         "platform": "telegram",
         "chat_id": "1622716671",
@@ -227,7 +224,7 @@
       "last_delivery_unverified": null,
       "last_failure": null,
       "failure_streak": 0,
-      "deliver": "origin",
+      "deliver": "telegram:-1004318896580:7",
       "origin": {
         "platform": "telegram",
         "chat_id": "1622716671",
@@ -344,7 +341,7 @@
       "last_delivery_unverified": null,
       "last_failure": null,
       "failure_streak": 0,
-      "deliver": "origin",
+      "deliver": "telegram:-1004318896580:6",
       "origin": {
         "platform": "telegram",
         "chat_id": "1622716671",
@@ -357,5 +354,5 @@
       "workdir": null
     }
   ],
-  "updated_at": "2026-11-08T07:26:52.973017+00:00"
+  "updated_at": "2026-11-08T08:31:05.537650+00:00"
 }
