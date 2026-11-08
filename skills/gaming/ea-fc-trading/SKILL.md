@@ -1,7 +1,7 @@
 ---
 name: ea-fc-trading
 description: "Use when trading EA FC Ultimate Team or analyzing market."
-version: 1.15.0
+version: 1.16.0
 author: Hermes Agent
 license: MIT
 platforms: [linux, macos, windows]
@@ -179,9 +179,9 @@ Workflow for analyzing the EA Sports FC Ultimate Team transfer market, identifyi
   - **Zero Wall of Text Policy:** Automated bot posts (leaks, content, scans) MUST stay strictly under 10-15 lines total. Deliver in compact Telegram-channel style with bullet points. NEVER dump full portfolio status tables or write multi-part dissertations.
   - Disable boilerplate cron response headers/footers via `hermes config set cron.wrap_response false`.
 - **Concise Signal Structures (Micro Card vs Macro Tier Call):**
-  *Mode 1: Micro Card Signal:*
+  *Mode 1: Micro Card Signal (Dispatched as Single Photo Message with Caption):*
   ```markdown
-  📢 **سیگنال خرید تک‌کارت (PS5/Xbox):**
+  📢 **سیگنال خرید تک‌کارت کنسول (PS5/Xbox):**
   • کارت: `Player/Item Name`
   • ریتینگ و پست: XX OVR (POS)
   • باشگاه و لیگ: `Club Name` / `League Name`
@@ -192,9 +192,8 @@ Workflow for analyzing the EA Sports FC Ultimate Team transfer market, identifyi
   • افق زمانی: [Time Horizon]
   • سطح ریسک: صفر درصد / بسیار کم (یا بالا #ریسکی)
   • دلیل: [1-line concise reason tag]
-  MEDIA:/root/.hermes/data/signal_proofs/<ID>_entry.png
   ```
-  *(Note: Never append separate sniping or bidding filter blocks; keep signals focused strictly on live entry, targets, and allocation sizing).*
+  *(Critical Execution Rule: Never append a trailing `MEDIA:` tag in cron output. Dispatch the photo and the structured text above together in ONE single message via Telegram Bot API `sendPhoto` with `photo` and `caption` under 1024 chars. Then output strictly `[SILENT]` so Telegram renders a single unified bubble with photo on top and text underneath).*
   *Mode 2: Macro Tier Bulk Call:*
   ```markdown
   📢 **سیگنال کلان بازار (Macro Alert):**
