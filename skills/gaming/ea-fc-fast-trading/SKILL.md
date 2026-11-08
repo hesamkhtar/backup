@@ -1,7 +1,7 @@
 ---
 name: ea-fc-fast-trading
 description: "Use when executing fast EA FC flips, sniping, and bidding."
-version: 1.2.0
+version: 1.3.0
 author: Hermes Agent
 license: MIT
 platforms: [linux, macos, windows]
@@ -28,7 +28,7 @@ Comprehensive operational methodology for executing short-window, high-velocity 
   - *Secondary-League / Women Specials (TOTW 80-84, Promo Cards 12k-30k):* Lowest BIN sits firmly at 18,000 coins, but open bids regularly expire at 12,500 - 14,000 coins due to low bidding density!
 - **The Spread Formula:**
   $$\text{Net Spread} = (\text{Lowest BIN} \times 0.95) - \text{Winning Bid}$$
-  When Net Spread $\ge$ 500 to 2,000+ coins, the card qualifies as a Golden Spread target.
+  When Net Spread $\ge$ 250 to 2,000+ coins, the card qualifies as a Golden Spread target (minimum profit floor: 250 coins net after EA 5% tax).
 - **Execution:**
   1. Win 3 to 10 cards uncontested via open bidding near the expiry mark.
   2. IMMEDIATELY relist at Lowest BIN (or Lowest BIN minus 100 coins for guaranteed 10-minute liquidation).
