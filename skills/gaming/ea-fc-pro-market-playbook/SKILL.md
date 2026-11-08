@@ -142,7 +142,25 @@ Reference execution playbook for professional trading mechanics in EA Sports FC 
   2. *Passed Catalyst / Dead Money Exit:* If the underlying event has concluded (e.g. Marquee Matchups released without the card's derby, or Evolution launched and alternative cards took the viral hype), do not hold hoping for a rebound. If the card is near break-even or modest profit, immediately advise liquidating to free up transfer slots and cash for fresh high-velocity trades.
   3. *Pre-Dump Capital Defense:* If EA unexpectedly schedules massive pack supply (e.g. lightning rounds or reward floods) that threatens an active card's modest gain, trigger an early cash-out alert before paper profits evaporate.
 
+### Law 21: Capital Defense & Algorithmic Stop-Loss Guard (The Panic Shield)
+- For high-risk (#ریسکی) setups, live cards, or unexpected market crashes: if an active position drops below -7% to -10% of buy price, the bot triggers an immediate Stop-Loss Alert directly to Topic 2 (`💰 سود و خروج`).
+- Liquidate immediately to cap loss, prevent bag-holding dead capital, and preserve liquid coins for the next high-conviction trade.
+
+### Law 22: Strict Bankroll Sizing & Allocation Discipline
+- Every issued buy signal must specify the exact club allocation tier:
+  - *Discard Floor / Zero-Risk Investments:* Allocate 30% to 50% of club coins (heavy volume accumulation).
+  - *Fodder Macro Waves:* Allocate 20% to 35% of club coins.
+  - *High-Risk / Speculative (#ریسکی) Plays:* Allocate strictly 5% to 10% of club coins (asymmetric risk, never overexposed).
+
+### Law 23: Live Card Fixture Front-Running & Upgrade Radar (The 72h Pre-Match Engine)
+- Monitor live upgrading promos (RTTK, Showdown, Primetime, Fantasy, Thunderstruck) and real-world European/domestic match schedules.
+- *The 48-72h Pre-Buy Window:* Identify cards whose clubs face favorable fixtures or need 1 win / clean sheet for their next rating boost. Enter 2-4 days before kickoff during quiet weekly troughs (late Sunday, Monday, Tuesday) while cards trade at un-hyped floor prices.
+- *The Anticipation Ride:* As the fixture approaches (12-24h before kickoff), casual demand and social media hype swell, pumping the card +20% to +45% purely on expectation.
+- *Exit Discipline:* Recommend locking in guaranteed profits 2-3 hours before kickoff into peak anticipation, avoiding in-match unpredictability or "sell the news" post-match dumps.
+
 ## 2. Common Pitfalls
+- **Over-Complicating Buy Signals with Unwanted Execution Filters (The Sniping Filter Anti-Pattern):** Adding speculative bidding or sniping filters (`Max Buy Now`, `Max Bid`) into user buy signals when the user did not request them; this bloats signal messages, creates visual noise, and distracts from core entry prices and allocation sizing. Keep signals strictly focused on live entry price, targets, bankroll allocation, and concise technical justification.
+- **Retaining Chit-Chat or General Discussion Topics in Dedicated Trading Forum Groups:** Leaving a general chat / Q&A topic inside an automated Telegram trading forum; conversational discussions bury high-conviction buy and exit feeds, confusing the user and diluting the VIP signal stream. All conversational Q&A and strategic back-and-forth must remain strictly in private Telegram DM, while the trading group remains 100% pure operational topics (`سیگنال‌های خرید`, `سود و خروج`, `کانتنت و مارکت`, `اخبار و لیک‌های قطعی`). If a general chat topic exists, delete it immediately via `deleteForumTopic`.
 - **Telegram Bot API Topic Creation Failure on Basic Groups:** Attempting to programmatically create forum topics (`createForumTopic`) before the Telegram group has been converted into a Forum by the group owner; Telegram's Bot API rejects the call with `chat is not a forum` or fails silently. The group owner must manually open Group Settings -> Edit -> toggle "Topics" ON, assign the bot "Manage Topics" admin rights, and post an initial message to register the group's `chat_id` before the bot can create categories.
 - **Zombie Positions & Holding Through Stalled Momentum:** Refusing to exit positions when gains stall at +10% to +20% or after an event catalyst has expired; holding dead capital in hope of distant targets risks market reversal and locks liquid coins needed for fresh opportunities.
 - **Low-RAM VPS Thrashing on Headless Browser Operations:** Running headless Chromium on 1GB RAM instances without sufficient swap space causes memory thrashing, rendering timeouts, and process terminations. Configuring at least 4GB of swap space (`/swapfile` + `/swapfile2`) eliminates OOM risk and guarantees sub-second execution.

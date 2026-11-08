@@ -286,9 +286,10 @@ Workflow for analyzing the EA Sports FC Ultimate Team transfer market, identifyi
     - *Discard Floor / Zero-Risk Investments:* Allocate 30% to 50% of club coins (heavy volume accumulation).
     - *Fodder Macro Waves:* Allocate 20% to 35% of club coins.
     - *High-Risk / Speculative (#ریسکی) Plays:* Allocate strictly 5% to 10% of club coins (asymmetric risk, never overexposed).
-- **Law 23: Live Card Fixture Front-Running & Upgrade Radar (The 72h Pre-Match Engine):**
-  - Monitor live upgrading promos (RTTK, Showdown, Primetime, Fantasy, Thunderstruck) and real-world European/domestic match schedules.
-  - *The 48-72h Pre-Buy Window:* Identify cards whose clubs face favorable fixtures or need 1 win / clean sheet for their next rating boost. Enter 2-4 days before kickoff during quiet weekly troughs (late Sunday, Monday, Tuesday) while cards trade at un-hyped floor prices.
+- **Law 23: Universal Live Card Upgrade Radar & Fixture Front-Running (The 72h Pre-Match Engine):**
+  - *Dynamic Upgrade Universality:* Do NOT restrict tracking to legacy promo names (RTTK/Showdown). In EA FC 27, EA deploys numerous dynamic campaigns throughout the year (e.g. FC Pro Live, Primetime, Track Stars, Matchday Phenoms, Thunderstruck, Fantasy FC, Showdown, and custom dynamic items).
+  - *Autonomous Live Tracking:* The bot must directly inspect the live dynamic card database (`https://www.fut.gg/live-hub/` and player profiles) to identify ANY active card featuring pending real-world match or performance upgrade triggers, regardless of campaign name.
+  - *The 48-72h Pre-Buy Window:* Identify any dynamic card whose club/player faces a favorable upcoming fixture or needs 1 win / clean sheet / goal milestone for their next rating boost. Enter 2-4 days before kickoff during quiet weekly troughs (late Sunday, Monday, Tuesday) while cards trade at un-hyped floor prices.
   - *The Anticipation Ride:* As the fixture approaches (12-24h before kickoff), casual demand and social media hype swell, pumping the card +20% to +45% purely on expectation.
   - *Exit Discipline:* Recommend locking in guaranteed profits 2-3 hours before kickoff into peak anticipation, avoiding in-match unpredictability or "sell the news" post-match dumps.
 
