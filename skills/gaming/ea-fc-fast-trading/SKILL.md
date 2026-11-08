@@ -1,7 +1,7 @@
 ---
 name: ea-fc-fast-trading
 description: "Use when executing fast EA FC flips, sniping, and bidding."
-version: 1.0.0
+version: 1.1.0
 author: Hermes Agent
 license: MIT
 platforms: [linux, macos, windows]
@@ -19,9 +19,22 @@ Comprehensive operational methodology for executing short-window, high-velocity 
 - **Investing:** Multi-hour to multi-day capital lockup anticipating a catalyst (SBC, promo, matchday). High profit percentage (+30% to +100%), lower velocity.
 - **Fast Trading / Flipping:** Zero holding time. Buy right now via open bid or sniping, and IMMEDIATELY relist at higher market/lazy price. Velocity-driven: repeat 10-30 times an hour to compound coins without overnight price exposure risk.
 
-## The 4 Core Fast Trading Categories
+## The 5 Core Fast Trading Categories
 
-### 1. Mass Bidding (اوپن بید گروهی)
+### 1. Bid-to-BIN Spread Arbitrage (شکارچی اختلاف بید تا بایناو - The Golden Spread)
+- **The Concept:** The most profitable and rarest cards in FC 27 trading are cards whose live Lowest BIN has a wide gap (500 to 2,500+ coins) from where open bids regularly end.
+- **Why It's Hard to Find for Humans:** Most players watch high-profile cards (where 50 people fight over every bid, leaving 0 margin) or pure discard fodder (where margin is only 50 coins). Golden Spread cards hide in:
+  - *Niche Meta Golds (OVR 81-83):* Top-league cards with high pace/links that people need for SBCs or weekend teams, but aren't trendy enough to have bidding bots camping on them.
+  - *Secondary-League / Women Specials (TOTW 80-84, Promo Cards 12k-30k):* Lowest BIN sits firmly at 18,000 coins, but open bids regularly expire at 12,500 - 14,000 coins due to low bidding density!
+- **The Spread Formula:**
+  $$\text{Net Spread} = (\text{Lowest BIN} \times 0.95) - \text{Winning Bid}$$
+  When Net Spread $\ge$ 500 to 2,000+ coins, the card qualifies as a Golden Spread target.
+- **Execution:**
+  1. Win 3 to 10 cards uncontested via open bidding near the expiry mark.
+  2. IMMEDIATELY relist at Lowest BIN (or Lowest BIN minus 100 coins for guaranteed 10-minute liquidation).
+  3. Clear pure instant profit with zero multi-day market risk.
+
+### 2. Mass Bidding (اوپن بید گروهی)
 - **Target:** High-liquidity base cards (82-84 meta golds, in-demand SBC requirements, discard TOTWs).
 - **Calculation Rule:**
   $$\text{Max Bid} = (\text{Lowest BIN} \times 0.95) - \text{Target Profit}$$
@@ -50,12 +63,12 @@ Comprehensive operational methodology for executing short-window, high-velocity 
 
 Header: ⚡️ **سیگنال ترید سریع و اسنایپ (Fast Flip - PS5/Xbox)**
 • کارت: `Player Name` (Rating OVR - Post)
-• متد ترید: [ماس بیدینگ / اسنایپ ۵۹ / فلیپ کمستری شادو-هانتر / لیزی فلیپ]
+• متد ترید: [اسپرد بید تا بایناو (Golden Spread) / ماس بیدینگ / اسنایپ ۵۹ / فلیپ کمستری / لیزی فلیپ]
 • قیمت خرید هدف (بید یا اسنایپ): X کوین
 • قیمت فروش فوری (Relist): Y کوین
-• سود خالص هر کارت: +Z کوین (پس از کسر ۵٪ مالیات)
+• اختلاف / سود خالص هر کارت: +Z کوین (پس از کسر ۵٪ مالیات)
 • سرعت نقدشوندگی: زیر ۵ تا ۱۵ دقیقه
-• دستور اجرا: [1-line execution guidance, e.g. بید زدن همزمان روی ۱۰ کارت یا اسنایپ روی قیمت X و لیست فوری]
+• دستور اجرا: [دستور کوتاه بید زدن تا سقف X و لیست فوری روی بایناو Y]
 
 ## Pitfalls
 - **Holding Fast Flips Through Market Shifts:** Treating a fast flip as a long-term investment. If a card was bought for a quick flip, list it immediately. Holding invites price degradation.
