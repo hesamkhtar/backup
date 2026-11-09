@@ -27,15 +27,15 @@
       "schedule_display": "every 120m",
       "repeat": {
         "times": null,
-        "completed": 233
+        "completed": 234
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-10-17T20:06:45.497283+00:00",
-      "next_run_at": "2026-11-09T06:53:06.082719+00:00",
-      "last_run_at": "2026-11-09T02:52:23.471385+00:00",
+      "next_run_at": "2026-11-09T07:10:59.441683+00:00",
+      "last_run_at": "2026-11-09T05:10:59.441683+00:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -62,10 +62,7 @@
         "lateness_seconds": 42.6,
         "kind": "on_time"
       },
-      "fire_claim": {
-        "at": "2026-11-09T05:09:43.579634+00:00",
-        "by": "ip-172-26-7-25:3221015:3d23a21c6334431b9c7d1f618edc4f50"
-      }
+      "fire_claim": null
     },
     {
       "id": "61ed73976906",
@@ -219,7 +216,7 @@
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-10-18T07:51:10.001029+00:00",
-      "next_run_at": "2026-11-09T07:00:00+00:00",
+      "next_run_at": "2026-11-16T07:00:00+00:00",
       "last_run_at": "2026-11-02T07:06:33.844773+00:00",
       "last_status": "ok",
       "last_error": null,
@@ -239,12 +236,15 @@
       "enabled_toolsets": null,
       "workdir": null,
       "last_dispatch": {
-        "scheduled_at": "2026-11-02T07:00:00+00:00",
-        "dispatched_at": "2026-11-02T07:00:24.126161+00:00",
-        "lateness_seconds": 24.1,
+        "scheduled_at": "2026-11-09T07:00:00+00:00",
+        "dispatched_at": "2026-11-09T07:00:35.225716+00:00",
+        "lateness_seconds": 35.2,
         "kind": "on_time"
       },
-      "fire_claim": null
+      "fire_claim": {
+        "at": "2026-11-09T07:06:38.478072+00:00",
+        "by": "ip-172-26-7-25:3221015:90f5bffe9f4d411ca4d7e367f5549219"
+      }
     },
     {
       "id": "a92f5e566a63",
@@ -365,5 +365,5 @@
       "fire_claim": null
     }
   ],
-  "updated_at": "2026-11-09T05:09:43.605344+00:00"
+  "updated_at": "2026-11-09T07:06:38.479706+00:00"
 }
