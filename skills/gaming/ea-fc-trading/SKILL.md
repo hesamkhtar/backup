@@ -1,7 +1,7 @@
 ---
 name: ea-fc-trading
 description: "Use when trading EA FC Ultimate Team or analyzing market."
-version: 1.16.0
+version: 1.17.0
 author: Hermes Agent
 license: MIT
 platforms: [linux, macos, windows]
@@ -299,7 +299,13 @@ Workflow for analyzing the EA Sports FC Ultimate Team transfer market, identifyi
   - Ensure caption length remains strictly under Telegram's 1024-character photo limit.
   - Terminate the agent turn by returning strictly `[SILENT]` so the Hermes delivery gateway dispatches no redundant trailing text.
 
+- **Reporting Portfolio Profit Ambiguity (The Single-Unit Coin Fallacy):**
+  - Reporting cumulative net coin gains without stating whether the figure represents a 1-card unit base or the user's actual club volume creates confusion; users buy 10 to 50+ copies of discard cards. Always label single-card coin sums as `سود پایه تک‌کارتی (Unit Profit)` with the clarification note that total club profit equals this unit profit multiplied by card volume.
+  - Prominently lead performance reports with percentage-based metrics: `Win Rate %`, `میانگین بازدهی کل معاملات (Average ROI %)`, and `میانگین سود معاملات برنده (Average Win ROI %)`.
+
 ## Pitfalls
+- **Orphaned Dedicated Leaks Topics & Anti-Hotlinking Asset Guards:** Creating a dedicated leaks topic (Topic 157 `🚨 اخبار و لیک‌های قطعی`) without a dedicated automated scanning and delivery job leaves the topic empty while the 2h monitor silently routes converted trades to the Buy Signals topic; dedicated topics require an active automated scanner (`monitor_confirmed_leaks.py`). Furthermore, leak media CDN endpoints (like `futfc.gg`) enforce anti-hotlinking headers; downloading leak graphics requires passing a `Referer: https://futfc.gg/` header to prevent HTTP 403 Forbidden errors.
+- **Leaving Placeholder Test Captions in Live Production Messages:** Setting temporary test text (e.g. `test`) during live verification without restoring the complete analytical caption; this corrupts the topic's historical trade records. Any mutation to live messages must preserve or immediately restore complete, verified markdown content.
 - **Over-Complicating Buy Signals with Unwanted Execution Filters (The Sniping Filter Anti-Pattern):** Adding speculative bidding or sniping filters (`Max Buy Now`, `Max Bid`) into user buy signals when the user did not request them; this bloats signal messages, creates visual noise, and distracts from core entry prices and allocation sizing. Keep signals strictly focused on live entry price, targets, bankroll allocation, and concise technical justification.
 - **Retaining Chit-Chat or General Discussion Topics in Dedicated Trading Forum Groups:** Leaving a general chat / Q&A topic inside an automated Telegram trading forum; conversational discussions bury high-conviction buy and exit feeds, confusing the user and diluting the VIP signal stream. All conversational Q&A and strategic back-and-forth must remain strictly in private Telegram DM, while the trading group remains 100% pure operational topics (`سیگنال‌های خرید`, `سود و خروج`, `کانتنت و مارکت`, `اخبار و لیک‌های قطعی`). If a general chat topic exists, delete it immediately via `deleteForumTopic`.
 - **Exposing User Trading Bots via Public Repositories:** Scaffolding or pushing trading bots, scrapers, database seeds, or automation code to GitHub with default public visibility; this exposes sensitive investment databases, custom trading thresholds, and Telegram chat identifiers. When initializing or pushing repositories on behalf of the user, ALWAYS pass `"private": true` from the initial repository creation API call.
