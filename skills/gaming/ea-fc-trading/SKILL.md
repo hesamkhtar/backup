@@ -1,7 +1,7 @@
 ---
 name: ea-fc-trading
 description: "Use when trading EA FC Ultimate Team or analyzing market."
-version: 1.17.0
+version: 1.18.0
 author: Hermes Agent
 license: MIT
 platforms: [linux, macos, windows]
@@ -302,6 +302,12 @@ Workflow for analyzing the EA Sports FC Ultimate Team transfer market, identifyi
 - **Reporting Portfolio Profit Ambiguity (The Single-Unit Coin Fallacy):**
   - Reporting cumulative net coin gains without stating whether the figure represents a 1-card unit base or the user's actual club volume creates confusion; users buy 10 to 50+ copies of discard cards. Always label single-card coin sums as `سود پایه تک‌کارتی (Unit Profit)` with the clarification note that total club profit equals this unit profit multiplied by card volume.
   - Prominently lead performance reports with percentage-based metrics: `Win Rate %`, `میانگین بازدهی کل معاملات (Average ROI %)`, and `میانگین سود معاملات برنده (Average Win ROI %)`.
+
+- **Dual-Topic Leak Dispatch & Conversion Architecture:**
+  - When scanning and identifying a fresh, verified datamined leak (from FutSheriff, Fut Scoreboard, fifa_romania, DetectiveFUT, or FUT.GG):
+    1. *Topic 157 (🚨 اخبار و لیک‌های قطعی):* The bot must immediately dispatch the leak news with its official graphic/teaser image directly to Thread 157 via Telegram Bot API `sendPhoto` so members see the leak itself.
+    2. *Topic 6 (📢 سیگنال‌های خرید):* The bot translates the leak into an actionable buy signal (OOP base card, sub-80 discard evo candidate, or drained fodder tier) and dispatches the buy call with its live Lowest BIN proof screenshot to Thread 6.
+    - Never issue a buy signal based on a leak without simultaneously posting the official leak announcement to Topic 157.
 
 ## Pitfalls
 - **Orphaned Dedicated Leaks Topics & Anti-Hotlinking Asset Guards:** Creating a dedicated leaks topic (Topic 157 `🚨 اخبار و لیک‌های قطعی`) without a dedicated automated scanning and delivery job leaves the topic empty while the 2h monitor silently routes converted trades to the Buy Signals topic; dedicated topics require an active automated scanner (`monitor_confirmed_leaks.py`). Furthermore, leak media CDN endpoints (like `futfc.gg`) enforce anti-hotlinking headers; downloading leak graphics requires passing a `Referer: https://futfc.gg/` header to prevent HTTP 403 Forbidden errors.
