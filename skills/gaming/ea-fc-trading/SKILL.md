@@ -1,7 +1,7 @@
 ---
 name: ea-fc-trading
 description: "Use when trading EA FC Ultimate Team or analyzing market."
-version: 1.18.0
+version: 1.19.0
 author: Hermes Agent
 license: MIT
 platforms: [linux, macos, windows]
@@ -172,6 +172,18 @@ Workflow for analyzing the EA Sports FC Ultimate Team transfer market, identifyi
     - `fc27-leak-market-monitor` (every 2h) & `fc27-post-content-rush-scanner` (21:45 Iran) -> Topic 1 (`deliver='telegram:<chat_id>:<topic_1_id>'`) [with internal API dispatch of exits to Topic 2]
     - `fc27-weekly-investment-audit` (Monday) & Target/Exit monitors -> Topic 2 (`deliver='telegram:<chat_id>:<topic_2_id>'`)
     - `fc27-daily-content` (21:30 Iran) & `fc27-marquee-matchups-predictor` (Tuesday) -> Topic 3 (`deliver='telegram:<chat_id>:<topic_3_id>'`)
+  - *Post-Downtime Reconnect & Catch-Up Protocol:*
+    When recovering after an engine reboot, model provider outage (e.g. HTTP 503/404 rate-limits), or missed scheduled intervals:
+    1. Query `cronjob_manage(action='list')` to audit `last_status` and identify any jobs that failed with errors.
+    2. Immediately trigger overdue recurring monitors (e.g. `fc27-leak-market-monitor`) in the background via `cronjob_manage(action='run', job_id=...)` rather than passively waiting up to 2 hours for the next scheduled tick.
+    3. Re-verify active portfolio holdings in `ea_fc_investments.json` against live Lowest BIN to catch any target hits or stop-losses that occurred during the blackout window.
+    4. Keep user status briefings conversational, concise (<12 lines), and action-oriented: confirm system health, state active portfolio count, and report immediate tasks underway.
+  - *Telegram Client Forum Sync Glitch & Non-Destructive Health Checks:*
+    When users report that forum topics have vanished or Telegram mobile displays "No topics here yet" (often triggered by VPN stalls, client cache corruption, or hiding `# General`):
+    1. DO NOT assume topics were deleted or attempt to re-create them with `createForumTopic`.
+    2. Verify server-side state non-destructively: call `reopenForumTopic` for each `message_thread_id`. If Telegram returns `HTTP 400 Bad Request: TOPIC_NOT_MODIFIED`, the topic is 100% intact, open, and healthy on Telegram servers.
+    3. Push Server Sync to Mobile Clients: Dispatch a brief ping message (`sendMessage` with `🔄 Topic Active`) into each topic thread and immediately delete it with `deleteMessage`. This forces Telegram's push socket to invalidate stale client caches and refresh the topics list on mobile devices without cluttering chat history.
+    4. Instruct the user to pull down to refresh or exit and re-enter the chat.
 - **Independent 100k Audit & Paper-Trading Protocol:**
   - When managing an audit portfolio with a fixed budget (e.g. 100,000 coins) targeting +50,000 coins net profit, track all trades in `/root/.hermes/scripts/audit_portfolio.py` and `/root/.hermes/data/audit_100k_portfolio.json`.
   - Every position must specify exact verified Lowest BIN from the player's profile page and document an entry screenshot.
@@ -314,6 +326,9 @@ Workflow for analyzing the EA Sports FC Ultimate Team transfer market, identifyi
     - Never issue a buy signal based on a leak without simultaneously posting the official leak announcement to Topic 157.
 
 ## Pitfalls
+- **Defacing Live Forum Topic Titles During Health Probes (The `editForumTopic` Trap):** Calling `editForumTopic` with dummy placeholder names (such as `'test'`) to test topic existence; this immediately mutates user-visible topic titles on Telegram. Always verify topic health non-destructively using `reopenForumTopic` (which returns `TOPIC_NOT_MODIFIED` without modifying titles) or a transient message ping.
+- **Hanging Python `urllib` Requests on Telegram API Without Timeouts:** Executing `urllib.request.urlopen` against `api.telegram.org` without an explicit `timeout` kwarg; socket stalls on restricted networks cause scripts to hang until the agent runner kills the foreground command (180s cap). Always pass `timeout=10` or use `curl -s --max-time 10`.
+- **Idling Until the Next Scheduled Tick After Downtime:** Failing to execute missed or failed trading monitors immediately upon engine reconnection; waiting passively for the next periodic cron tick (which may be 1–2 hours away) leaves target exits and fresh market leaks unmonitored during volatile windows. Always trigger an immediate background run via `cronjob_manage(action='run')` as soon as connectivity restores.
 - **Orphaned Dedicated Leaks Topics & Anti-Hotlinking Asset Guards:** Creating a dedicated leaks topic (Topic 157 `🚨 اخبار و لیک‌های قطعی`) without a dedicated automated scanning and delivery job leaves the topic empty while the 2h monitor silently routes converted trades to the Buy Signals topic; dedicated topics require an active automated scanner (`monitor_confirmed_leaks.py`). Furthermore, leak media CDN endpoints (like `futfc.gg`) enforce anti-hotlinking headers; downloading leak graphics requires passing a `Referer: https://futfc.gg/` header to prevent HTTP 403 Forbidden errors.
 - **Leaving Placeholder Test Captions in Live Production Messages:** Setting temporary test text (e.g. `test`) during live verification without restoring the complete analytical caption; this corrupts the topic's historical trade records. Any mutation to live messages must preserve or immediately restore complete, verified markdown content.
 - **Over-Complicating Buy Signals with Unwanted Execution Filters (The Sniping Filter Anti-Pattern):** Adding speculative bidding or sniping filters (`Max Buy Now`, `Max Bid`) into user buy signals when the user did not request them; this bloats signal messages, creates visual noise, and distracts from core entry prices and allocation sizing. Keep signals strictly focused on live entry price, targets, bankroll allocation, and concise technical justification.
