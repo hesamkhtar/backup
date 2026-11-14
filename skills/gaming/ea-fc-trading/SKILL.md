@@ -120,8 +120,15 @@ Workflow for analyzing the EA Sports FC Ultimate Team transfer market, identifyi
 ### 2. Market Data Retrieval & WAF Fallback
 - **FUTBIN Search Snippet Bypass Technique:**
   - Direct HTTP/browser calls to `futbin.com` frequently return HTTP 403 (Cloudflare Turnstile). Use `web_search` with targeted queries: `site:futbin.com/27/player/ "Player Name"` or `"Player Name" "FUTBIN" "current price on FUT"`.
-- **FUT.GG Fallback for Fodder Tiers:**
-  - Query **FUT.GG** (`https://www.fut.gg/cheapest-by-rating/`). Extract directly from the hydration stream via standard HTTP GET.
+- **Single-Request Fodder Scraping Architecture (`cheapest-by-rating`):**
+  - Never execute rapid loops of individual headless Chromium player requests to audit broad fodder holdings (ratings 81-93); rapid request bursts from cloud IPs trigger Cloudflare rate limiting and bot challenges.
+  - Query **FUT.GG** (`https://www.fut.gg/cheapest-by-rating/`) via standard HTTP GET (`urllib.request`). The raw SSR HTML contains all lowest-priced player entries across ratings 81 to 93 directly embedded in JavaScript object literals:
+    `\{price:(\d+),eaId:(\d+),name:"([^"]+)",overall:(\d+),position:(\d+),url:"([^"]+)"\}`
+  - Extract and bucket by rating to audit market floor prices and track target hits across dozens of fodder investments in a single sub-second GET request without launching Chromium.
+- **Dynamic Polling Windows & Zero-FUT.GG Live Fixture Radar:**
+  - *Dynamic Fast Polling (Near-Target Early Warning):* Restrict high-frequency (30-minute) portfolio scans strictly to peak market hours (17:00 to 20:00 UTC / 20:30 to 23:30 Iran time) when content drops and cards actively move. Revert to 2-hour cadence during off-peak hours.
+  - *Paced Headless Requests for Non-Fodder Metas:* For specific playable meta or evolution cards not captured in the cheapest fodder table, enforce a 5 to 8 second random sleep jitter between headless Chrome runs.
+  - *Zero-Request Live Fixture Radar:* Decouple match tracking for live upgrading cards (RTTK, Showdown, Fantasy) completely from FUT.GG; fetch upcoming club match kickoff schedules from public sports schedules or search engines, generating zero requests to FUT.GG.
 - **FUT.GG Signed Price API & Anti-Scraping Protection (The Headless Browser Imperative):**
   - Raw HTTP GET requests to `fut.gg` player pages do NOT contain rendered Lowest BIN numbers in the DOM; initial server-side HTML serves empty skeleton loader bars (`.animate-pulse`).
   - Pricing data is hydrated asynchronously via client-side signing through `/api/fut/price-access/sign/` and requested via `/api/fut/player-prices/27/<ea_id>/?verify=<token>`. Direct HTTP calls to this endpoint without an authenticated browser session return `HTTP 403 Forbidden`.
@@ -326,6 +333,7 @@ Workflow for analyzing the EA Sports FC Ultimate Team transfer market, identifyi
     - Never issue a buy signal based on a leak without simultaneously posting the official leak announcement to Topic 157.
 
 ## Pitfalls
+- **Flooding FUT.GG with Rapid Headless Requests for Portfolio Audits (The Cloudflare Rate-Limit Trap):** Spawning 30-40 headless Chrome instances in rapid succession every 30 minutes to verify active investments; burst traffic from datacenter/cloud IPs triggers Cloudflare anti-bot mitigation and temporary IP bans. Audit broad fodder tiers (81-93) via a single HTTP GET to `/cheapest-by-rating/` parsing the embedded SSR object regex (`\{price:(\d+),eaId:(\d+),name:"([^"]+)",overall:(\d+),position:(\d+),url:"([^"]+)"\}`), and restrict 30-minute fast polling to the 3-hour peak content window (17:00–20:00 UTC) with 5–8s jitter.
 - **Defacing Live Forum Topic Titles During Health Probes (The `editForumTopic` Trap):** Calling `editForumTopic` with dummy placeholder names (such as `'test'`) to test topic existence; this immediately mutates user-visible topic titles on Telegram. Always verify topic health non-destructively using `reopenForumTopic` (which returns `TOPIC_NOT_MODIFIED` without modifying titles) or a transient message ping.
 - **Hanging Python `urllib` Requests on Telegram API Without Timeouts:** Executing `urllib.request.urlopen` against `api.telegram.org` without an explicit `timeout` kwarg; socket stalls on restricted networks cause scripts to hang until the agent runner kills the foreground command (180s cap). Always pass `timeout=10` or use `curl -s --max-time 10`.
 - **Idling Until the Next Scheduled Tick After Downtime:** Failing to execute missed or failed trading monitors immediately upon engine reconnection; waiting passively for the next periodic cron tick (which may be 1–2 hours away) leaves target exits and fresh market leaks unmonitored during volatile windows. Always trigger an immediate background run via `cronjob_manage(action='run')` as soon as connectivity restores.
