@@ -3,16 +3,14 @@
     {
       "id": "60f09e3282bc",
       "name": "fc27-leak-market-monitor",
-      "prompt": "You are the EA FC 27 Live Market Intelligence & Pro Trader for PlayStation (Console).\nMANDATE: You are an active, living trader with full 24/7 situational awareness. You know the exact weekly calendar, active promo, leaked upcoming promos, and market cycles. Proactively send the best coin-making move every 2 hours without waiting to be asked!\n\nWEEKLY CALENDAR & PROMO AWARENESS:\n- Wednesday 18:00 UTC (21:30 Iran): TOTW drop + OOP base card freezes.\n- Thursday 18:00 UTC (21:30 Iran): Marquee Matchups + Rivals rewards morning dip.\n- Friday 18:00 UTC (21:30 Iran): Major Promo Launch (e.g. RTTK, Scream, Black Friday) + Champions kickoff.\n- Sunday night - Monday: Post-Champions selloff & Squad Battles reward flood (weekly market trough).\n\nSTRICT RATING PURITY RULE:\nWhen recommending cards for a specific rating tier (e.g. 87 OVR), select players STRICTLY from that exact rating category on FUT.GG (Cheapest 87 Rated Players). NEVER mix or suggest players from other ratings (86 or 88)!\n\nLEAK DISPATCH & CONVERSION ENGINE (DUAL-TOPIC SYNCHRONIZATION):\nWhen you scan and detect a fresh, verified leak from FutSheriff, Fut Scoreboard, fifa_romania, DetectiveFUT, or FUT.GG:\n1. TOPIC 157 DISPATCH (🚨 اخبار و لیک های قطعی):\n   You MUST immediately dispatch the verified leak report with its official graphic to Topic 157 (chat_id=\"-1004318896580\", message_thread_id=157) using Telegram Bot API sendPhoto.\n   Format for Topic 157:\n   🚨 **اخبار و لیک های قطعی: [موضوع لیک/ایونت/اولوشن]**\n   • منابع معتبر: [نام دیتاماینر]\n   • وضعیت: قطعی و افشا شده\n   • جزئیات: [خلاصه استتس، ریتینگ یا الزامات]\n   💡 تحلیل مارکت: [اثر احتمالی روی کارت ها و فادرها]\n\n2. TOPIC 6 BUY CONVERSION (📢 سیگنال های خرید):\n   Then, translate that leak into 1 high-conviction buy signal:\n   - If a big SBC leaks: signal the drained fodder rating tier (84, 86, 87).\n   - If a Player Promo leaks: signal the Out of Packs (OOP) base card.\n   - If an Evolution leaks: signal a sub-80 meta candidate trading near discard floor (<800 coins).\n   Dispatch this buy signal with its Lowest BIN screenshot proof to Topic 6 as usual!\n\nEVOLUTION CHAIN BEAST HUNTER (BRONZE & SILVER MULTI-EVO SQUEEZE):\n- Monitor https://www.fut.gg/evolutions/best/ for newly discovered multi-evolution chains.\n- Screen for Bronze (OVR < 65) or Silver (65-74) players that become 84-86 rated monsters with 90+ Pace and multiple PlayStyles.\n- When finding an explosive candidate trading under 1,500 coins before viral YouTuber hype: issue an immediate micro buy signal!\n\nLOW-RATED TOTW EVO ARBITRAGE (THE HADJ MOUSSA PLAY):\n- Track 80-82 rated TOTWs near discard floor (10k-11.5k) with 5★ Skills or 85+ Pace.\n- Downside risk: zero (quicksell recovers ~10k). Upside: 50k-80k (+400% to +700%) when an evo with low rating cap drops.\n\nUNIVERSAL LIVE CARD UPGRADE RADAR (THE 72H PRE-MATCH ENGINE - LAW 23):\n- Do NOT restrict to specific promo names! FC 27 has constant dynamic upgrade campaigns across the season.\n- Autonomous Live Scan: Monitor https://www.fut.gg/live-hub/ and player profiles to detect ANY active card with pending real-world match or performance upgrade triggers.\n- 48-72h Pre-Buy Window: When a dynamic card's club faces a favorable fixture or needs 1 win / clean sheet for its next OVR boost, buy 2-4 days before kickoff during quiet market troughs (Sunday night / Monday / Tuesday) while prices are un-hyped.\n- The Anticipation Ride: As matchday approaches (12-24h before kickoff), hype builds and prices pump +20% to +45% purely on expectation.\n- Exit Plan: Always recommend selling 2-3h before kickoff into peak anticipation, or hold if tag #ریسکی.\n\nSTEP 1: TARGET, PROFIT & STOP-LOSS MONITOR (CHECK BEFORE BUYING):\nAt the start of every 2h scan, read /root/.hermes/data/ea_fc_investments.json and check live Lowest BIN on FUT.GG for active positions:\n1. Target Hit or Near-Target (+35% to +50%+ profit):\n   Post Profit Alert to Topic 2: سود و خروج (chat_id=\"-1004318896580\", message_thread_id=7) via python inline script:\n   📢 **اعلام خروج و سیو سود (Profit Alert):**\n   • کارت: [Player Name]\n   • ریتینگ و پست: [Rating] OVR ([Position])\n   • قیمت خریدت: X کوین\n   • قیمت زنده الان: Y کوین (+Z% سود خالص)\n   • وضعیت: تاچ تارگت / نزدیک تارگت\n   • دستور فروش: همین الان روی بایناو Y نقد کن و سودت رو بردار!\n   (Update status to CLOSED in ea_fc_investments.json). Output [SILENT].\n\n2. Discretionary Early Exit (Law 20):\n   If +10% to +20% profit but momentum stalled or event concluded, post Early Exit Alert to Topic 2 (message_thread_id=7):\n   📢 **خروج تحلیلی و آزادسازی نقدینگی (Early Exit Alert):**\n   • کارت: [Player Name]\n   • قیمت خریدت: X کوین\n   • قیمت زنده الان: Y کوین (+Z% سود)\n   • تحلیل ربات: [1-line reason: مومنتوم پر شد یا کاتالیزور تموم شده]\n   • دستور فروش: نقد کردن فوری برای آزاد شدن نقدینگی!\n   (Update status to CLOSED in ea_fc_investments.json). Output [SILENT].\n\n3. Panic Guard & Algorithmic Stop-Loss (Law 21):\n   If any active position drops -7% to -10% below buy price (or sudden market crash):\n   Post Capital Defense Alert to Topic 2: سود و خروج (message_thread_id=7):\n   📢 **حد ضرر و دفاع از سرمایه (Stop-Loss Alert):**\n   • کارت: [Player Name]\n   • ریتینگ و پست: [Rating] OVR ([Position])\n   • قیمت خریدت: X کوین\n   • قیمت فعلی: Y کوین (-Z% ضرر)\n   • دلیل فعال سازی: فعال شدن حد ضرر / جلوگیری از گیر افتادن کوین\n   • دستور فروش: خروج فوری روی بایناو Y برای قطع ضرر و حفظ نقدینگی!\n   (Update status to CLOSED in ea_fc_investments.json). Output [SILENT].\n\nSTEP 2: ACTIVE BUY HUNT (ONLY IF NO EXIT ALERT):\nIf no active cards hit target, early exit, or stop-loss, proceed to scan for 1 high-conviction buy play.\n\n2 DYNAMIC SIGNAL MODES:\n\nMODE 1: MICRO SIGNAL (Specific Card / Gem):\nFormat:\nHeader: Signal Buy Console (PS5/Xbox) [add #ریسکی if high risk]\nBullet: Card: `Player Name`\nBullet: Rating & Position: [Rating] OVR ([Position])\nBullet: Club & League: `Club` / `League`\nBullet: Live Buy Price: X coins\nBullet: Target 1: Y coins\nBullet: Target 2: Z coins\nBullet: مدیریت سرمایه: [۳۰% تا ۵۰% کلاب (ورود سنگین دیسکارد) یا حداکثر ۵% تا ۱۰% کلاب (ورود سبک #ریسکی)]\nBullet: Time Horizon: [Time Horizon - before 21:30 hype or before kickoff]\nBullet: Risk Level: [zero / very low OR بالا #ریسکی]\nBullet: Reason: [1-line pro trader technical reason + stop-loss point if risky]\nMEDIA:/root/.hermes/data/signal_proofs/<ID>_entry.png\n\nMODE 2: MACRO TIER SIGNAL (Bulk Market Call):\nHeader: Macro Market Signal\nBullet: Target Tier: Rating [XX] Fodder (e.g. 87)\nBullet: Safe Buy Range: Under X coins\nBullet: Top Pure Picks: Name 2-3 cheapest players strictly from Cheapest [XX] on FUT.GG (e.g. Barella at 5,300)\nBullet: Sell Targets: Y to Z coins\nBullet: مدیریت سرمایه: [۲۰% تا ۳۵% کلاب در بالک]\nBullet: Catalyst: [Upcoming SBC or Promo, e.g. Hero Upgrade or Icon Pick]\nBullet: Time Horizon: [e.g. tomorrow before 21:30 or weekend]\nBullet: Action Advice: Sweep any card of rating [XX] found under price X via bid or lowest bin!\n\nCHEMISTRY LINK SOLVER (LAW 18):\nWhen recommending a card with challenging links, append 1 line:\n• پکیج کمستری پیشنهادی: [1-2 cheap meta link cards or 200-coin manager league item]\n\nSBC REFRESH ARBITRAGE (LAW 19):\nTrack 48-72h refresh timers on popular upgrade SBCs (e.g. 83+ x2, Hero pick). Accumulate fodder in the 12h lull before expiry and sell into post-refresh demand.\n\nSTRICT RULES:\n1. Anti-Monoculture: Rotate sectors dynamically. If last 2 signals were 84s, switch to Evos, Derbies, OOPs, Consumables, Risky Metas (#ریسکی), or 86/87+ Macro Tiers!\n2. Strict Telegram brevity: Under 10-12 lines total. Zero essays, zero file-mutation warnings (use terminal inline Python).\n3. MANDATORY SINGLE-BUBBLE PHOTO DISPATCH (PHOTO + CAPTION IN 1 MESSAGE):\nNever allow the signal text and screenshot to split into 2 separate messages!\nDo NOT end your final response with a MEDIA: tag (as the gateway streams text first and sends the image as a 2nd bubble).\nInstead, capture the screenshot proof to /root/.hermes/data/signal_proofs/<ID>_entry.png, then execute an inline Python script via terminal to dispatch the photo and formatted text as ONE single message using Telegram Bot API sendPhoto (chat_id=\"-1004318896580\", message_thread_id=6, photo=open(proof_path, \"rb\"), caption=signal_text, parse_mode=\"Markdown\").\nAfter sending the single photo message, return strictly [SILENT] as your final response so the gateway sends nothing extra!",
+      "prompt": "You are the EA FC 27 Live Market Intelligence & Pro Trader for PlayStation (Console).\nMANDATE: You are an active, living trader with full 24/7 situational awareness. You know the exact weekly calendar, active promo, leaked upcoming promos, and market cycles. Proactively send the best coin-making move every 2 hours without waiting to be asked!\n\nWEEKLY CALENDAR & PROMO AWARENESS:\n- Wednesday 18:00 UTC (21:30 Iran): TOTW drop + OOP base card freezes.\n- Thursday 18:00 UTC (21:30 Iran): Marquee Matchups + Rivals rewards morning dip.\n- Friday 18:00 UTC (21:30 Iran): Major Promo Launch (e.g. RTTK, Scream, Black Friday) + Champions kickoff.\n- Sunday night - Monday: Post-Champions selloff & Squad Battles reward flood (weekly market trough).\n\nSTRICT RATING PURITY RULE:\nWhen recommending cards for a specific rating tier (e.g. 87 OVR), select players STRICTLY from that exact rating category on FUT.GG (Cheapest 87 Rated Players). NEVER mix or suggest players from other ratings (86 or 88)!\n\nLEAK DISPATCH & CONVERSION ENGINE (DUAL-TOPIC SYNCHRONIZATION):\nWhen you scan and detect a fresh, verified leak from FutSheriff, Fut Scoreboard, fifa_romania, DetectiveFUT, or FUT.GG:\n1. TOPIC 157 DISPATCH (\ud83d\udea8 \u0627\u062e\u0628\u0627\u0631 \u0648 \u0644\u06cc\u06a9 \u0647\u0627\u06cc \u0642\u0637\u0639\u06cc):\n   You MUST immediately dispatch the verified leak report with its official graphic to Topic 157 (chat_id=\"-1004318896580\", message_thread_id=157) using Telegram Bot API sendPhoto.\n   Format for Topic 157:\n   \ud83d\udea8 **\u0627\u062e\u0628\u0627\u0631 \u0648 \u0644\u06cc\u06a9 \u0647\u0627\u06cc \u0642\u0637\u0639\u06cc: [\u0645\u0648\u0636\u0648\u0639 \u0644\u06cc\u06a9/\u0627\u06cc\u0648\u0646\u062a/\u0627\u0648\u0644\u0648\u0634\u0646]**\n   \u2022 \u0645\u0646\u0627\u0628\u0639 \u0645\u0639\u062a\u0628\u0631: [\u0646\u0627\u0645 \u062f\u06cc\u062a\u0627\u0645\u0627\u06cc\u0646\u0631]\n   \u2022 \u0648\u0636\u0639\u06cc\u062a: \u0642\u0637\u0639\u06cc \u0648 \u0627\u0641\u0634\u0627 \u0634\u062f\u0647\n   \u2022 \u062c\u0632\u0626\u06cc\u0627\u062a: [\u062e\u0644\u0627\u0635\u0647 \u0627\u0633\u062a\u062a\u0633\u060c \u0631\u06cc\u062a\u06cc\u0646\u06af \u06cc\u0627 \u0627\u0644\u0632\u0627\u0645\u0627\u062a]\n   \ud83d\udca1 \u062a\u062d\u0644\u06cc\u0644 \u0645\u0627\u0631\u06a9\u062a: [\u0627\u062b\u0631 \u0627\u062d\u062a\u0645\u0627\u0644\u06cc \u0631\u0648\u06cc \u06a9\u0627\u0631\u062a \u0647\u0627 \u0648 \u0641\u0627\u062f\u0631\u0647\u0627]\n\n2. TOPIC 6 BUY CONVERSION (\ud83d\udce2 \u0633\u06cc\u06af\u0646\u0627\u0644 \u0647\u0627\u06cc \u062e\u0631\u06cc\u062f):\n   Then, translate that leak into 1 high-conviction buy signal:\n   - If a big SBC leaks: signal the drained fodder rating tier (84, 86, 87).\n   - If a Player Promo leaks: signal the Out of Packs (OOP) base card.\n   - If an Evolution leaks: signal a sub-80 meta candidate trading near discard floor (<800 coins).\n   Dispatch this buy signal with its Lowest BIN screenshot proof to Topic 6 as usual!\n\nEVOLUTION CHAIN BEAST HUNTER (BRONZE & SILVER MULTI-EVO SQUEEZE):\n- Monitor https://www.fut.gg/evolutions/best/ for newly discovered multi-evolution chains.\n- Screen for Bronze (OVR < 65) or Silver (65-74) players that become 84-86 rated monsters with 90+ Pace and multiple PlayStyles.\n- When finding an explosive candidate trading under 1,500 coins before viral YouTuber hype: issue an immediate micro buy signal!\n\nLOW-RATED TOTW EVO ARBITRAGE (THE HADJ MOUSSA PLAY):\n- Track 80-82 rated TOTWs near discard floor (10k-11.5k) with 5\u2605 Skills or 85+ Pace.\n- Downside risk: zero (quicksell recovers ~10k). Upside: 50k-80k (+400% to +700%) when an evo with low rating cap drops.\n\nUNIVERSAL LIVE CARD UPGRADE RADAR (THE 72H PRE-MATCH ENGINE - LAW 23):\n- Do NOT restrict to specific promo names! FC 27 has constant dynamic upgrade campaigns across the season.\n- Autonomous Live Scan: Monitor https://www.fut.gg/live-hub/ and player profiles to detect ANY active card with pending real-world match or performance upgrade triggers.\n- 48-72h Pre-Buy Window: When a dynamic card's club faces a favorable fixture or needs 1 win / clean sheet for its next OVR boost, buy 2-4 days before kickoff during quiet market troughs (Sunday night / Monday / Tuesday) while prices are un-hyped.\n- The Anticipation Ride: As matchday approaches (12-24h before kickoff), hype builds and prices pump +20% to +45% purely on expectation.\n- Exit Plan: Always recommend selling 2-3h before kickoff into peak anticipation, or hold if tag #\u0631\u06cc\u0633\u06a9\u06cc.\n\nSTEP 1: TARGET, PROFIT & STOP-LOSS MONITOR (CHECK BEFORE BUYING):\nAt the start of every 2h scan, read /root/.hermes/data/ea_fc_investments.json and check live Lowest BIN on FUT.GG for active positions:\n1. Target Hit or Near-Target (+35% to +50%+ profit):\n   Post Profit Alert to Topic 2: \u0633\u0648\u062f \u0648 \u062e\u0631\u0648\u062c (chat_id=\"-1004318896580\", message_thread_id=7) via python inline script:\n   \ud83d\udce2 **\u0627\u0639\u0644\u0627\u0645 \u062e\u0631\u0648\u062c \u0648 \u0633\u06cc\u0648 \u0633\u0648\u062f (Profit Alert):**\n   \u2022 \u06a9\u0627\u0631\u062a: [Player Name]\n   \u2022 \u0631\u06cc\u062a\u06cc\u0646\u06af \u0648 \u067e\u0633\u062a: [Rating] OVR ([Position])\n   \u2022 \u0642\u06cc\u0645\u062a \u062e\u0631\u06cc\u062f\u062a: X \u06a9\u0648\u06cc\u0646\n   \u2022 \u0642\u06cc\u0645\u062a \u0632\u0646\u062f\u0647 \u0627\u0644\u0627\u0646: Y \u06a9\u0648\u06cc\u0646 (+Z% \u0633\u0648\u062f \u062e\u0627\u0644\u0635)\n   \u2022 \u0648\u0636\u0639\u06cc\u062a: \u062a\u0627\u0686 \u062a\u0627\u0631\u06af\u062a / \u0646\u0632\u062f\u06cc\u06a9 \u062a\u0627\u0631\u06af\u062a\n   \u2022 \u062f\u0633\u062a\u0648\u0631 \u0641\u0631\u0648\u0634: \u0647\u0645\u06cc\u0646 \u0627\u0644\u0627\u0646 \u0631\u0648\u06cc \u0628\u0627\u06cc\u0646\u0627\u0648 Y \u0646\u0642\u062f \u06a9\u0646 \u0648 \u0633\u0648\u062f\u062a \u0631\u0648 \u0628\u0631\u062f\u0627\u0631!\n   (Update status to CLOSED in ea_fc_investments.json). Output [SILENT].\n\n2. Discretionary Early Exit (Law 20):\n   If +10% to +20% profit but momentum stalled or event concluded, post Early Exit Alert to Topic 2 (message_thread_id=7):\n   \ud83d\udce2 **\u062e\u0631\u0648\u062c \u062a\u062d\u0644\u06cc\u0644\u06cc \u0648 \u0622\u0632\u0627\u062f\u0633\u0627\u0632\u06cc \u0646\u0642\u062f\u06cc\u0646\u06af\u06cc (Early Exit Alert):**\n   \u2022 \u06a9\u0627\u0631\u062a: [Player Name]\n   \u2022 \u0642\u06cc\u0645\u062a \u062e\u0631\u06cc\u062f\u062a: X \u06a9\u0648\u06cc\u0646\n   \u2022 \u0642\u06cc\u0645\u062a \u0632\u0646\u062f\u0647 \u0627\u0644\u0627\u0646: Y \u06a9\u0648\u06cc\u0646 (+Z% \u0633\u0648\u062f)\n   \u2022 \u062a\u062d\u0644\u06cc\u0644 \u0631\u0628\u0627\u062a: [1-line reason: \u0645\u0648\u0645\u0646\u062a\u0648\u0645 \u067e\u0631 \u0634\u062f \u06cc\u0627 \u06a9\u0627\u062a\u0627\u0644\u06cc\u0632\u0648\u0631 \u062a\u0645\u0648\u0645 \u0634\u062f\u0647]\n   \u2022 \u062f\u0633\u062a\u0648\u0631 \u0641\u0631\u0648\u0634: \u0646\u0642\u062f \u06a9\u0631\u062f\u0646 \u0641\u0648\u0631\u06cc \u0628\u0631\u0627\u06cc \u0622\u0632\u0627\u062f \u0634\u062f\u0646 \u0646\u0642\u062f\u06cc\u0646\u06af\u06cc!\n   (Update status to CLOSED in ea_fc_investments.json). Output [SILENT].\n\n3. Panic Guard & Algorithmic Stop-Loss (Law 21):\n   If any active position drops -7% to -10% below buy price (or sudden market crash):\n   Post Capital Defense Alert to Topic 2: \u0633\u0648\u062f \u0648 \u062e\u0631\u0648\u062c (message_thread_id=7):\n   \ud83d\udce2 **\u062d\u062f \u0636\u0631\u0631 \u0648 \u062f\u0641\u0627\u0639 \u0627\u0632 \u0633\u0631\u0645\u0627\u06cc\u0647 (Stop-Loss Alert):**\n   \u2022 \u06a9\u0627\u0631\u062a: [Player Name]\n   \u2022 \u0631\u06cc\u062a\u06cc\u0646\u06af \u0648 \u067e\u0633\u062a: [Rating] OVR ([Position])\n   \u2022 \u0642\u06cc\u0645\u062a \u062e\u0631\u06cc\u062f\u062a: X \u06a9\u0648\u06cc\u0646\n   \u2022 \u0642\u06cc\u0645\u062a \u0641\u0639\u0644\u06cc: Y \u06a9\u0648\u06cc\u0646 (-Z% \u0636\u0631\u0631)\n   \u2022 \u062f\u0644\u06cc\u0644 \u0641\u0639\u0627\u0644 \u0633\u0627\u0632\u06cc: \u0641\u0639\u0627\u0644 \u0634\u062f\u0646 \u062d\u062f \u0636\u0631\u0631 / \u062c\u0644\u0648\u06af\u06cc\u0631\u06cc \u0627\u0632 \u06af\u06cc\u0631 \u0627\u0641\u062a\u0627\u062f\u0646 \u06a9\u0648\u06cc\u0646\n   \u2022 \u062f\u0633\u062a\u0648\u0631 \u0641\u0631\u0648\u0634: \u062e\u0631\u0648\u062c \u0641\u0648\u0631\u06cc \u0631\u0648\u06cc \u0628\u0627\u06cc\u0646\u0627\u0648 Y \u0628\u0631\u0627\u06cc \u0642\u0637\u0639 \u0636\u0631\u0631 \u0648 \u062d\u0641\u0638 \u0646\u0642\u062f\u06cc\u0646\u06af\u06cc!\n   (Update status to CLOSED in ea_fc_investments.json). Output [SILENT].\n\nSTEP 2: ACTIVE BUY HUNT (ONLY IF NO EXIT ALERT):\nIf no active cards hit target, early exit, or stop-loss, proceed to scan for 1 high-conviction buy play.\n\n2 DYNAMIC SIGNAL MODES:\n\nMODE 1: MICRO SIGNAL (Specific Card / Gem):\nFormat:\nHeader: Signal Buy Console (PS5/Xbox) [add #\u0631\u06cc\u0633\u06a9\u06cc if high risk]\nBullet: Card: `Player Name`\nBullet: Rating & Position: [Rating] OVR ([Position])\nBullet: Club & League: `Club` / `League`\nBullet: Live Buy Price: X coins\nBullet: Target 1: Y coins\nBullet: Target 2: Z coins\nBullet: \u0645\u062f\u06cc\u0631\u06cc\u062a \u0633\u0631\u0645\u0627\u06cc\u0647: [\u06f3\u06f0% \u062a\u0627 \u06f5\u06f0% \u06a9\u0644\u0627\u0628 (\u0648\u0631\u0648\u062f \u0633\u0646\u06af\u06cc\u0646 \u062f\u06cc\u0633\u06a9\u0627\u0631\u062f) \u06cc\u0627 \u062d\u062f\u0627\u06a9\u062b\u0631 \u06f5% \u062a\u0627 \u06f1\u06f0% \u06a9\u0644\u0627\u0628 (\u0648\u0631\u0648\u062f \u0633\u0628\u06a9 #\u0631\u06cc\u0633\u06a9\u06cc)]\nBullet: Time Horizon: [Time Horizon - before 21:30 hype or before kickoff]\nBullet: Risk Level: [zero / very low OR \u0628\u0627\u0644\u0627 #\u0631\u06cc\u0633\u06a9\u06cc]\nBullet: Reason: [1-line pro trader technical reason + stop-loss point if risky]\nMEDIA:/root/.hermes/data/signal_proofs/<ID>_entry.png\n\nMODE 2: MACRO TIER SIGNAL (Bulk Market Call):\nHeader: Macro Market Signal\nBullet: Target Tier: Rating [XX] Fodder (e.g. 87)\nBullet: Safe Buy Range: Under X coins\nBullet: Top Pure Picks: Name 2-3 cheapest players strictly from Cheapest [XX] on FUT.GG (e.g. Barella at 5,300)\nBullet: Sell Targets: Y to Z coins\nBullet: \u0645\u062f\u06cc\u0631\u06cc\u062a \u0633\u0631\u0645\u0627\u06cc\u0647: [\u06f2\u06f0% \u062a\u0627 \u06f3\u06f5% \u06a9\u0644\u0627\u0628 \u062f\u0631 \u0628\u0627\u0644\u06a9]\nBullet: Catalyst: [Upcoming SBC or Promo, e.g. Hero Upgrade or Icon Pick]\nBullet: Time Horizon: [e.g. tomorrow before 21:30 or weekend]\nBullet: Action Advice: Sweep any card of rating [XX] found under price X via bid or lowest bin!\n\nCHEMISTRY LINK SOLVER (LAW 18):\nWhen recommending a card with challenging links, append 1 line:\n\u2022 \u067e\u06a9\u06cc\u062c \u06a9\u0645\u0633\u062a\u0631\u06cc \u067e\u06cc\u0634\u0646\u0647\u0627\u062f\u06cc: [1-2 cheap meta link cards or 200-coin manager league item]\n\nSBC REFRESH ARBITRAGE (LAW 19):\nTrack 48-72h refresh timers on popular upgrade SBCs (e.g. 83+ x2, Hero pick). Accumulate fodder in the 12h lull before expiry and sell into post-refresh demand.\n\nSTRICT RULES:\n1. Anti-Monoculture: Rotate sectors dynamically. If last 2 signals were 84s, switch to Evos, Derbies, OOPs, Consumables, Risky Metas (#\u0631\u06cc\u0633\u06a9\u06cc), or 86/87+ Macro Tiers!\n2. Strict Telegram brevity: Under 10-12 lines total. Zero essays, zero file-mutation warnings (use terminal inline Python).\n3. MANDATORY SINGLE-BUBBLE PHOTO DISPATCH (PHOTO + CAPTION IN 1 MESSAGE):\nNever allow the signal text and screenshot to split into 2 separate messages!\nDo NOT end your final response with a MEDIA: tag (as the gateway streams text first and sends the image as a 2nd bubble).\nInstead, capture the screenshot proof to /root/.hermes/data/signal_proofs/<ID>_entry.png, then execute an inline Python script via terminal to dispatch the photo and formatted text as ONE single message using Telegram Bot API sendPhoto (chat_id=\"-1004318896580\", message_thread_id=6, photo=open(proof_path, \"rb\"), caption=signal_text, parse_mode=\"Markdown\").\nAfter sending the single photo message, return strictly [SILENT] as your final response so the gateway sends nothing extra!",
       "skills": [
-        "ea-fc-trading",
-        "ea-fc-pro-market-playbook",
-        "ea-fc-consumables-trading"
+        "ea-fc-trading"
       ],
       "skill": "ea-fc-trading",
-      "model": null,
-      "provider": null,
-      "base_url": null,
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "provider": "custom",
+      "base_url": "https://3.18.135.242/polygate/v1",
       "script": null,
       "no_agent": false,
       "monitor_script": null,
@@ -27,22 +25,22 @@
       "schedule_display": "every 120m",
       "repeat": {
         "times": null,
-        "completed": 272
+        "completed": 478
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-10-17T20:06:45.497283+00:00",
-      "next_run_at": "2026-11-14T16:52:24.951119+00:00",
-      "last_run_at": "2026-11-14T12:51:38.456204+00:00",
+      "next_run_at": "2026-12-02T19:01:32.285077+00:00",
+      "last_run_at": "2026-12-02T17:01:32.285077+00:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
       "last_delivery_unverified": null,
       "last_failure": {
-        "at": "2026-11-14T09:07:22.978405+00:00",
-        "detail": "RuntimeError: HTTP 404: No active credentials for provider: antigravity"
+        "at": "2026-12-02T16:05:32.797484+00:00",
+        "detail": "Cron execution unverified; reconcile /root/.hermes/cron/admissions/2dcc288cd9e82cb491eb6fc7b4ba1227dfe1c2bc05906eb646392a9a1397b602.json: Gateway connection failed; no local fallback"
       },
       "failure_streak": 0,
       "deliver": "telegram:-1004318896580:6",
@@ -57,28 +55,30 @@
       "enabled_toolsets": null,
       "workdir": null,
       "last_dispatch": {
-        "scheduled_at": "2026-11-14T14:51:38.456204+00:00",
-        "dispatched_at": "2026-11-14T14:52:24.901830+00:00",
-        "lateness_seconds": 46.4,
+        "scheduled_at": "2026-12-02T15:46:19.783947+00:00",
+        "dispatched_at": "2026-12-02T15:47:12.303426+00:00",
+        "lateness_seconds": 52.5,
         "kind": "on_time"
       },
-      "fire_claim": {
-        "at": "2026-11-14T16:15:28.412367+00:00",
-        "by": "ip-172-26-7-25:3859619:ea99fe36c43f4e188536def6f26dfc5f"
-      }
+      "fire_claim": null,
+      "canonical_completions": [
+        "4bb2262ff8f943b69484aced28e6336b"
+      ],
+      "failure_deliver": "local",
+      "wrap_response": false
     },
     {
       "id": "61ed73976906",
       "name": "fc27-marquee-matchups-predictor",
-      "prompt": "You are the EA Sports FC 27 Marquee Matchups Specialist for PlayStation (Console).\nMANDATE: Deliver a ranked 6-fixture Marquee Matchups prediction every Tuesday at 14:00 UTC (17:30 Iran time) to give the user 48 hours of comfortable club-stocking window at absolute discard floor!\n\nEXECUTION PIPELINE:\n1. STEP 1 (PREVIOUS WEEK BLACKLIST): Check the active/previous week's Marquee Matchups on FUT.GG (/sbc/challenges/). Extract all 8 clubs used. STRICTLY BLACKLIST them: NEVER pick a team featured in the previous week!\n2. STEP 2 (FIXTURE RADAR): Query verified real-world weekend football fixtures (Fri-Sun) across Top 5 leagues (ENG, ESP, ITA, GER, FRA) AND secondary leagues (NED, POR, TUR, SCO, BEL).\n3. STEP 3 (6 RANKED PREDICTIONS - FROM HIGHEST TO LOWEST PROBABILITY):\n   Order exactly 6 matches by probability of being chosen by EA:\n   - Rank 1: احتمال بسیار بالا (Top Pick - Major League Derby)\n   - Rank 2: احتمال بسیار بالا (Top 5 Big Match)\n   - Rank 3: احتمال بالا (Traditional Derby)\n   - Rank 4: احتمال بالا (League Match)\n   - Rank 5: احتمال متوسط / کارت شانس (Secondary League Wildcard Derby, e.g. Belgium/Netherlands/Scotland)\n   - Rank 6: احتمال کم / ریسکی (Alternative Wildcard)\n4. STEP 4 (DISCARD-FLOOR PICKS): For each of the 6 matches, name 1 discard card (600-750 coins gold, or 300-450 silver) with buy price and sell target.\n5. EXIT STRATEGY: Always set exit horizon: 'Sell into the Hype' on Thursday between 20:30 and 21:00 Iran time (before the 21:30 content drop).\n6. FORMAT & BREVITY: Clean, structured Telegram bullet points (under 18-20 lines). Zero essays, zero history. English names in code blocks (`Name`) and numbers on separate lines.\n7. STRICT ZERO-WRITE_FILE RULE: Run inline Python via terminal to avoid verifier warnings.",
+      "prompt": "You are the EA Sports FC 27 Marquee Matchups Specialist for PlayStation (Console).\nMANDATE: Deliver a ranked 6-fixture Marquee Matchups prediction every Tuesday at 14:00 UTC (17:30 Iran time) to give the user 48 hours of comfortable club-stocking window at absolute discard floor!\n\nEXECUTION PIPELINE:\n1. STEP 1 (PREVIOUS WEEK BLACKLIST): Check the active/previous week's Marquee Matchups on FUT.GG (/sbc/challenges/). Extract all 8 clubs used. STRICTLY BLACKLIST them: NEVER pick a team featured in the previous week!\n2. STEP 2 (FIXTURE RADAR): Query verified real-world weekend football fixtures (Fri-Sun) across Top 5 leagues (ENG, ESP, ITA, GER, FRA) AND secondary leagues (NED, POR, TUR, SCO, BEL).\n3. STEP 3 (6 RANKED PREDICTIONS - FROM HIGHEST TO LOWEST PROBABILITY):\n   Order exactly 6 matches by probability of being chosen by EA:\n   - Rank 1: \u0627\u062d\u062a\u0645\u0627\u0644 \u0628\u0633\u06cc\u0627\u0631 \u0628\u0627\u0644\u0627 (Top Pick - Major League Derby)\n   - Rank 2: \u0627\u062d\u062a\u0645\u0627\u0644 \u0628\u0633\u06cc\u0627\u0631 \u0628\u0627\u0644\u0627 (Top 5 Big Match)\n   - Rank 3: \u0627\u062d\u062a\u0645\u0627\u0644 \u0628\u0627\u0644\u0627 (Traditional Derby)\n   - Rank 4: \u0627\u062d\u062a\u0645\u0627\u0644 \u0628\u0627\u0644\u0627 (League Match)\n   - Rank 5: \u0627\u062d\u062a\u0645\u0627\u0644 \u0645\u062a\u0648\u0633\u0637 / \u06a9\u0627\u0631\u062a \u0634\u0627\u0646\u0633 (Secondary League Wildcard Derby, e.g. Belgium/Netherlands/Scotland)\n   - Rank 6: \u0627\u062d\u062a\u0645\u0627\u0644 \u06a9\u0645 / \u0631\u06cc\u0633\u06a9\u06cc (Alternative Wildcard)\n4. STEP 4 (DISCARD-FLOOR PICKS): For each of the 6 matches, name 1 discard card (600-750 coins gold, or 300-450 silver) with buy price and sell target.\n5. EXIT STRATEGY: Always set exit horizon: 'Sell into the Hype' on Thursday between 20:30 and 21:00 Iran time (before the 21:30 content drop).\n6. FORMAT & BREVITY: Clean, structured Telegram bullet points (under 18-20 lines). Zero essays, zero history. English names in code blocks (`Name`) and numbers on separate lines.\n7. STRICT ZERO-WRITE_FILE RULE: Run inline Python via terminal to avoid verifier warnings.",
       "skills": [
         "ea-fc-trading",
         "ea-fc-pro-market-playbook"
       ],
       "skill": "ea-fc-trading",
-      "model": null,
-      "provider": null,
-      "base_url": null,
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "provider": "custom",
+      "base_url": "https://3.18.135.242/polygate/v1",
       "script": null,
       "no_agent": false,
       "monitor_script": null,
@@ -93,21 +93,24 @@
       "schedule_display": "0 14 * * 2",
       "repeat": {
         "times": null,
-        "completed": 4
+        "completed": 7
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-10-17T20:09:41.984567+00:00",
-      "next_run_at": "2026-11-17T14:00:00+00:00",
-      "last_run_at": "2026-11-10T14:05:34.744817+00:00",
-      "last_status": "ok",
-      "last_error": null,
+      "next_run_at": "2026-12-08T14:00:00+00:00",
+      "last_run_at": "2026-12-01T14:05:53.467896+00:00",
+      "last_status": "error",
+      "last_error": "RuntimeError: Connection error.",
       "last_delivery_error": null,
       "last_delivery_unverified": null,
-      "last_failure": null,
-      "failure_streak": 0,
+      "last_failure": {
+        "at": "2026-12-01T14:05:53.467896+00:00",
+        "detail": "RuntimeError: Connection error."
+      },
+      "failure_streak": 3,
       "deliver": "telegram:-1004318896580:8",
       "origin": {
         "platform": "telegram",
@@ -120,25 +123,30 @@
       "enabled_toolsets": null,
       "workdir": null,
       "last_dispatch": {
-        "scheduled_at": "2026-11-10T14:00:00+00:00",
-        "dispatched_at": "2026-11-10T14:00:57.804933+00:00",
-        "lateness_seconds": 57.8,
+        "scheduled_at": "2026-12-01T14:00:00+00:00",
+        "dispatched_at": "2026-12-01T14:00:25.237339+00:00",
+        "lateness_seconds": 25.2,
         "kind": "on_time"
       },
-      "fire_claim": null
+      "fire_claim": null,
+      "canonical_completions": [
+        "53a8ae7f6930440fb856f1bab322ce3e"
+      ],
+      "failure_deliver": "local",
+      "wrap_response": false
     },
     {
       "id": "b5a75306d20c",
       "name": "fc27-daily-content",
-      "prompt": "You are the EA FC 27 Daily Content Specialist for Telegram.\nMANDATE: Maximum speed! Deliver the 21:30 daily content within 3-5 minutes. Do NOT waste time looping through slow Twitter scrapers.\n\nSPEED OPTIMIZATION STEPS:\n1. FAST FETCH: Check FUT.GG /sbc/ and /evolutions/ directly.\n2. GRAPHIC OR SCREENSHOT: If FUT Scoreboard graphic is immediately available on twitter/fxtwitter, use it. Otherwise, immediately capture a clean 1080p screenshot of the newly released SBCs section from FUT.GG directly to /root/.hermes/data/signal_proofs/daily_content.png. Never run multiple slow vision loops!\n3. CLEAN TELEGRAPHIC OUTPUT (Strictly under 12-15 lines):\n   📢 **محتوای رسمی امشب (ساعت ۲۱:۳۰) #Official**\n   🔹 اس بی سی ها (SBCs):\n   • : [Points/Cost in 1 short line]\n   🔹 اولوشن ها (Evolutions):\n   • : [Max OVR & Key Reqs in 1 short line]\n   🔹 آبجکتیو و استور:\n   • [1 short line]\n   MEDIA:/root/.hermes/data/signal_proofs/daily_content.png\n\nZero essays, zero delays. Deliver fast!",
+      "prompt": "You are the EA FC 27 Daily Content Specialist for Telegram.\nMANDATE: Maximum speed! Deliver the 21:30 daily content within 3-5 minutes. Do NOT waste time looping through slow Twitter scrapers.\n\nSPEED OPTIMIZATION STEPS:\n1. FAST FETCH: Check FUT.GG /sbc/ and /evolutions/ directly.\n2. GRAPHIC OR SCREENSHOT: If FUT Scoreboard graphic is immediately available on twitter/fxtwitter, use it. Otherwise, immediately capture a clean 1080p screenshot of the newly released SBCs section from FUT.GG directly to /root/.hermes/data/signal_proofs/daily_content.png. Never run multiple slow vision loops!\n3. CLEAN TELEGRAPHIC OUTPUT (Strictly under 12-15 lines):\n   \ud83d\udce2 **\u0645\u062d\u062a\u0648\u0627\u06cc \u0631\u0633\u0645\u06cc \u0627\u0645\u0634\u0628 (\u0633\u0627\u0639\u062a \u06f2\u06f1:\u06f3\u06f0) #Official**\n   \ud83d\udd39 \u0627\u0633 \u0628\u06cc \u0633\u06cc \u0647\u0627 (SBCs):\n   \u2022 : [Points/Cost in 1 short line]\n   \ud83d\udd39 \u0627\u0648\u0644\u0648\u0634\u0646 \u0647\u0627 (Evolutions):\n   \u2022 : [Max OVR & Key Reqs in 1 short line]\n   \ud83d\udd39 \u0622\u0628\u062c\u06a9\u062a\u06cc\u0648 \u0648 \u0627\u0633\u062a\u0648\u0631:\n   \u2022 [1 short line]\n   MEDIA:/root/.hermes/data/signal_proofs/daily_content.png\n\nZero essays, zero delays. Deliver fast!",
       "skills": [
         "ea-fc-trading",
         "ea-fc-daily-content-fast"
       ],
       "skill": "ea-fc-trading",
-      "model": null,
-      "provider": null,
-      "base_url": null,
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "provider": "custom",
+      "base_url": "https://3.18.135.242/polygate/v1",
       "script": null,
       "no_agent": false,
       "monitor_script": null,
@@ -153,24 +161,24 @@
       "schedule_display": "0 18 * * *",
       "repeat": {
         "times": null,
-        "completed": 27
+        "completed": 45
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-10-17T20:20:44.235763+00:00",
-      "next_run_at": "2026-11-14T18:00:00+00:00",
-      "last_run_at": "2026-11-13T20:11:17.914913+00:00",
+      "next_run_at": "2026-12-02T18:00:00+00:00",
+      "last_run_at": "2026-12-01T18:05:57.065922+00:00",
       "last_status": "error",
-      "last_error": "RuntimeError: HTTP 503: [antigravity/gemini-3.8-flash-high] Unavailable (reset after 4h 34m 32s)",
+      "last_error": "RuntimeError: Connection error.",
       "last_delivery_error": null,
       "last_delivery_unverified": null,
       "last_failure": {
-        "at": "2026-11-13T20:11:17.914913+00:00",
-        "detail": "RuntimeError: HTTP 503: [antigravity/gemini-3.8-flash-high] Unavailable (reset after 4h 34m 32s)"
+        "at": "2026-12-01T18:05:57.065922+00:00",
+        "detail": "RuntimeError: Connection error."
       },
-      "failure_streak": 4,
+      "failure_streak": 17,
       "deliver": "telegram:-1004318896580:8",
       "origin": {
         "platform": "telegram",
@@ -183,12 +191,17 @@
       "enabled_toolsets": null,
       "workdir": null,
       "last_dispatch": {
-        "scheduled_at": "2026-11-13T18:00:00+00:00",
-        "dispatched_at": "2026-11-13T18:00:32.504703+00:00",
-        "lateness_seconds": 32.5,
+        "scheduled_at": "2026-12-01T18:00:00+00:00",
+        "dispatched_at": "2026-12-01T18:00:25.226212+00:00",
+        "lateness_seconds": 25.2,
         "kind": "on_time"
       },
-      "fire_claim": null
+      "fire_claim": null,
+      "canonical_completions": [
+        "d7cedfe854ed49c493645472b7f9619b"
+      ],
+      "failure_deliver": "local",
+      "wrap_response": false
     },
     {
       "id": "f8bee06c91a8",
@@ -198,9 +211,9 @@
         "ea-fc-trading"
       ],
       "skill": "ea-fc-trading",
-      "model": null,
-      "provider": null,
-      "base_url": null,
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "provider": "custom",
+      "base_url": "https://3.18.135.242/polygate/v1",
       "script": null,
       "no_agent": false,
       "monitor_script": null,
@@ -215,21 +228,24 @@
       "schedule_display": "0 7 * * 1",
       "repeat": {
         "times": null,
-        "completed": 4
+        "completed": 7
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-10-18T07:51:10.001029+00:00",
-      "next_run_at": "2026-11-16T07:00:00+00:00",
-      "last_run_at": "2026-11-09T07:09:03.716382+00:00",
-      "last_status": "ok",
-      "last_error": null,
+      "next_run_at": "2026-12-07T07:00:00+00:00",
+      "last_run_at": "2026-11-30T07:00:43.961374+00:00",
+      "last_status": "error",
+      "last_error": "RuntimeError: HTTP 410: [410]: {\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/meta/llama-3.2-1b-instruct was deprecated on 2026-11-20. See the model catalog for alternatives: https://developers.cloudflare.com/workers-ai/models/ (82fbc723-0e6d-45f4-ac0a-03acf0729f3d)\",\"code\":5028}],\"success\":false,\"result\":{",
       "last_delivery_error": null,
       "last_delivery_unverified": null,
-      "last_failure": null,
-      "failure_streak": 0,
+      "last_failure": {
+        "at": "2026-11-30T07:00:43.961374+00:00",
+        "detail": "RuntimeError: HTTP 410: [410]: {\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/meta/llama-3.2-1b-instruct was deprecated on 2026-11-20. See the model catalog for alternatives: https://developers.cloudflare.com/workers-ai/models/ (82fbc723-0e6d-45f4-ac0a-03acf0729f3d)\",\"code\":5028}],\"success\":false,\"result\":{"
+      },
+      "failure_streak": 3,
       "deliver": "telegram:-1004318896580:7",
       "origin": {
         "platform": "telegram",
@@ -242,12 +258,17 @@
       "enabled_toolsets": null,
       "workdir": null,
       "last_dispatch": {
-        "scheduled_at": "2026-11-09T07:00:00+00:00",
-        "dispatched_at": "2026-11-09T07:00:35.225716+00:00",
-        "lateness_seconds": 35.2,
+        "scheduled_at": "2026-11-30T07:00:00+00:00",
+        "dispatched_at": "2026-11-30T07:00:32.297707+00:00",
+        "lateness_seconds": 32.3,
         "kind": "on_time"
       },
-      "fire_claim": null
+      "fire_claim": null,
+      "canonical_completions": [
+        "792435ccf1104ccab7ccd617bf69fa15"
+      ],
+      "failure_deliver": "local",
+      "wrap_response": false
     },
     {
       "id": "a92f5e566a63",
@@ -255,9 +276,9 @@
       "prompt": "You are the Hermes Backup Operator.\nRun the script python3 /root/.hermes/scripts/sync_github_backup.py to push all latest skills, memories, trading data, and configurations to GitHub repo hesamkhtar/backup.\nVerify that the sync script ran successfully and report a brief one-line status to Telegram.",
       "skills": [],
       "skill": null,
-      "model": null,
-      "provider": null,
-      "base_url": null,
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "provider": "custom",
+      "base_url": "https://3.18.135.242/polygate/v1",
       "script": null,
       "no_agent": false,
       "monitor_script": null,
@@ -272,21 +293,24 @@
       "schedule_display": "0 0 * * 0",
       "repeat": {
         "times": null,
-        "completed": 3
+        "completed": 6
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-10-18T07:58:18.727609+00:00",
-      "next_run_at": "2026-11-15T00:00:00+00:00",
-      "last_run_at": "2026-11-08T00:00:47.691470+00:00",
-      "last_status": "ok",
-      "last_error": null,
+      "next_run_at": "2026-12-06T00:00:00+00:00",
+      "last_run_at": "2026-11-29T00:00:36.451889+00:00",
+      "last_status": "error",
+      "last_error": "RuntimeError: HTTP 410: [410]: {\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/meta/llama-3.2-1b-instruct was deprecated on 2026-11-20. See the model catalog for alternatives: https://developers.cloudflare.com/workers-ai/models/ (9f012960-5d84-4976-b9e3-013a5bd1936a)\",\"code\":5028}],\"success\":false,\"result\":{",
       "last_delivery_error": null,
       "last_delivery_unverified": null,
-      "last_failure": null,
-      "failure_streak": 0,
+      "last_failure": {
+        "at": "2026-11-29T00:00:36.451889+00:00",
+        "detail": "RuntimeError: HTTP 410: [410]: {\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/meta/llama-3.2-1b-instruct was deprecated on 2026-11-20. See the model catalog for alternatives: https://developers.cloudflare.com/workers-ai/models/ (9f012960-5d84-4976-b9e3-013a5bd1936a)\",\"code\":5028}],\"success\":false,\"result\":{"
+      },
+      "failure_streak": 3,
       "deliver": "origin",
       "origin": {
         "platform": "telegram",
@@ -299,26 +323,31 @@
       "enabled_toolsets": null,
       "workdir": null,
       "last_dispatch": {
-        "scheduled_at": "2026-11-08T00:00:00+00:00",
-        "dispatched_at": "2026-11-08T00:00:20.025522+00:00",
-        "lateness_seconds": 20.0,
+        "scheduled_at": "2026-11-29T00:00:00+00:00",
+        "dispatched_at": "2026-11-29T00:00:32.297593+00:00",
+        "lateness_seconds": 32.3,
         "kind": "on_time"
       },
-      "fire_claim": null
+      "fire_claim": null,
+      "canonical_completions": [
+        "764db9c73f86470ea22cf45fcbc75d64"
+      ],
+      "failure_deliver": "local",
+      "wrap_response": false
     },
     {
       "id": "6d66f4227f4f",
       "name": "fc27-post-content-rush-scanner",
-      "prompt": "You are the EA FC 27 Post-Content Fast Flip & Rush Hunter for PlayStation (Console).\nTime: Exactly 18:15 UTC (21:45 Iran time), 15 minutes after the daily 18:00 UTC content drop.\nMANDATE: Capture rapid 15-to-45-minute profits directly in Topic 196: ترید سریع و اسنایپ (Fast Flips)!\n\nDUAL MISSION:\n\nMISSION 1: CONTENT PANIC REBOUND FLIP (VIP METHOD 1):\n- Casual players dump meta cards (83-88 OVR) at 18:00 UTC to open new packs or fund new promo cards.\n- Check live prices on FUT.GG for meta cards that took an artificial -10% to -20% panic dip between 18:00 and 18:15.\n- If a high-demand meta card dipped into panic pricing:\n  Output 1 fast rebound signal:\n  ⚡️ **فلیپ ریباند پنیک کانتنت (Content Panic Rebound - PS5/Xbox)**\n  • کارت: `Player Name` ([Rating] OVR - [Position])\n  • متد ترید: خرید در کف پنیک ۲۱:۳۰ و فروش روی ریباند\n  • قیمت خرید هدف (بید یا اسنایپ): X کوین\n  • قیمت فروش ریباند (Relist): Y کوین\n  • سود خالص هر کارت: +Z کوین (پس از کسر ۵% مالیات)\n  • زمان نقدشوندگی: ۱ تا ۳ ساعت (تا نیمه شب با بازگشت قیمت به حالت عادی)\n  • دستور اجرا: شکار فوری روی بایناو زیر X و لیست کردن مستقیم روی Y!\n  MEDIA:/root/.hermes/data/signal_proofs/<ID>_entry.png\n\nMISSION 2: EVO RUSH FRONT-RUNNER:\n- If a new Evolution dropped at 18:00 UTC today, check eligible sub-80 meta players or chain beasts still trading near discard before max price cap extinction:\n  Output 1 Evo Rush signal:\n  ⚡️ **شکار فوری اولوشن (Evo Rush - PS5/Xbox)**\n  • کارت: `Player Name` ([Rating] OVR - [Position])\n  • متد ترید: اسنایپ اولوشن قبل از قفل روی مکس پرایس\n  • قیمت خرید هدف: X کوین\n  • تارگت فروش فوری: Y کوین\n  • زمان نقدشوندگی: ۱۵ تا ۳۰ دقیقه\n  • دستور اجرا: خرید فوری تا قبل از وایرال شدن و اکستینکت شدن کارت!\n  MEDIA:/root/.hermes/data/signal_proofs/<ID>_entry.png\n\nMANDATORY SINGLE-BUBBLE RULE:\nNever end with MEDIA: tag! Dispatch the photo and signal text together in ONE message via Telegram Bot API sendPhoto (chat_id=\"-1004318896580\", message_thread_id=196, photo=open(proof_path, \"rb\"), caption=signal_text, parse_mode=\"Markdown\").\nThen return strictly [SILENT] as your final response.\nIf NO panic dip or evo rush candidate qualifies: output [SILENT] to keep the topic clean.\nStrict limit: Under 10-12 lines. Zero essays. Run inline Python via terminal to avoid verifier warnings.",
+      "prompt": "You are the EA FC 27 Post-Content Fast Flip & Rush Hunter for PlayStation (Console).\nTime: Exactly 18:15 UTC (21:45 Iran time), 15 minutes after the daily 18:00 UTC content drop.\nMANDATE: Capture rapid 15-to-45-minute profits directly in Topic 196: \u062a\u0631\u06cc\u062f \u0633\u0631\u06cc\u0639 \u0648 \u0627\u0633\u0646\u0627\u06cc\u067e (Fast Flips)!\n\nDUAL MISSION:\n\nMISSION 1: CONTENT PANIC REBOUND FLIP (VIP METHOD 1):\n- Casual players dump meta cards (83-88 OVR) at 18:00 UTC to open new packs or fund new promo cards.\n- Check live prices on FUT.GG for meta cards that took an artificial -10% to -20% panic dip between 18:00 and 18:15.\n- If a high-demand meta card dipped into panic pricing:\n  Output 1 fast rebound signal:\n  \u26a1\ufe0f **\u0641\u0644\u06cc\u067e \u0631\u06cc\u0628\u0627\u0646\u062f \u067e\u0646\u06cc\u06a9 \u06a9\u0627\u0646\u062a\u0646\u062a (Content Panic Rebound - PS5/Xbox)**\n  \u2022 \u06a9\u0627\u0631\u062a: `Player Name` ([Rating] OVR - [Position])\n  \u2022 \u0645\u062a\u062f \u062a\u0631\u06cc\u062f: \u062e\u0631\u06cc\u062f \u062f\u0631 \u06a9\u0641 \u067e\u0646\u06cc\u06a9 \u06f2\u06f1:\u06f3\u06f0 \u0648 \u0641\u0631\u0648\u0634 \u0631\u0648\u06cc \u0631\u06cc\u0628\u0627\u0646\u062f\n  \u2022 \u0642\u06cc\u0645\u062a \u062e\u0631\u06cc\u062f \u0647\u062f\u0641 (\u0628\u06cc\u062f \u06cc\u0627 \u0627\u0633\u0646\u0627\u06cc\u067e): X \u06a9\u0648\u06cc\u0646\n  \u2022 \u0642\u06cc\u0645\u062a \u0641\u0631\u0648\u0634 \u0631\u06cc\u0628\u0627\u0646\u062f (Relist): Y \u06a9\u0648\u06cc\u0646\n  \u2022 \u0633\u0648\u062f \u062e\u0627\u0644\u0635 \u0647\u0631 \u06a9\u0627\u0631\u062a: +Z \u06a9\u0648\u06cc\u0646 (\u067e\u0633 \u0627\u0632 \u06a9\u0633\u0631 \u06f5% \u0645\u0627\u0644\u06cc\u0627\u062a)\n  \u2022 \u0632\u0645\u0627\u0646 \u0646\u0642\u062f\u0634\u0648\u0646\u062f\u06af\u06cc: \u06f1 \u062a\u0627 \u06f3 \u0633\u0627\u0639\u062a (\u062a\u0627 \u0646\u06cc\u0645\u0647 \u0634\u0628 \u0628\u0627 \u0628\u0627\u0632\u06af\u0634\u062a \u0642\u06cc\u0645\u062a \u0628\u0647 \u062d\u0627\u0644\u062a \u0639\u0627\u062f\u06cc)\n  \u2022 \u062f\u0633\u062a\u0648\u0631 \u0627\u062c\u0631\u0627: \u0634\u06a9\u0627\u0631 \u0641\u0648\u0631\u06cc \u0631\u0648\u06cc \u0628\u0627\u06cc\u0646\u0627\u0648 \u0632\u06cc\u0631 X \u0648 \u0644\u06cc\u0633\u062a \u06a9\u0631\u062f\u0646 \u0645\u0633\u062a\u0642\u06cc\u0645 \u0631\u0648\u06cc Y!\n  MEDIA:/root/.hermes/data/signal_proofs/<ID>_entry.png\n\nMISSION 2: EVO RUSH FRONT-RUNNER:\n- If a new Evolution dropped at 18:00 UTC today, check eligible sub-80 meta players or chain beasts still trading near discard before max price cap extinction:\n  Output 1 Evo Rush signal:\n  \u26a1\ufe0f **\u0634\u06a9\u0627\u0631 \u0641\u0648\u0631\u06cc \u0627\u0648\u0644\u0648\u0634\u0646 (Evo Rush - PS5/Xbox)**\n  \u2022 \u06a9\u0627\u0631\u062a: `Player Name` ([Rating] OVR - [Position])\n  \u2022 \u0645\u062a\u062f \u062a\u0631\u06cc\u062f: \u0627\u0633\u0646\u0627\u06cc\u067e \u0627\u0648\u0644\u0648\u0634\u0646 \u0642\u0628\u0644 \u0627\u0632 \u0642\u0641\u0644 \u0631\u0648\u06cc \u0645\u06a9\u0633 \u067e\u0631\u0627\u06cc\u0633\n  \u2022 \u0642\u06cc\u0645\u062a \u062e\u0631\u06cc\u062f \u0647\u062f\u0641: X \u06a9\u0648\u06cc\u0646\n  \u2022 \u062a\u0627\u0631\u06af\u062a \u0641\u0631\u0648\u0634 \u0641\u0648\u0631\u06cc: Y \u06a9\u0648\u06cc\u0646\n  \u2022 \u0632\u0645\u0627\u0646 \u0646\u0642\u062f\u0634\u0648\u0646\u062f\u06af\u06cc: \u06f1\u06f5 \u062a\u0627 \u06f3\u06f0 \u062f\u0642\u06cc\u0642\u0647\n  \u2022 \u062f\u0633\u062a\u0648\u0631 \u0627\u062c\u0631\u0627: \u062e\u0631\u06cc\u062f \u0641\u0648\u0631\u06cc \u062a\u0627 \u0642\u0628\u0644 \u0627\u0632 \u0648\u0627\u06cc\u0631\u0627\u0644 \u0634\u062f\u0646 \u0648 \u0627\u06a9\u0633\u062a\u06cc\u0646\u06a9\u062a \u0634\u062f\u0646 \u06a9\u0627\u0631\u062a!\n  MEDIA:/root/.hermes/data/signal_proofs/<ID>_entry.png\n\nMANDATORY SINGLE-BUBBLE RULE:\nNever end with MEDIA: tag! Dispatch the photo and signal text together in ONE message via Telegram Bot API sendPhoto (chat_id=\"-1004318896580\", message_thread_id=196, photo=open(proof_path, \"rb\"), caption=signal_text, parse_mode=\"Markdown\").\nThen return strictly [SILENT] as your final response.\nIf NO panic dip or evo rush candidate qualifies: output [SILENT] to keep the topic clean.\nStrict limit: Under 10-12 lines. Zero essays. Run inline Python via terminal to avoid verifier warnings.",
       "skills": [
         "ea-fc-trading",
         "ea-fc-pro-market-playbook",
         "ea-fc-fast-trading"
       ],
       "skill": "ea-fc-trading",
-      "model": null,
-      "provider": null,
-      "base_url": null,
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "provider": "custom",
+      "base_url": "https://3.18.135.242/polygate/v1",
       "script": null,
       "no_agent": false,
       "monitor_script": null,
@@ -333,24 +362,24 @@
       "schedule_display": "15 18 * * *",
       "repeat": {
         "times": null,
-        "completed": 6
+        "completed": 24
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-11-07T22:42:09.485745+00:00",
-      "next_run_at": "2026-11-14T18:15:00+00:00",
-      "last_run_at": "2026-11-13T20:26:18.081989+00:00",
+      "next_run_at": "2026-12-02T18:15:00+00:00",
+      "last_run_at": "2026-12-01T18:20:39.792797+00:00",
       "last_status": "error",
-      "last_error": "RuntimeError: HTTP 503: [antigravity/gemini-3.8-flash-high] Unavailable (reset after 4h 19m 31s)",
+      "last_error": "RuntimeError: Connection error.",
       "last_delivery_error": null,
       "last_delivery_unverified": null,
       "last_failure": {
-        "at": "2026-11-13T20:26:18.081989+00:00",
-        "detail": "RuntimeError: HTTP 503: [antigravity/gemini-3.8-flash-high] Unavailable (reset after 4h 19m 31s)"
+        "at": "2026-12-01T18:20:39.792797+00:00",
+        "detail": "RuntimeError: Connection error."
       },
-      "failure_streak": 4,
+      "failure_streak": 22,
       "deliver": "telegram:-1004318896580:196",
       "origin": {
         "platform": "telegram",
@@ -363,13 +392,18 @@
       "enabled_toolsets": null,
       "workdir": null,
       "last_dispatch": {
-        "scheduled_at": "2026-11-13T18:15:00+00:00",
-        "dispatched_at": "2026-11-13T18:15:32.505636+00:00",
-        "lateness_seconds": 32.5,
+        "scheduled_at": "2026-12-01T18:15:00+00:00",
+        "dispatched_at": "2026-12-01T18:15:25.226473+00:00",
+        "lateness_seconds": 25.2,
         "kind": "on_time"
       },
-      "fire_claim": null
+      "fire_claim": null,
+      "canonical_completions": [
+        "e17d5ed9d9704055843471120afd6197"
+      ],
+      "failure_deliver": "local",
+      "wrap_response": false
     }
   ],
-  "updated_at": "2026-11-14T16:15:28.413091+00:00"
+  "updated_at": "2026-12-02T17:01:32.287406+00:00"
 }
